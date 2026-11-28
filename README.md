@@ -5,7 +5,7 @@ tensquads gives a small business a team of bots. One master, Petra, talks to the
 ## The two things we build
 
 - **The platform** is the product. A business owner uses it. Its screens use tensquads-ui.
-- **The build board** is the tool that we use to build the platform. It is tenchefs with new views. Its code is in the tenchefs repository.
+- **The build board** is the place where the team and the build agents work each day. It is tenchefs with new views. Its code is in the tenchefs repository.
 
 `docs/PRD.md`, section 2, says what goes where. Section 11 shows the progress of both.
 
@@ -16,9 +16,9 @@ Design only. This repository has no product code yet.
 | Part | State |
 | --- | --- |
 | Product plan | Written. See `docs/PLAN.md`. |
-| Requirements | 67 decided, 0 proposed, 1 unknown, 0 built. See `docs/PRD.md`. |
+| Requirements | 71 decided, 0 proposed, 1 unknown, 0 built. See `docs/PRD.md`. |
 | Stack | Listed. Nobody has tested a tool. See `docs/STACK.md`. |
-| Decisions | 14 approved. See `docs/DECISIONS.md`. |
+| Decisions | 18 approved. See `docs/DECISIONS.md`. |
 | Open questions | See `docs/OPEN-QUESTIONS.md`. |
 | Petra | Not built. Described in `bots/petra/bot.json`. |
 | Machu, the research bot | Not built. Described in `bots/machu/bot.json`. |

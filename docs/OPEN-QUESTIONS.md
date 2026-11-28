@@ -26,3 +26,4 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 20 | Where do the numbers of all companies come from, and who can see them? | Closed. See decision 13. | BRD-12 | closed |
 | 21 | Which service runs the Node server: Fly or Render? | Not set. tenchefs has a ready configuration for both. | The first deployment | open |
 | 22 | How does this repository learn that a build board requirement is built? Its tests are in the tenchefs repository. | The CI of tenchefs writes a done record into the folder `records/` of this repository, in a pull request. | The Build column of each BRD requirement | open |
+| 23 | Where does the chief of staff agent run, and which tool runs the worker agents? | The documents of tenchefs describe a cloud routine for the workers. Only a person can create it. | BRD-17 | open |

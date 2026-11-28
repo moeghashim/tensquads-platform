@@ -20,11 +20,15 @@ These rules apply to each agent and each person that changes this repository.
 
 ## How a change moves
 
-1. A person or an agent asks for the change in the channel of the building block.
-2. If the change is to the behaviour of a block that has states, change its model first. See decision 3.
-3. Change the code, the model and the tests in one pull request.
-4. CI runs `make verify`.
-5. CI writes the done record. See `docs/DONE-RECORD.md`.
+1. Each job is one GitHub issue. The issue names one requirement of `docs/PRD.md`.
+2. The chief of staff agent posts one thread for the issue on the build board, and starts one worker agent.
+3. The worker uses the branch `ticket-<number of the issue>`.
+4. If the change is to the behaviour of a block that has states, change its model first. See decision 3.
+5. Write the test before the code. Put the ID of the requirement in the test.
+6. Change the code, the model and the tests in one pull request.
+7. CI runs `make verify`.
+8. The worker reports in the thread of the issue, with the link to the pull request. Then the worker leaves.
+9. CI writes the done record. See `docs/DONE-RECORD.md`.
 
 ## What "done" means
 

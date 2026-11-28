@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13 and 14 are for version 1 of the product. Decisions 11 and 12 are for the build board and the build order.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13 and 14 are for version 1 of the product. Decisions 11, 12 and 15 to 18 are for the build board and the way of work.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -17,9 +17,13 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 9 | In version 1, the status of a performance measure comes from a comparison with the target only. The normal range comes later. | The normal range is not defined. | 28 November 2026 |
 | 10 | The owner uses a web app with a chat screen and a panel screen. The team tests Petra and Machu with a test tool first. WhatsApp can come later as a second channel. | The owner must change the panel and type numbers. A chat alone cannot do that. | 28 November 2026 |
 | 11 | The build board is the tenchefs repository. The new views go there, in one new folder. This repository holds the files that the board reads. The owner first chose a copy of tenchefs in this repository, and changed that choice on the same day. | A copy makes this repository large, and it needs two verify runs. This repository stays small. | 28 November 2026 |
-| 12 | The platform comes first. Then plain tenchefs with one agent. Then the progress view and the home of a bot. The live system view comes last. | The build board has nothing to show before the platform has code. | 28 November 2026 |
+| 12 | The base of the build board comes first: tenchefs runs, the team and the build agents join, and each building block has a channel. The platform work then happens on the board. The special views come when the platform has something to show. The live system view comes last. The owner first approved "the platform first", and changed that on the same day. | The board is the place where the team and the agents work each day. It is not a viewer that we build late. | 28 November 2026 |
 | 13 | One shared Neon database holds the companies, the owners and the event counts. It holds numbers only, and no text from a request. The saved steps of each bot stay in PiDurable. Only the team opens the live system view. | PiDurable has no Postgres store. The list of companies and the counts need one place for all businesses. | 28 November 2026 |
 | 14 | The runtime is one Node server. PiDurable uses one SQLite file for each business. A move to Cloudflare is possible later. | Cordis needs Node. PiDurable has a ready SQLite store on Node. tenchefs needs the same type of server. | 28 November 2026 |
+| 15 | A task is a GitHub issue. After the owner approves the PRD, each decided requirement becomes one issue. The issue names the ID of the requirement. | GitHub already holds the pull requests. The tenchefs way of work uses issue numbers as tickets. | 28 November 2026 |
+| 16 | We use the way of work that tenchefs documents. One agent, the chief of staff, posts one thread for each issue and starts one worker agent for it. The worker makes a branch, writes the test first, opens a pull request, reports in the thread, and leaves. | It exists, and it fits issues as tasks. | 28 November 2026 |
+| 17 | The Kanban view is GitHub Projects. The build board has no Kanban of its own. It links to the one on GitHub. | A second Kanban would show the same data and would need new code. | 28 November 2026 |
+| 18 | In version 1, the build board shows agent activity with what tenchefs has. It shows the presence of each agent, the ticket in its name, and the ticket thread. It sends an alert when an agent stops. It has no status grid. | It needs no new code. We add a grid later if this is not enough. | 28 November 2026 |
 
 ## Decision 3: the model and the code stay equal
 

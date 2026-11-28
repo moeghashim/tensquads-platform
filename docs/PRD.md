@@ -42,7 +42,8 @@ We build two things at the same time. Each one has its own users, its own base a
 | Screens are made with | tensquads-ui | tenchefs |
 | Where the code is | This repository | The tenchefs repository, in one new folder. See decision 11. |
 | Where it runs | One Node server. See decision 14. | One Node server |
-| What it holds | Petra, Machu, the business control panel, the chat screen and the panel screen of the owner | Channels, the inbox, a home for each bot, the architecture views, the company template view, the live system view, the progress view |
+| What it holds | Petra, Machu, the business control panel, the chat screen and the panel screen of the owner | Channels, one thread for each ticket, the inbox, and a home for each bot. The architecture views, the company template view, the live system view and the progress view. |
+| What it is for | The owner runs a business with it. | The team and the build agents work there each day. They talk, give work, and see the progress of the project. |
 | Requirements | Sections 6.1 to 6.7. IDs: OWN, PNL, REQ, TRG, MCH, CON, EVD | Section 7. IDs: BRD |
 
 ### Names
@@ -64,6 +65,8 @@ Two things had the name "control panel". This file uses two different names.
 | The description of each bot: loop, skills, tools, rules | The files of this repository. The build board shows them. | Decision 1: the code is the source. |
 | The numbers of all companies | The build board, in the live system view | The team watches the system. An owner sees one business only. |
 | The progress of both parts | The build board, in the progress view | See section 11. |
+| The tasks | GitHub issues. Each issue has one thread on the build board. | Decision 15. |
+| The Kanban view | GitHub Projects. The build board links to it. | Decision 17. |
 
 The build board does not change the platform. It reads the files of this repository and the results of CI.
 
@@ -225,6 +228,10 @@ The build board is tenchefs with new views. Its code and its tests are in the te
 | BRD-13 | A progress view shows the built and not-built requirements of the platform and of the build board. | decided | test | A test gives this file and confirms the same counts as section 11. | None | not-built |
 | BRD-14 | CI posts the result of each verify run to the channel of the building block. | decided | test | A test runs verify and confirms one message from the CI identity. | None | not-built |
 | BRD-15 | A message can name a step with a key, for example `petra#4`. The key links to the home of the bot. | decided | test | A test posts a key and confirms the link. | None | not-built |
+| BRD-16 | Each GitHub issue in work has one thread on the build board. The worker agent reports in that thread and closes it at the end. | decided | record | Code reads the open issues and the threads, and confirms one thread for each issue in work. | None | not-built |
+| BRD-17 | The chief of staff agent starts one worker agent for each issue. A worker has one issue only. | decided | record | Code reads the agents and confirms that no worker has two open issues. | Q23 | not-built |
+| BRD-18 | The build board shows the presence of each agent and the ticket in its name. The owner of an agent gets an alert when the agent stops. | decided | test | The tests of tenchefs for presence and offline alerts pass. | None | not-built |
+| BRD-19 | The build board has no Kanban view. It links to the GitHub Projects board. | decided | person | A person opens the link from the build board and sees the issues. | None | not-built |
 
 ## 8. What version 1 does not promise
 
@@ -247,10 +254,11 @@ Status of this section: proposed. The targets are not set. See Q17.
 
 The owner approved this order on 28 November 2026. See decision 12.
 
-1. The platform comes first. The build board has nothing to show before the platform has code.
-2. The first part of the build board is plain tenchefs: BRD-1 and BRD-3. It needs no new view.
-3. The next parts are the progress view and the home of a bot: BRD-13, BRD-7 and BRD-8.
-4. The live system view comes last. It has no data before a real company uses the platform.
+1. The base of the build board: tenchefs runs, the team and one build agent join, each building block has a channel. These are BRD-1, BRD-2, BRD-3 and BRD-18. They need no new view.
+2. The way of work: the chief of staff, the workers and one thread for each issue. These are BRD-16 and BRD-17.
+3. The platform work starts on the board. The order inside the platform is in section 6.8.
+4. The progress view and the home of a bot, when the platform has code to show: BRD-13, BRD-7 and BRD-8.
+5. The other views. The live system view comes last, because it has no data before a real company uses the platform.
 
 ## 11. Progress
 
@@ -259,4 +267,4 @@ The owner approved this order on 28 November 2026. See decision 12.
 | Part | Decided | Proposed | Unknown | Built |
 | --- | --- | --- | --- | --- |
 | platform | 52 | 0 | 1 | 0 |
-| board | 15 | 0 | 0 | 0 |
+| board | 19 | 0 | 0 | 0 |
