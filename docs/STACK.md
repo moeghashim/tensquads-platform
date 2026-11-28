@@ -11,13 +11,15 @@ This file lists each outside tool that the project uses or considers. Read the l
 | PiDurable | https://github.com/earendil-works/pi/tree/main/packages/durable | It saves each step of Petra and of each bot. After a crash, the work continues from the last saved step. It also gives tasks that sleep and wake. | Chosen. Not tested. | 1.7.0 | It says that it is experimental. Its API can change between releases. One process writes one store at a time. |
 | Cordis | https://github.com/cordiverse/cordis | Each part of the system is a plugin. | Chosen. Not tested. See open question 3. | 4.0.0-rc.14 | Its API is not stable. Its loader and its hot reload use Node internals, so they cannot run on Cloudflare Workers. PiDurable has its own extension system, so the two overlap. |
 | Jev | https://typesafe.ai/blog/introducing-system-one-models-and-jev | The decision model. Petra sends a question with a closed list of answers. Jev returns one answer and a confidence value. | Chosen. Not tested. See open question 4. | Not applicable | It is new. No outside party has published a test of it. It selects an answer. It does not find causes. |
+| Neon | https://neon.com | The shared Postgres database. It holds the companies, the owners and the event counts. See decision 13. | Chosen. Not tested. | Not applicable | It is a second store next to PiDurable. Each type of data must have one place only. |
+| Node.js | https://nodejs.org | The runtime. One server runs the platform. See decision 14. | Chosen. | Not set | One server fits the first companies. It does not fit thousands of companies. |
 | tensquads-ui | https://github.com/moeghashim/tensquads-ui | The component library for the screens that a business owner uses. | Chosen for the product. Not used in the build board. See decision 4. | Commit of 26 November 2026 | Its workflow builder does not save edits. |
 
 ## The build tools
 
 | Tool | Link | What we use it for | State | Version read | Known risk |
 | --- | --- | --- | --- | --- | --- |
-| tenchefs | https://github.com/moeghashim/tenchefs | The build board. People and build agents talk in channels and threads. It is a copy of `mattpocock/cookout`. | Chosen. Not deployed. | Read on 27 November 2026 | It needs one process that is always on. It has no sandbox, no model settings and no task state. Each change to it makes updates from the original project harder to merge. |
+| tenchefs | https://github.com/moeghashim/tenchefs | The build board. People and build agents talk in channels and threads. It is a copy of `mattpocock/cookout`. We copy its code into the folder `board/`. See decision 11. | Chosen. Not copied. Not deployed. | Read on 27 November 2026 | It needs one process that is always on. It has no sandbox, no model settings and no task state. After the copy, each update from the original project is manual work. |
 | The statechart skill | https://github.com/cursor/plugins/tree/main/pstack/skills/statechart | It checks a TLA+ model with TLC and draws the state machine. It reports the shortest path to each broken rule. | Chosen. Not tested. See decision 3. | Read on 28 November 2026 | Its design is for a run on request. It needs Java. For decision 3, verify must run it. |
 | T3 Code | [LINK NOT CONFIRMED] | A window to watch one build agent on a local machine. | Not decided. | Not read | It overlaps with tenchefs. Each tool wants to be the place where people talk to agents. |
 
@@ -25,10 +27,10 @@ This file lists each outside tool that the project uses or considers. Read the l
 
 | Subject | See |
 | --- | --- |
-| The host of the runtime | Open question 1 |
+| The service that runs the Node server: Fly or Render | Open question 21 |
+| How the owner signs in | Open question 18 |
 | The language model for Petra and Machu | Open question 8 |
 | The services for the search and scrape tools | Open question 9 |
-| What the owner uses to talk to Petra | Open question 15 |
 
 ## Not carried over
 

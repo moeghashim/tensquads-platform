@@ -4,7 +4,7 @@ Do not build on a question in this file. Only a person closes a question. A clos
 
 | No. | Question | Proposal | Blocks | State |
 | --- | --- | --- | --- | --- |
-| 1 | Where does the runtime run? | Cloudflare Durable Objects, one for each business. The alternative is one Node process with SQLite. | All runtime code | open |
+| 1 | Where does the runtime run? | Closed. See decision 14. | All runtime code | closed |
 | 2 | Does PiDurable pass a first test? The owner chose it. Nobody has run it. | Build the smallest Machu on it, with a local file, before we build more. | Petra, Machu | open |
 | 3 | Do we need Cordis in version 1? The owner chose it. PiDurable has its own extension system, so the two overlap. | Not in version 1. Add it when a second bot needs it. | The structure of the code | open |
 | 4 | Does Jev give correct answers on our questions? The owner chose it. Nobody has run it. | Test it first: ten real requests against a draft panel. | The two decision paths | open |
@@ -22,5 +22,6 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 16 | Is Performance in version 1? It needs numbers from sales and marketing tools, and the system has no connected tool. | Closed. See decision 5. | PNL-9, PNL-10, TRG-2, TRG-6, TRG-7 | closed |
 | 17 | How do we measure that version 1 works? | The four measures in `docs/PRD.md`, section 9. The targets are not set. | The end of version 1 | open |
 | 18 | How does the owner sign in to the web app? | Not set. No tool in `docs/STACK.md` covers it. | OWN-6 | open |
-| 19 | Where does the code of the build board go? | In the tenchefs repository, in one new folder. This repository holds the files that the board reads. | BRD-1, BRD-7, BRD-8, BRD-9, BRD-13 | open |
-| 20 | Where do the numbers of all companies come from, and who can see them? | Each business sends its events to one shared store. Only the team can open the view. It shows numbers only, and no text from a request. | BRD-12 | open |
+| 19 | Where does the code of the build board go? | Closed. See decision 11. | BRD-1, BRD-7, BRD-8, BRD-9, BRD-13 | closed |
+| 20 | Where do the numbers of all companies come from, and who can see them? | Closed. See decision 13. | BRD-12 | closed |
+| 21 | Which service runs the Node server: Fly or Render? | Not set. tenchefs has a ready configuration for both. | The first deployment | open |

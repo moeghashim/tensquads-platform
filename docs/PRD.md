@@ -40,6 +40,8 @@ We build two things at the same time. Each one has its own users, its own base a
 | What it is | The product. A business owner uses it. | The tool that we use to build the platform. |
 | Users | Business owners | The tensquads team and the build agents |
 | Screens are made with | tensquads-ui | tenchefs |
+| Where the code is | This repository | This repository, in the folder `board/`. It starts as a copy of tenchefs. See decision 11. |
+| Where it runs | One Node server. See decision 14. | One Node server |
 | What it holds | Petra, Machu, the business control panel, the chat screen and the panel screen of the owner | Channels, the inbox, a home for each bot, the architecture views, the company template view, the live system view, the progress view |
 | Requirements | Sections 6.1 to 6.7. IDs: OWN, PNL, REQ, TRG, MCH, CON, EVD | Section 7. IDs: BRD |
 
@@ -188,8 +190,9 @@ We have not talked to a real owner about this product. The problem and the user 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
 | EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None | not-built |
-| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q1, Q2 | not-built |
+| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q2 | not-built |
 | EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None | not-built |
+| EVD-4 | One shared database holds the companies, the owners and the event counts. It holds no text from a request. The saved steps of each bot are not in it. | decided | test | A test runs one request and confirms the new counts in the shared database. It also confirms that no column holds the text of the request. | None | not-built |
 
 ### 6.8 The build order
 
@@ -203,25 +206,25 @@ The owner set this order on 28 November 2026.
 
 ## 7. Requirements of the build board
 
-The build board is tenchefs with new views. Decisions 1, 2 and 4 apply to each view.
+The build board is a copy of tenchefs with new views. Decisions 1, 2 and 4 apply to each view.
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| BRD-1 | The build board is tenchefs. People and build agents talk in channels and threads. | decided | test | A test posts a message as an agent and reads it as a person. | Q19 | not-built |
-| BRD-2 | Each building block has one channel. | proposed | person | A person confirms that each bot folder has a channel with the same name. | None | not-built |
+| BRD-1 | The build board is tenchefs. People and build agents talk in channels and threads. | decided | test | A test posts a message as an agent and reads it as a person. | None | not-built |
+| BRD-2 | Each building block has one channel. | decided | person | A person confirms that each bot folder has a channel with the same name. | None | not-built |
 | BRD-3 | The inbox shows each decision that waits for a person, one decision at a time. | decided | test | A test mentions a person and confirms one new item in the inbox of that person. | None | not-built |
 | BRD-4 | Each view of the structure is read-only. Its data comes from the files of this repository. | decided | test | A test confirms that the view makes no write call. | None | not-built |
 | BRD-5 | A view refreshes after each merge and each test run. It has no live sync. | decided | test | A test changes a file, merges it, and confirms the new value in the view. | None | not-built |
 | BRD-6 | The build board has no node canvas. | decided | test | A test confirms that the board does not load the canvas of tensquads-ui. | None | not-built |
-| BRD-7 | Each bot has a home. It shows what the bot is, what goes in and out, the loop, the skills and the tools. It also shows who decides, the rules, and where the code is. | decided | test | A test gives a `bot.json` and confirms that the home shows each of its fields. | Q19 | not-built |
-| BRD-8 | A new bot gets its home after the first merge of its folder. Nobody makes the page by hand. | decided | test | A test adds a bot folder and confirms a new entry in the list of bots. | Q19 | not-built |
-| BRD-9 | The home of a bot shows its state machine and its rules. Each rule shows "holds" or "breaks". | decided | test | A test gives the output of the statechart skill and confirms the chart and the state of each rule. | Q19 | not-built |
-| BRD-10 | An infrastructure view shows each part, where it runs, and what goes to what. | decided | person | A person compares the view with `docs/STACK.md`. | Q1 | not-built |
+| BRD-7 | Each bot has a home. It shows what the bot is, what goes in and out, the loop, the skills and the tools. It also shows who decides, the rules, and where the code is. | decided | test | A test gives a `bot.json` and confirms that the home shows each of its fields. | None | not-built |
+| BRD-8 | A new bot gets its home after the first merge of its folder. Nobody makes the page by hand. | decided | test | A test adds a bot folder and confirms a new entry in the list of bots. | None | not-built |
+| BRD-9 | The home of a bot shows its state machine and its rules. Each rule shows "holds" or "breaks". | decided | test | A test gives the output of the statechart skill and confirms the chart and the state of each rule. | None | not-built |
+| BRD-10 | An infrastructure view shows each part, where it runs, and what goes to what. | decided | person | A person compares the view with `docs/STACK.md`. | None | not-built |
 | BRD-11 | A company template view shows how the bots of one company work together, step by step. | decided | person | A person follows the steps and compares them with the walk-through in `docs/PLAN.md`. | None | not-built |
-| BRD-12 | A live system view shows the number of companies, requests, work orders, waiting requests and failed runs. | decided | test | A test gives fixed events and confirms each number. | Q20 | not-built |
-| BRD-13 | A progress view shows the built and not-built requirements of the platform and of the build board. | decided | test | A test gives this file and confirms the same counts as section 11. | Q19 | not-built |
-| BRD-14 | CI posts the result of each verify run to the channel of the building block. | proposed | test | A test runs verify and confirms one message from the CI identity. | None | not-built |
-| BRD-15 | A message can name a step with a key, for example `petra#4`. The key links to the home of the bot. | proposed | test | A test posts a key and confirms the link. | None | not-built |
+| BRD-12 | A live system view shows the number of companies, requests, work orders, waiting requests and failed runs. | decided | test | A test gives fixed events and confirms each number. | None | not-built |
+| BRD-13 | A progress view shows the built and not-built requirements of the platform and of the build board. | decided | test | A test gives this file and confirms the same counts as section 11. | None | not-built |
+| BRD-14 | CI posts the result of each verify run to the channel of the building block. | decided | test | A test runs verify and confirms one message from the CI identity. | None | not-built |
+| BRD-15 | A message can name a step with a key, for example `petra#4`. The key links to the home of the bot. | decided | test | A test posts a key and confirms the link. | None | not-built |
 
 ## 8. What version 1 does not promise
 
@@ -242,7 +245,7 @@ Status of this section: proposed. The targets are not set. See Q17.
 
 ## 10. The order between the two parts
 
-Status of this section: proposed.
+The owner approved this order on 28 November 2026. See decision 12.
 
 1. The platform comes first. The build board has nothing to show before the platform has code.
 2. The first part of the build board is plain tenchefs: BRD-1 and BRD-3. It needs no new view.
@@ -255,5 +258,5 @@ Status of this section: proposed.
 
 | Part | Decided | Proposed | Unknown | Built |
 | --- | --- | --- | --- | --- |
-| platform | 51 | 0 | 1 | 0 |
-| board | 12 | 3 | 0 | 0 |
+| platform | 52 | 0 | 1 | 0 |
+| board | 15 | 0 | 0 | 0 |

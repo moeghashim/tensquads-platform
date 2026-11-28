@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10 are for version 1 of the product.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13 and 14 are for version 1 of the product. Decisions 11 and 12 are for the build board and the build order.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -16,6 +16,10 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 8 | Machu reads Google Maps reviews through a provider. We do not build our own scraper for them. | A provider is less work and has less risk with the terms of use. | 28 November 2026 |
 | 9 | In version 1, the status of a performance measure comes from a comparison with the target only. The normal range comes later. | The normal range is not defined. | 28 November 2026 |
 | 10 | The owner uses a web app with a chat screen and a panel screen. The team tests Petra and Machu with a test tool first. WhatsApp can come later as a second channel. | The owner must change the panel and type numbers. A chat alone cannot do that. | 28 November 2026 |
+| 11 | The code of the build board is in this repository, in the folder `board/`. It starts as a copy of tenchefs. We change the copy freely. | tenchefs is a template for us. One repository holds the platform and its build tool. | 28 November 2026 |
+| 12 | The platform comes first. Then plain tenchefs with one agent. Then the progress view and the home of a bot. The live system view comes last. | The build board has nothing to show before the platform has code. | 28 November 2026 |
+| 13 | One shared Neon database holds the companies, the owners and the event counts. It holds numbers only, and no text from a request. The saved steps of each bot stay in PiDurable. Only the team opens the live system view. | PiDurable has no Postgres store. The list of companies and the counts need one place for all businesses. | 28 November 2026 |
+| 14 | The runtime is one Node server. PiDurable uses one SQLite file for each business. A move to Cloudflare is possible later. | Cordis needs Node. PiDurable has a ready SQLite store on Node. tenchefs needs the same type of server. | 28 November 2026 |
 
 ## Decision 3: the model and the code stay equal
 
