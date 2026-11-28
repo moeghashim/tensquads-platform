@@ -67,8 +67,8 @@ const nextNumber = {};
 const buildStates = ["not-built", "in-work", "built"];
 const partOf = (id) => (id.startsWith("BRD-") ? "board" : "platform");
 const progress = { platform: { decided: 0, proposed: 0, unknown: 0, built: 0 }, board: { decided: 0, proposed: 0, unknown: 0, built: 0 } };
-// The text of each file in tests/ and models/. A built requirement must have its ID in one of them.
-const evidenceText = ["tests", "models"]
+// The text of each file in tests/, models/ and records/. A built requirement must have its ID in one of them.
+const evidenceText = ["tests", "models", "records"]
   .filter((folder) => existsSync(join(root, folder)))
   .flatMap((folder) => readdirSync(join(root, folder), { recursive: true }).map((name) => join(root, folder, String(name))))
   .filter((path) => statSync(path).isFile())
@@ -90,7 +90,7 @@ for (const cells of requirements) {
   if (build === "built") {
     progress[partOf(id)].built += 1;
     if (status !== "decided") bad("a requirement that is not decided cannot be built");
-    if (!new RegExp(`\\b${id}\\b`).test(evidenceText)) bad("it is built, but no file in tests/ or models/ names this ID");
+    if (!new RegExp(`\\b${id}\\b`).test(evidenceText)) bad("it is built, but no file in tests/, models/ or records/ names this ID");
   }
   const checks = (check ?? "").split(",").map((item) => item.trim());
   if (checks.some((item) => !checkTypes.includes(item))) bad(`the check must be one or more of: ${checkTypes.join(", ")}`);

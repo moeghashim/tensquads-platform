@@ -5,7 +5,7 @@ tensquads gives a small business a team of bots. One master, Petra, talks to the
 ## The two things we build
 
 - **The platform** is the product. A business owner uses it. Its screens use tensquads-ui.
-- **The build board** is the tool that we use to build the platform. It is a copy of tenchefs with new views.
+- **The build board** is the tool that we use to build the platform. It is tenchefs with new views. Its code is in the tenchefs repository.
 
 `docs/PRD.md`, section 2, says what goes where. Section 11 shows the progress of both.
 
@@ -23,7 +23,7 @@ Design only. This repository has no product code yet.
 | Petra | Not built. Described in `bots/petra/bot.json`. |
 | Machu, the research bot | Not built. Described in `bots/machu/bot.json`. |
 | Runtime | Not built. One Node server. See decision 14. |
-| Build board | Not built. A copy of tenchefs in `board/`. See decision 11. |
+| Build board | Not built. Its code goes into the tenchefs repository. See decision 11. |
 
 ## Where things are
 

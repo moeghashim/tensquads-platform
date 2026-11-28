@@ -52,6 +52,7 @@ These rules apply to each agent and each person that changes this repository.
 
 - The platform is the product. The build board is the tool on tenchefs.
 - Each requirement belongs to one of the two. The prefix BRD is the build board.
+- The code of the build board is in the tenchefs repository. See `docs/STACK.md` for the link. Do not put it here.
 - "The business control panel" is a part of the platform. Do not use "control panel" for the build board.
 
 ## Git

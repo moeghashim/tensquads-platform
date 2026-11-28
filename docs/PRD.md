@@ -29,7 +29,7 @@ The column "Build" shows the progress of a requirement.
 | --- | --- |
 | `not-built` | No code for it. |
 | `in-work` | A build job is open for it. |
-| `built` | Its check exists and passes in CI. `make verify` refuses this value if no file in `tests/` or `models/` names the ID. |
+| `built` | Its check exists and passes in CI. `make verify` refuses this value if no file in `tests/`, `models/` or `records/` names the ID. |
 
 ## 2. The two things we build
 
@@ -40,7 +40,7 @@ We build two things at the same time. Each one has its own users, its own base a
 | What it is | The product. A business owner uses it. | The tool that we use to build the platform. |
 | Users | Business owners | The tensquads team and the build agents |
 | Screens are made with | tensquads-ui | tenchefs |
-| Where the code is | This repository | This repository, in the folder `board/`. It starts as a copy of tenchefs. See decision 11. |
+| Where the code is | This repository | The tenchefs repository, in one new folder. See decision 11. |
 | Where it runs | One Node server. See decision 14. | One Node server |
 | What it holds | Petra, Machu, the business control panel, the chat screen and the panel screen of the owner | Channels, the inbox, a home for each bot, the architecture views, the company template view, the live system view, the progress view |
 | Requirements | Sections 6.1 to 6.7. IDs: OWN, PNL, REQ, TRG, MCH, CON, EVD | Section 7. IDs: BRD |
@@ -206,7 +206,7 @@ The owner set this order on 28 November 2026.
 
 ## 7. Requirements of the build board
 
-The build board is a copy of tenchefs with new views. Decisions 1, 2 and 4 apply to each view.
+The build board is tenchefs with new views. Its code and its tests are in the tenchefs repository. Q22 asks how this file learns that a board requirement is built. Decisions 1, 2 and 4 apply to each view.
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
