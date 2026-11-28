@@ -16,12 +16,12 @@ Design only. This repository has no product code yet.
 | Part | State |
 | --- | --- |
 | Product plan | Written. See `docs/PLAN.md`. |
-| Requirements | 71 decided, 0 proposed, 1 unknown, 0 built. See `docs/PRD.md`. |
+| Requirements | 68 decided, 1 unknown, 10 for a later version, 0 built. See `docs/PRD.md`. |
 | Stack | Listed. Nobody has tested a tool. See `docs/STACK.md`. |
-| Decisions | 18 approved. See `docs/DECISIONS.md`. |
+| Decisions | 24 approved. See `docs/DECISIONS.md`. |
 | Open questions | See `docs/OPEN-QUESTIONS.md`. |
 | Petra | Not built. Described in `bots/petra/bot.json`. |
-| Machu, the research bot | Not built. Described in `bots/machu/bot.json`. |
+| Machu, the research bot | Not built. A demo in version 1. Described in `bots/machu/bot.json`. |
 | Runtime | Not built. One Node server. See decision 14. |
 | Build board | Not built. Its code goes into the tenchefs repository. See decision 11. |
 

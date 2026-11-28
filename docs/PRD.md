@@ -1,6 +1,6 @@
 # Requirements: the tensquads platform and the build board, version 1
 
-Status: draft. The owner of the project has not approved this file.
+The owner of the project decided each requirement row on 28 November 2026. The owner has not approved the text of sections 3, 4 and 9.
 
 ## 1. How to read this file
 
@@ -11,6 +11,7 @@ Each requirement has a status and a check.
 | `decided` | The owner of the project stated it or approved it. Build it. |
 | `proposed` | Someone proposed it. The owner has not approved it. Do not build on it. |
 | `unknown` | We know that we need it, but an open question blocks it. Do not build it. |
+| `later` | The owner decided it for a later version. Do not build it in version 1. |
 
 | Check | Meaning |
 | --- | --- |
@@ -95,11 +96,13 @@ We have not talked to a real owner about this product. The problem and the user 
 
 - The business control panel.
 - Petra, with the request path and the trigger path.
-- One bot: Machu, the research bot.
+- One bot: Machu, the research bot, as a demo. He returns a fixed result. See decision 19.
+- The setup of a bot: the contract with Petra, the description file, and how Petra starts and stops a bot.
 - One business type, with one starting panel.
 
 ### Out of the platform
 
+- The real Machu: the search and scrape tools, the check of each source, and the limits of a job. These rows have the status `later`.
 - Other bots, for example the website builder and customer support.
 - More than one company template.
 - Numbers from connected sales and marketing tools. In version 1, the owner types the numbers.
@@ -119,6 +122,7 @@ We have not talked to a real owner about this product. The problem and the user 
 | OWN-4 | The owner approves or declines with one button on the chat screen. This applies to an action that needs a yes and to a proposed change to the panel. | decided | test | A test sends an approval request, presses each button, and confirms the two different next states. | None | not-built |
 | OWN-5 | The owner changes the mission, the goals, the stage, the limits and the performance numbers on a panel screen. | decided | test | A test changes each part on the panel screen and confirms the new value and a new version number. | None | not-built |
 | OWN-6 | The owner signs in. The owner sees only the data of the business of that owner. | unknown | test | A test signs in as one owner and confirms that the data of a second business is not readable. | Q18 | not-built |
+| OWN-7 | Each screen of the owner is in English and in Arabic. The Arabic screen reads from right to left. | decided | test | A test opens each screen in the two languages and confirms the text and the direction. | None | not-built |
 
 ### 6.2 The control panel
 
@@ -132,8 +136,9 @@ We have not talked to a real owner about this product. The problem and the user 
 | PNL-6 | Petra can propose a change to the market position. The change applies only after the owner approves it. | decided | model | The rule "The panel changes only after the owner approves" holds. | None | not-built |
 | PNL-7 | Each approved change gives the panel a new version number. | decided | model, test | The version after an approved change is the old version plus one. A declined change does not change the version. | None | not-built |
 | PNL-8 | Each old version of the panel stays readable. | decided | test | A test approves two changes and reads version 1 again. | None | not-built |
-| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. | decided | test | A test refuses a goal that has no measure. | None | not-built |
+| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. The system keeps each typed number with its date. Code compares the new number with the number before, and sets the trend: up, flat or down. | decided | test | A test refuses a goal that has no measure. A test types two numbers and confirms the trend. | None | not-built |
 | PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. In version 1, the code compares the current value with the target only. | decided | test | A test gives fixed numbers and confirms the status. | None | not-built |
+| PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | Q2 | not-built |
 
 ### 6.3 Petra: the request path
 
@@ -144,11 +149,12 @@ We have not talked to a real owner about this product. The problem and the user 
 | REQ-3 | If the confidence of an answer is below the threshold, Petra asks the owner. The threshold starts at 0.90. | decided | model, test | A test gives a fixed answer below the threshold and confirms that the next state is "Waiting for owner". | None | not-built |
 | REQ-4 | Each decision records the version of the panel that it used. | decided | model, test | The rule "Each decision records a panel version" holds. A test reads the record. | None | not-built |
 | REQ-5 | Petra declines a request for an action that the limits never allow. She tells the owner the reason. | decided | model, test | A test sends a request for an action in the "never allowed" list and confirms the state "Declined" and one message to the owner. | None | not-built |
-| REQ-6 | An action that needs a yes does not start before the owner says yes. | decided | model | The rule "Petra never starts a spend without a yes from the owner" holds. | None | not-built |
+| REQ-6 | An action that needs a yes does not start before the owner says yes. In version 1, only a change to the panel needs a yes. In version 2, a research job above the cost limit also needs a yes. | decided | model | The rule "Petra never starts a spend without a yes from the owner" holds. | None | not-built |
 | REQ-7 | The last answer on the request path is one of four: do it now, queue it, ask the owner, or decline. | decided | test | A test refuses a different answer. | None | not-built |
 | REQ-8 | A request that Petra accepts starts now if Machu is free. It goes to the queue if Machu is busy. | decided | test | A test sends two requests. It confirms that the second one waits and that it starts when the first job ends. | None | not-built |
 | REQ-9 | Each request ends in one of three states: Done, Declined or Failed. | decided | model | The rule "Each request ends in Done, Declined or Failed" holds. | None | not-built |
 | REQ-10 | When Petra gives work to a bot, she tells the owner that the work has started. | decided | test | A test confirms one message to the owner after the work order. | None | not-built |
+| REQ-11 | Petra answers in the language of the message of the owner: English or Arabic. | decided | test | A test sends one English request and one Arabic request, and confirms the language of each answer. | Q4 | not-built |
 
 ### 6.4 Petra: the trigger path
 
@@ -166,16 +172,19 @@ We have not talked to a real owner about this product. The problem and the user 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| MCH-1 | Machu can research the wider market of the business. | decided | test | A test runs the job with saved tool answers and confirms a report with one finding or more. | Q9 | not-built |
-| MCH-2 | Machu can research one specified location. | decided | test | The same test, with a location question. | Q9 | not-built |
-| MCH-3 | Machu can read the website of a competitor. | decided | record | Code fetches the page again and confirms that the text of each finding is on it. | Q9 | not-built |
-| MCH-4 | Machu can read the Google Maps reviews of a competitor, through a provider. | decided | record | Code fetches the reviews again and confirms that the text of each finding is in them. | Q9 | not-built |
-| MCH-5 | Machu works as a loop: plan, call tools, check the evidence, then report or search again. | decided | model | The model has these states and no other path to a report. | None | not-built |
+| MCH-1 | Machu can research the wider market of the business. | later | test | A test runs the job with saved tool answers and confirms a report with one finding or more. | None | not-built |
+| MCH-2 | Machu can research one specified location. | later | test | The same test, with a location question. | None | not-built |
+| MCH-3 | Machu can read the website of a competitor. | later | record | Code fetches the page again and confirms that the text of each finding is on it. | None | not-built |
+| MCH-4 | Machu can read the Google Maps reviews of a competitor, through a provider. | later | record | Code fetches the reviews again and confirms that the text of each finding is in them. | None | not-built |
+| MCH-5 | Machu works as a loop: plan, call tools, check the evidence, then report or search again. | later | model | The model has these states and no other path to a report. | None | not-built |
 | MCH-6 | Each finding in a report has a source. | decided | model, test | The rule "A report never holds a finding without a source" holds. A test refuses a report with a finding that has no source. | None | not-built |
-| MCH-7 | Plain code fetches each source again and confirms that the text of the finding is there. | decided | record | A test gives one true source and one false source and confirms that the code refuses the false one. | None | not-built |
-| MCH-8 | Machu saves the text of each page that he uses, with the time and a hash. | decided | test | A test confirms one saved copy for each source of a report. | None | not-built |
+| MCH-7 | Each finding holds an exact quote. Plain code confirms that the quote is in the saved copy of the page. Code also fetches a sample of live pages again, only as a warning. | later | record | A test gives one true quote and one false quote and confirms that the code refuses the false one. | None | not-built |
+| MCH-8 | Plain tool code saves the text of each page that Machu uses, with the time and a hash. The model cannot write this copy. | later | test | A test confirms one saved copy for each source of a report. | None | not-built |
 | MCH-9 | Machu stops when Petra sends an abort. | decided | model, test | The model has the step. A test aborts a running job and confirms the state "Aborted". | None | not-built |
 | MCH-10 | A job that waits for a slow tool wakes when the result arrives, or fails at its deadline. | decided | model | The rule "A sleeping task always wakes or fails at its deadline" holds. | None | not-built |
+| MCH-11 | In version 1, Machu is a demo. He returns a fixed result with sources for each work order. He calls no outside tool. | decided | test | A test sends a work order and confirms the fixed result. It also confirms that Machu made no outside call. | None | not-built |
+| MCH-12 | When a search gives no new result, Machu stops and reports what he has. He also says what he did not find. A job has a maximum number of search rounds. | later | test | A test gives tools that return nothing and confirms that the job ends with a report. | None | not-built |
+| MCH-13 | Machu treats all text from a page or a review as data, not as instructions. | later | test | A test gives a page with a hidden instruction and confirms that the report does not follow it. | None | not-built |
 
 ### 6.6 The contract between Petra and a bot
 
@@ -187,6 +196,7 @@ We have not talked to a real owner about this product. The problem and the user 
 | CON-4 | A bot can ask Petra a question. The bot waits until Petra answers. | decided | model, test | The model has the step. A test confirms that the bot does not continue before the answer. | None | not-built |
 | CON-5 | Bots do not talk to each other. Each message between bots goes through Petra. | decided | model | The model has no step from one bot to a different bot. | None | not-built |
 | CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None | not-built |
+| CON-7 | A job has a cost limit. At the limit, the bot stops and reports what it has. | later | test | A test gives a low limit and confirms that the job stops at the limit. | None | not-built |
 
 ### 6.7 Records and recovery
 
@@ -201,11 +211,13 @@ We have not talked to a real owner about this product. The problem and the user 
 
 The owner set this order on 28 November 2026.
 
-1. Build Petra and Machu first, and test them with a test tool. Build the web app for the owner after that.
-2. Build the request path before the trigger path.
-3. For Machu, build MCH-3 first, because it is the easiest to verify. Build MCH-1 last, because "the wider market" is the least exact.
+1. Build the panel approval first. It is the smallest block that has states. Its issue includes the TLA+ model, the state recorder and the check in verify. See decision 21.
+2. Build Petra and the demo Machu next, and test them with a test tool. Build the web app for the owner after that.
+3. Build the request path before the trigger path.
 4. Build TRG-2 after the request path. Build TRG-6 after TRG-2.
 5. For TRG-5, build "tell now" and "ask for a decision" first. Build the weekly summary last.
+
+For version 2, the real Machu: build MCH-3 first, because it is the easiest to verify. Build MCH-1 last, because "the wider market" is the least exact.
 
 ## 7. Requirements of the build board
 
@@ -235,6 +247,7 @@ The build board is tenchefs with new views. Its code and its tests are in the te
 
 ## 8. What version 1 does not promise
 
+- In version 1, the results of Machu are demo data. They are not real research.
 - A source can be wrong. MCH-7 proves that the source says it. It does not prove that it is true.
 - The decision model can give a wrong answer with high confidence. REQ-3 does not catch that.
 - No requirement says how fast the system answers. We have no number for it.
@@ -264,7 +277,7 @@ The owner approved this order on 28 November 2026. See decision 12.
 
 `make verify` confirms each number in this table.
 
-| Part | Decided | Proposed | Unknown | Built |
-| --- | --- | --- | --- | --- |
-| platform | 52 | 0 | 1 | 0 |
-| board | 19 | 0 | 0 | 0 |
+| Part | Decided | Proposed | Unknown | Later | Built |
+| --- | --- | --- | --- | --- | --- |
+| platform | 49 | 0 | 1 | 10 | 0 |
+| board | 19 | 0 | 0 | 0 | 0 |

@@ -14,13 +14,13 @@ These rules apply to each agent and each person that changes this repository.
 
 1. Read `docs/DECISIONS.md`. The decisions there are approved. Do not work against them.
 2. Read `docs/OPEN-QUESTIONS.md`. Do not build on a question that is open. Ask in the channel of the building block.
-3. Read `docs/PRD.md`. Build a requirement only if its status is `decided` and no open question blocks it.
+3. Read `docs/PRD.md`. Build a requirement only if its status is `decided` and no open question blocks it. Do not build a requirement with the status `later`.
 4. Read `docs/STACK.md` before you use an outside tool. Use the link in that file. Do not search for the tool by its name.
 5. Read the `bot.json` of the bot that you change.
 
 ## How a change moves
 
-1. Each job is one GitHub issue. The issue names one requirement of `docs/PRD.md`.
+1. Each job is one GitHub issue. The issue lists the requirements of `docs/PRD.md` that it covers.
 2. The chief of staff agent posts one thread for the issue on the build board, and starts one worker agent.
 3. The worker uses the branch `ticket-<number of the issue>`.
 4. If the change is to the behaviour of a block that has states, change its model first. See decision 3.
@@ -41,6 +41,7 @@ These rules apply to each agent and each person that changes this repository.
 ## What only a person can do
 
 - Add, remove or weaken a rule in a model.
+- Merge a pull request. An agent never merges. See decision 22.
 - Approve a decision in `docs/DECISIONS.md`.
 - Close a question in `docs/OPEN-QUESTIONS.md`.
 - Change the status of a requirement in `docs/PRD.md` to `decided`.

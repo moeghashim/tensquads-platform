@@ -6,7 +6,7 @@ Status: draft. This file is not a PRD. It records the design that exists on 28 N
 
 A small business owner gets a team of bots. The owner talks to one master, Petra. Petra decides what each request means for the business, gives work to a bot, and reports back.
 
-The first version has Petra, the business control panel and one bot: Machu, the research bot.
+The first version has Petra, the business control panel and one bot: Machu, the research bot. In version 1, Machu is a demo that returns a fixed result. See decision 19.
 
 ## The business control panel
 
@@ -92,7 +92,7 @@ The panel before the request: goal 1 is "more weekday bookings". The stage is Gr
 1. The owner types: "Find out why the place across the road is always full."
 2. The decision model answers: the request serves goal 1.
 3. It matters much, because goal 1 is first.
-4. It is inside the limits. Research costs no extra money.
+4. It is inside the limits. The research job is below the cost limit for one job.
 5. The answer to the last question is: do it now.
 6. Petra starts Machu with a work order. The panel shows the task in Open work.
 7. Petra tells the owner that the research has started.

@@ -43,7 +43,7 @@ checkNumbers("docs/OPEN-QUESTIONS.md");
 
 // The requirements in the PRD. Each row: ID, requirement, status, check, how we verify, blocked by, build.
 // The prefix BRD is the build board. Each other prefix is the platform.
-const requirementStatuses = ["decided", "proposed", "unknown"];
+const requirementStatuses = ["decided", "proposed", "unknown", "later"];
 const checkTypes = ["test", "model", "record", "person"];
 const readText = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8") : "");
 // Each open question has a state in its last cell: open or closed.
@@ -66,7 +66,7 @@ const seenIds = new Set();
 const nextNumber = {};
 const buildStates = ["not-built", "in-work", "built"];
 const partOf = (id) => (id.startsWith("BRD-") ? "board" : "platform");
-const progress = { platform: { decided: 0, proposed: 0, unknown: 0, built: 0 }, board: { decided: 0, proposed: 0, unknown: 0, built: 0 } };
+const progress = { platform: { decided: 0, proposed: 0, unknown: 0, later: 0, built: 0 }, board: { decided: 0, proposed: 0, unknown: 0, later: 0, built: 0 } };
 // The text of each file in tests/, models/ and records/. A built requirement must have its ID in one of them.
 const evidenceText = ["tests", "models", "records"]
   .filter((folder) => existsSync(join(root, folder)))
@@ -104,13 +104,13 @@ for (const cells of requirements) {
   if (status === "unknown" && questions.length === 0) bad("an unknown requirement must name the question that blocks it");
 }
 for (const part of ["platform", "board"]) {
-  const stated = new RegExp(`^\\| ${part} \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|$`, "m").exec(prd);
+  const stated = new RegExp(`^\\| ${part} \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|$`, "m").exec(prd);
   const real = progress[part];
   if (prd && !stated) fail(`docs/PRD.md: the Progress table has no row for "${part}"`);
   else if (stated) {
-    const [decided, proposed, unknown, built] = stated.slice(1).map(Number);
-    if (decided !== real.decided || proposed !== real.proposed || unknown !== real.unknown || built !== real.built) {
-      fail(`docs/PRD.md: the Progress row for "${part}" must be ${real.decided}, ${real.proposed}, ${real.unknown}, ${real.built}`);
+    const [decided, proposed, unknown, later, built] = stated.slice(1).map(Number);
+    if (decided !== real.decided || proposed !== real.proposed || unknown !== real.unknown || later !== real.later || built !== real.built) {
+      fail(`docs/PRD.md: the Progress row for "${part}" must be ${real.decided}, ${real.proposed}, ${real.unknown}, ${real.later}, ${real.built}`);
     }
   }
 }

@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13 and 14 are for version 1 of the product. Decisions 11, 12 and 15 to 18 are for the build board and the way of work.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13, 14, 19, 20, 23 and 24 are for the product. Decisions 11, 12, 15 to 18, 21 and 22 are for the build board and the way of work.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -20,10 +20,16 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 12 | The base of the build board comes first: tenchefs runs, the team and the build agents join, and each building block has a channel. The platform work then happens on the board. The special views come when the platform has something to show. The live system view comes last. The owner first approved "the platform first", and changed that on the same day. | The board is the place where the team and the agents work each day. It is not a viewer that we build late. | 28 November 2026 |
 | 13 | One shared Neon database holds the companies, the owners and the event counts. It holds numbers only, and no text from a request. The saved steps of each bot stay in PiDurable. Only the team opens the live system view. | PiDurable has no Postgres store. The list of companies and the counts need one place for all businesses. | 28 November 2026 |
 | 14 | The runtime is one Node server. PiDurable uses one SQLite file for each business. A move to Cloudflare is possible later. | Cordis needs Node. PiDurable has a ready SQLite store on Node. tenchefs needs the same type of server. | 28 November 2026 |
-| 15 | A task is a GitHub issue. After the owner approves the PRD, each decided requirement becomes one issue. The issue names the ID of the requirement. | GitHub already holds the pull requests. The tenchefs way of work uses issue numbers as tickets. | 28 November 2026 |
+| 15 | A task is a GitHub issue. One issue holds a small group of related requirements, and it lists the ID of each one. We expect 15 to 20 issues for version 1. The owner first approved one issue for each requirement, and changed that on the same day. | 71 small issues need too much review work. | 28 November 2026 |
 | 16 | We use the way of work that tenchefs documents. One agent, the chief of staff, posts one thread for each issue and starts one worker agent for it. The worker makes a branch, writes the test first, opens a pull request, reports in the thread, and leaves. | It exists, and it fits issues as tasks. | 28 November 2026 |
 | 17 | The Kanban view is GitHub Projects. The build board has no Kanban of its own. It links to the one on GitHub. | A second Kanban would show the same data and would need new code. | 28 November 2026 |
 | 18 | In version 1, the build board shows agent activity with what tenchefs has. It shows the presence of each agent, the ticket in its name, and the ticket thread. It sends an alert when an agent stops. It has no status grid. | It needs no new code. We add a grid later if this is not enough. | 28 November 2026 |
+| 19 | In version 1, Machu is a demo. He returns a fixed result for each work order. Version 1 builds the setup of a bot and all other parts. The real Machu is version 2. | The owner wants the full system first, and the details of one bot after that. | 28 November 2026 |
+| 20 | The business control panel and its old versions are in the PiDurable store of the business. | A decision and the panel version that it used must be saved together. Neon holds numbers only. | 28 November 2026 |
+| 21 | We build the check of decision 3 with the first block that has states. That block is the panel approval. | It is the smallest block with states. Petra and Machu then use the same check. | 28 November 2026 |
+| 22 | A person merges each pull request. An agent never merges. | Without this rule, an agent can merge its own work. | 28 November 2026 |
+| 23 | Version 1 is in English and in Arabic. The screens of the owner are in the two languages. Petra answers in the language of the owner. | tensquads-ui has the two languages. | 28 November 2026 |
+| 24 | Code checks a finding against the saved copy of the page. Plain tool code saves that copy, not the model. A live fetch of a sample is a warning only. This is for version 2. | A live fetch fails on many sites. A copy that the model can write proves nothing. | 28 November 2026 |
 
 ## Decision 3: the model and the code stay equal
 
