@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const errors = [];
+const isText = (value) => typeof value === "string" && value.trim() !== "";
 const fail = (message) => errors.push(message);
 
 const requiredFiles = [
@@ -15,6 +16,8 @@ const requiredFiles = [
   "docs/DECISIONS.md",
   "docs/DONE-RECORD.md",
   "docs/OPEN-QUESTIONS.md",
+  "docs/PRD.md",
+  "docs/STACK.md",
   "bots/README.md",
 ];
 for (const file of requiredFiles) {
@@ -38,11 +41,60 @@ const checkNumbers = (file) => {
 checkNumbers("docs/DECISIONS.md");
 checkNumbers("docs/OPEN-QUESTIONS.md");
 
+// The requirements in the PRD. Each row: ID, requirement, status, check, how we verify, blocked by.
+const requirementStatuses = ["decided", "proposed", "unknown"];
+const checkTypes = ["test", "model", "record", "person"];
+const readText = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8") : "");
+const questionNumbers = new Set(
+  readText("docs/OPEN-QUESTIONS.md")
+    .split("\n")
+    .map((line) => /^\|\s*(\d+)\s*\|/.exec(line))
+    .filter(Boolean)
+    .map((match) => Number(match[1])),
+);
+const prd = readText("docs/PRD.md");
+const requirements = prd
+  .split("\n")
+  .filter((line) => /^\| [A-Z]{3}-\d+ \|/.test(line))
+  .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
+if (prd && requirements.length === 0) fail("docs/PRD.md: no requirement rows found");
+const seenIds = new Set();
+const nextNumber = {};
+const statusCounts = { decided: 0, proposed: 0, unknown: 0 };
+for (const cells of requirements) {
+  const [id, text, status, check, how, blockedBy] = cells;
+  const bad = (message) => fail(`docs/PRD.md ${id}: ${message}`);
+  if (cells.length !== 6) bad(`the row has ${cells.length} cells, not 6`);
+  if (seenIds.has(id)) bad("the ID is used twice");
+  seenIds.add(id);
+  const [prefix, number] = id.split("-");
+  nextNumber[prefix] = (nextNumber[prefix] ?? 0) + 1;
+  if (Number(number) !== nextNumber[prefix]) bad(`the number must be ${nextNumber[prefix]}`);
+  if (!isText(text)) bad("the requirement has no text");
+  if (!requirementStatuses.includes(status)) bad(`the status must be one of: ${requirementStatuses.join(", ")}`);
+  else statusCounts[status] += 1;
+  const checks = (check ?? "").split(",").map((item) => item.trim());
+  if (checks.some((item) => !checkTypes.includes(item))) bad(`the check must be one or more of: ${checkTypes.join(", ")}`);
+  if (!isText(how)) bad(`"How we verify" is empty`);
+  const questions = [...(blockedBy ?? "").matchAll(/Q(\d+)/g)].map((match) => Number(match[1]));
+  if (blockedBy !== "None" && questions.length === 0) bad(`"Blocked by" must be "None" or name a question, for example Q5`);
+  for (const q of questions) {
+    if (!questionNumbers.has(q)) bad(`Q${q} is not in docs/OPEN-QUESTIONS.md`);
+  }
+  if (status === "unknown" && questions.length === 0) bad("an unknown requirement must name the question that blocks it");
+}
+for (const status of requirementStatuses) {
+  const stated = new RegExp(`^\\| ${status} \\| (\\d+) \\|$`, "m").exec(prd);
+  if (prd && !stated) fail(`docs/PRD.md: the Counts table has no row for "${status}"`);
+  else if (stated && Number(stated[1]) !== statusCounts[status]) {
+    fail(`docs/PRD.md: the Counts table says ${stated[1]} ${status}, but the file has ${statusCounts[status]}`);
+  }
+}
+
 // Each bot folder must have a valid bot.json.
 const kinds = ["master", "bot"];
 const statuses = ["not-built", "in-work", "built"];
 const deciders = ["jev", "model", "code", "person", "tool"];
-const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isTextList = (value) => Array.isArray(value) && value.length > 0 && value.every(isText);
 
 const botsDir = join(root, "bots");
@@ -123,4 +175,4 @@ if (errors.length > 0) {
   for (const error of errors) console.error(`  - ${error}`);
   process.exit(1);
 }
-console.log(`verify passed: ${requiredFiles.length} files, ${botNames.length} bots`);
+console.log(`verify passed: ${requiredFiles.length} files, ${botNames.length} bots, ${requirements.length} requirements`);

@@ -9,6 +9,8 @@ Design only. This repository has no product code yet.
 | Part | State |
 | --- | --- |
 | Product plan | Written. See `docs/PLAN.md`. |
+| Requirements | Draft, not approved. See `docs/PRD.md`. |
+| Stack | Listed. No tool is tested. See `docs/STACK.md`. |
 | Decisions | Four approved. See `docs/DECISIONS.md`. |
 | Open questions | See `docs/OPEN-QUESTIONS.md`. |
 | Petra | Not built. Described in `bots/petra/bot.json`. |
@@ -21,6 +23,8 @@ Design only. This repository has no product code yet.
 | --- | --- |
 | `AGENTS.md` | The rules for each agent that works in this repository. Read it first. |
 | `docs/PLAN.md` | The product: the control panel, how Petra decides, one example. |
+| `docs/PRD.md` | The requirements of version 1. Each one has a status and a check. |
+| `docs/STACK.md` | Each outside tool, with its link, its state and its known risk. |
 | `docs/DECISIONS.md` | The approved decisions and the rule for models and code. |
 | `docs/DONE-RECORD.md` | How a job proves that it is done. |
 | `docs/OPEN-QUESTIONS.md` | What is not decided. Do not build on these. |

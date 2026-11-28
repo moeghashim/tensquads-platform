@@ -12,7 +12,9 @@ These rules apply to each agent and each person that changes this repository.
 
 1. Read `docs/DECISIONS.md`. The decisions there are approved. Do not work against them.
 2. Read `docs/OPEN-QUESTIONS.md`. Do not build on a question that is open. Ask in the channel of the building block.
-3. Read the `bot.json` of the bot that you change.
+3. Read `docs/PRD.md`. Build a requirement only if its status is `decided` and no open question blocks it.
+4. Read `docs/STACK.md` before you use an outside tool. Use the link in that file. Do not search for the tool by its name.
+5. Read the `bot.json` of the bot that you change.
 
 ## How a change moves
 
@@ -34,6 +36,8 @@ These rules apply to each agent and each person that changes this repository.
 - Add, remove or weaken a rule in a model.
 - Approve a decision in `docs/DECISIONS.md`.
 - Close a question in `docs/OPEN-QUESTIONS.md`.
+- Change the status of a requirement in `docs/PRD.md` to `decided`.
+- Change the state of a tool in `docs/STACK.md` to "Chosen".
 
 ## Bots and build agents
 
@@ -44,6 +48,7 @@ These rules apply to each agent and each person that changes this repository.
 ## Git
 
 - Commit as `Moe Ghashim <mohanadgh@gmail.com>`, unless the owner of the repository tells you a different identity.
+- Add a sign-off line to each commit: `git commit -s`. The repository checks it on each pull request.
 - Use one branch for each job. Do not push to `main`.
 - Do not commit secrets.
 
