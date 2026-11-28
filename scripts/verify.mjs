@@ -41,7 +41,8 @@ const checkNumbers = (file) => {
 checkNumbers("docs/DECISIONS.md");
 checkNumbers("docs/OPEN-QUESTIONS.md");
 
-// The requirements in the PRD. Each row: ID, requirement, status, check, how we verify, blocked by.
+// The requirements in the PRD. Each row: ID, requirement, status, check, how we verify, blocked by, build.
+// The prefix BRD is the build board. Each other prefix is the platform.
 const requirementStatuses = ["decided", "proposed", "unknown"];
 const checkTypes = ["test", "model", "record", "person"];
 const readText = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8") : "");
@@ -63,11 +64,20 @@ const requirements = prd
 if (prd && requirements.length === 0) fail("docs/PRD.md: no requirement rows found");
 const seenIds = new Set();
 const nextNumber = {};
-const statusCounts = { decided: 0, proposed: 0, unknown: 0 };
+const buildStates = ["not-built", "in-work", "built"];
+const partOf = (id) => (id.startsWith("BRD-") ? "board" : "platform");
+const progress = { platform: { decided: 0, proposed: 0, unknown: 0, built: 0 }, board: { decided: 0, proposed: 0, unknown: 0, built: 0 } };
+// The text of each file in tests/ and models/. A built requirement must have its ID in one of them.
+const evidenceText = ["tests", "models"]
+  .filter((folder) => existsSync(join(root, folder)))
+  .flatMap((folder) => readdirSync(join(root, folder), { recursive: true }).map((name) => join(root, folder, String(name))))
+  .filter((path) => statSync(path).isFile())
+  .map((path) => readFileSync(path, "utf8"))
+  .join("\n");
 for (const cells of requirements) {
-  const [id, text, status, check, how, blockedBy] = cells;
+  const [id, text, status, check, how, blockedBy, build] = cells;
   const bad = (message) => fail(`docs/PRD.md ${id}: ${message}`);
-  if (cells.length !== 6) bad(`the row has ${cells.length} cells, not 6`);
+  if (cells.length !== 7) bad(`the row has ${cells.length} cells, not 7`);
   if (seenIds.has(id)) bad("the ID is used twice");
   seenIds.add(id);
   const [prefix, number] = id.split("-");
@@ -75,7 +85,13 @@ for (const cells of requirements) {
   if (Number(number) !== nextNumber[prefix]) bad(`the number must be ${nextNumber[prefix]}`);
   if (!isText(text)) bad("the requirement has no text");
   if (!requirementStatuses.includes(status)) bad(`the status must be one of: ${requirementStatuses.join(", ")}`);
-  else statusCounts[status] += 1;
+  else progress[partOf(id)][status] += 1;
+  if (!buildStates.includes(build)) bad(`"Build" must be one of: ${buildStates.join(", ")}`);
+  if (build === "built") {
+    progress[partOf(id)].built += 1;
+    if (status !== "decided") bad("a requirement that is not decided cannot be built");
+    if (!new RegExp(`\\b${id}\\b`).test(evidenceText)) bad("it is built, but no file in tests/ or models/ names this ID");
+  }
   const checks = (check ?? "").split(",").map((item) => item.trim());
   if (checks.some((item) => !checkTypes.includes(item))) bad(`the check must be one or more of: ${checkTypes.join(", ")}`);
   if (!isText(how)) bad(`"How we verify" is empty`);
@@ -87,11 +103,15 @@ for (const cells of requirements) {
   }
   if (status === "unknown" && questions.length === 0) bad("an unknown requirement must name the question that blocks it");
 }
-for (const status of requirementStatuses) {
-  const stated = new RegExp(`^\\| ${status} \\| (\\d+) \\|$`, "m").exec(prd);
-  if (prd && !stated) fail(`docs/PRD.md: the Counts table has no row for "${status}"`);
-  else if (stated && Number(stated[1]) !== statusCounts[status]) {
-    fail(`docs/PRD.md: the Counts table says ${stated[1]} ${status}, but the file has ${statusCounts[status]}`);
+for (const part of ["platform", "board"]) {
+  const stated = new RegExp(`^\\| ${part} \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|$`, "m").exec(prd);
+  const real = progress[part];
+  if (prd && !stated) fail(`docs/PRD.md: the Progress table has no row for "${part}"`);
+  else if (stated) {
+    const [decided, proposed, unknown, built] = stated.slice(1).map(Number);
+    if (decided !== real.decided || proposed !== real.proposed || unknown !== real.unknown || built !== real.built) {
+      fail(`docs/PRD.md: the Progress row for "${part}" must be ${real.decided}, ${real.proposed}, ${real.unknown}, ${real.built}`);
+    }
   }
 }
 

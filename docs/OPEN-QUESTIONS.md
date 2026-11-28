@@ -20,5 +20,7 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 14 | How do we calculate the normal range of a performance number? | Closed for version 1. See decision 9. | PNL-10, TRG-2 | closed |
 | 15 | What does the owner use to talk to Petra? | Closed. See decision 10. | OWN-1, OWN-2, REQ-10 | closed |
 | 16 | Is Performance in version 1? It needs numbers from sales and marketing tools, and the system has no connected tool. | Closed. See decision 5. | PNL-9, PNL-10, TRG-2, TRG-6, TRG-7 | closed |
-| 17 | How do we measure that version 1 works? | The four measures in `docs/PRD.md`, section 7. The targets are not set. | The end of version 1 | open |
+| 17 | How do we measure that version 1 works? | The four measures in `docs/PRD.md`, section 9. The targets are not set. | The end of version 1 | open |
 | 18 | How does the owner sign in to the web app? | Not set. No tool in `docs/STACK.md` covers it. | OWN-6 | open |
+| 19 | Where does the code of the build board go? | In the tenchefs repository, in one new folder. This repository holds the files that the board reads. | BRD-1, BRD-7, BRD-8, BRD-9, BRD-13 | open |
+| 20 | Where do the numbers of all companies come from, and who can see them? | Each business sends its events to one shared store. Only the team can open the view. It shows numbers only, and no text from a request. | BRD-12 | open |

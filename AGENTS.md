@@ -32,6 +32,7 @@ These rules apply to each agent and each person that changes this repository.
 - Your report that the job is done is a claim. It is not evidence.
 - You must not write or change your own done record.
 - You must not change a check to make it pass. If a check is wrong, say so in the channel and stop.
+- Set "Build" of a requirement in `docs/PRD.md` to `built` only in the pull request that adds its check. Put the ID of the requirement in the test or in the model.
 
 ## What only a person can do
 
@@ -46,6 +47,12 @@ These rules apply to each agent and each person that changes this repository.
 - A bot is part of the product. Petra and Machu are bots.
 - A build agent builds the product. You are a build agent.
 - Do not mix the two in names, folders or messages.
+
+## The platform and the build board
+
+- The platform is the product. The build board is the tool on tenchefs.
+- Each requirement belongs to one of the two. The prefix BRD is the build board.
+- "The business control panel" is a part of the platform. Do not use "control panel" for the build board.
 
 ## Git
 
