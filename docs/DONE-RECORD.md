@@ -46,7 +46,7 @@ A research job has no test suite. The evidence is different:
 
 - The checks are weak. Break the code on purpose, and confirm that a check fails.
 - The model writes code for the test, not for the goal. Keep some tests hidden from the worker.
-- The checks are written after the work. Rule 1 prevents this.
+- Someone writes the checks after the work. Rule 1 prevents this.
 
 ## Not built
 

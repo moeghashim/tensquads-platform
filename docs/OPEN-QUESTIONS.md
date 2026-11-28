@@ -19,5 +19,5 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 13 | Does the owner approve the PRD? | A draft is in `docs/PRD.md`. The owner must read it and approve or change each "proposed" requirement. | The first build jobs | open |
 | 14 | How do we calculate the normal range of a performance number? | Closed for version 1. See decision 9. | PNL-10, TRG-2 | closed |
 | 15 | What does the owner use to talk to Petra? | Not set. A web chat made with tensquads-ui is one candidate. | OWN-1, OWN-2, REQ-10 | open |
-| 16 | Is Performance in version 1? It needs numbers from sales and marketing tools, and no tool is connected. | Closed. See decision 5. | PNL-9, PNL-10, TRG-2, TRG-6, TRG-7 | closed |
+| 16 | Is Performance in version 1? It needs numbers from sales and marketing tools, and the system has no connected tool. | Closed. See decision 5. | PNL-9, PNL-10, TRG-2, TRG-6, TRG-7 | closed |
 | 17 | How do we measure that version 1 works? | The four measures in `docs/PRD.md`, section 7. The targets are not set. | The end of version 1 | open |

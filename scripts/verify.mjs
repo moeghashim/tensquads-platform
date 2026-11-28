@@ -95,6 +95,30 @@ for (const status of requirementStatuses) {
   }
 }
 
+// Simplified Technical English: no sentence longer than 25 words.
+// This check covers sentence length only. It does not check the other rules.
+const maxWords = 25;
+const markdownFiles = [
+  "README.md",
+  "AGENTS.md",
+  "bots/README.md",
+  ...(existsSync(join(root, "docs")) ? readdirSync(join(root, "docs")).filter((name) => name.endsWith(".md")).map((name) => `docs/${name}`) : []),
+];
+for (const file of markdownFiles) {
+  const text = readText(file).replace(/```[\s\S]*?```/g, "");
+  for (const line of text.split("\n")) {
+    if (line.startsWith("#") || /^\|\s*-/.test(line)) continue;
+    const parts = line.startsWith("|") ? line.split("|") : [line];
+    for (const part of parts) {
+      const plain = part.replace(/`[^`]*`/g, "CODE").replace(/^\s*([-*]|\d+\.)\s+/, "").replaceAll("**", "").trim();
+      for (const sentence of plain.split(/(?<=[.!?])\s+/)) {
+        const words = sentence.match(/[A-Za-z0-9'+\-\[\]]+/g) ?? [];
+        if (words.length > maxWords) fail(`${file}: a sentence has ${words.length} words, more than ${maxWords}: "${sentence.slice(0, 60)}..."`);
+      }
+    }
+  }
+}
+
 // Each bot folder must have a valid bot.json.
 const kinds = ["master", "bot"];
 const statuses = ["not-built", "in-work", "built"];

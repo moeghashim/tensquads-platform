@@ -32,7 +32,7 @@ Three rules apply:
 
 Petra uses the panel on two paths. On each path, a decision model answers a fixed set of questions in order. Each answer comes from a closed list and has a confidence value. If the confidence is below the threshold, Petra asks the owner.
 
-The decision model is Jev. This is proposed. See `docs/OPEN-QUESTIONS.md`.
+The decision model is Jev. The owner chose it, and nobody has tested it. See `docs/OPEN-QUESTIONS.md`.
 
 ### Request path
 

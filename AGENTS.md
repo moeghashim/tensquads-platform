@@ -7,6 +7,8 @@ These rules apply to each agent and each person that changes this repository.
 - Write in ASD-STE100 Simplified Technical English.
 - Use short sentences. Put one idea in each sentence.
 - Use the active voice and plain words. Do not use jargon.
+- Write no sentence longer than 25 words. `make verify` checks this in each Markdown file.
+- `make verify` does not check the other rules. You must check them.
 
 ## Before you start
 

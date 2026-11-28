@@ -18,7 +18,7 @@ This file lists each outside tool that the project uses or considers. Read the l
 | Tool | Link | What we use it for | State | Version read | Known risk |
 | --- | --- | --- | --- | --- | --- |
 | tenchefs | https://github.com/moeghashim/tenchefs | The build board. People and build agents talk in channels and threads. It is a copy of `mattpocock/cookout`. | Chosen. Not deployed. | Read on 27 November 2026 | It needs one process that is always on. It has no sandbox, no model settings and no task state. Each change to it makes updates from the original project harder to merge. |
-| The statechart skill | https://github.com/cursor/plugins/tree/main/pstack/skills/statechart | It checks a TLA+ model with TLC and draws the state machine. It reports the shortest path to each broken rule. | Chosen. Not tested. See decision 3. | Read on 28 November 2026 | It is made for a run on request. It needs Java. For decision 3, verify must run it. |
+| The statechart skill | https://github.com/cursor/plugins/tree/main/pstack/skills/statechart | It checks a TLA+ model with TLC and draws the state machine. It reports the shortest path to each broken rule. | Chosen. Not tested. See decision 3. | Read on 28 November 2026 | Its design is for a run on request. It needs Java. For decision 3, verify must run it. |
 | T3 Code | [LINK NOT CONFIRMED] | A window to watch one build agent on a local machine. | Not decided. | Not read | It overlaps with tenchefs. Each tool wants to be the place where people talk to agents. |
 
 ## Not decided

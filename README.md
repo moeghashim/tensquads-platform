@@ -10,7 +10,7 @@ Design only. This repository has no product code yet.
 | --- | --- |
 | Product plan | Written. See `docs/PLAN.md`. |
 | Requirements | Draft, not approved. See `docs/PRD.md`. |
-| Stack | Listed. No tool is tested. See `docs/STACK.md`. |
+| Stack | Listed. Nobody has tested a tool. See `docs/STACK.md`. |
 | Decisions | Four approved. See `docs/DECISIONS.md`. |
 | Open questions | See `docs/OPEN-QUESTIONS.md`. |
 | Petra | Not built. Described in `bots/petra/bot.json`. |
