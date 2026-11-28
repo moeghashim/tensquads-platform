@@ -1,0 +1,33 @@
+{
+  "name": "Machu",
+  "kind": "bot",
+  "status": "not-built",
+  "what": "The research bot. He researches the market, a location and competitors. Each finding in his report has a source.",
+  "model": "[MODEL NAME]",
+  "startedBy": "Petra, with a work order",
+  "stoppedBy": "Petra, with an abort. Or he finishes.",
+  "in": ["A work order: the question, the goal, the limits, the panel version"],
+  "out": ["A result: findings, and a source for each finding", "An optional proposed change to the control panel", "A question to Petra, when the work order is not clear"],
+  "loop": [
+    { "id": "1", "title": "Receive the work order", "decidedBy": "code", "status": "not-built" },
+    { "id": "2", "title": "Plan the research", "decidedBy": "model", "status": "not-built" },
+    { "id": "3", "title": "Search and scrape", "decidedBy": "tool", "status": "not-built" },
+    { "id": "4", "title": "Each finding has a source?", "decidedBy": "code", "status": "not-built" },
+    { "id": "5", "title": "Write the report", "decidedBy": "model", "status": "not-built" }
+  ],
+  "skills": [
+    { "name": "Market research", "what": "Researches the wider market for the business type.", "uses": ["Market search"], "status": "not-built" },
+    { "name": "Location research", "what": "Researches one area: who is there and what they offer.", "uses": ["Location search", "Google Maps review scrape"], "status": "not-built" },
+    { "name": "Competitor research", "what": "Reads what one competitor offers and what its customers say.", "uses": ["Website scrape", "Google Maps review scrape"], "status": "not-built" }
+  ],
+  "tools": [
+    { "name": "Market search", "what": "Researches the wider market.", "status": "not-built" },
+    { "name": "Location search", "what": "Researches one specified location.", "status": "not-built" },
+    { "name": "Website scrape", "what": "Reads a competitor website.", "status": "not-built" },
+    { "name": "Google Maps review scrape", "what": "Reads the reviews of a competitor.", "status": "not-built" }
+  ],
+  "rules": [
+    "A report never holds a finding without a source.",
+    "A sleeping task always wakes or fails at its deadline."
+  ]
+}

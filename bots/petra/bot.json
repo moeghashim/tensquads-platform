@@ -1,0 +1,42 @@
+{
+  "name": "Petra",
+  "kind": "master",
+  "status": "not-built",
+  "what": "The master. She receives each request and each trigger. She decides what to do, gives work to a bot, and talks to the owner. She does not do the work herself.",
+  "model": "[MODEL NAME]",
+  "startedBy": "An owner message, a bot result, a status change",
+  "stoppedBy": "She does not stop. She sleeps between events.",
+  "in": ["A message from the owner", "A result from a bot", "A change of a performance status"],
+  "out": ["A work order for a bot", "A message to the owner", "A proposed change to the control panel"],
+  "loop": [
+    { "id": "request-1", "title": "Read the request", "decidedBy": "model", "status": "not-built" },
+    { "id": "request-2", "title": "Read the control panel", "decidedBy": "code", "status": "not-built" },
+    { "id": "request-3", "title": "Which goal does it serve?", "decidedBy": "jev", "status": "not-built" },
+    { "id": "request-4", "title": "Inside the limits?", "decidedBy": "jev", "status": "not-built" },
+    { "id": "request-5", "title": "Give the work to a bot", "decidedBy": "code", "status": "not-built" },
+    { "id": "request-6", "title": "Ask the owner", "decidedBy": "person", "status": "not-built" },
+    { "id": "trigger-1", "title": "Read the result", "decidedBy": "model", "status": "not-built" },
+    { "id": "trigger-2", "title": "Does it change the panel?", "decidedBy": "jev", "status": "not-built" },
+    { "id": "trigger-3", "title": "Propose the change", "decidedBy": "person", "status": "not-built" },
+    { "id": "trigger-4", "title": "Tell the owner", "decidedBy": "model", "status": "not-built" }
+  ],
+  "skills": [
+    { "name": "Judge a request", "what": "Compares a request with the goals and the limits on the panel.", "uses": ["Read the panel", "Ask Jev"], "status": "not-built" },
+    { "name": "Brief a bot", "what": "Writes a work order that a bot can do without more questions.", "uses": ["Give work to a bot"], "status": "not-built" },
+    { "name": "Judge a result", "what": "Decides if a result changes the panel or touches a goal.", "uses": ["Read the panel", "Ask Jev", "Propose a panel change"], "status": "not-built" },
+    { "name": "Report to the owner", "what": "Writes the number, the probable cause and one proposed action.", "uses": ["Ask the owner"], "status": "not-built" }
+  ],
+  "tools": [
+    { "name": "Read the panel", "what": "Loads the panel and its version.", "status": "not-built" },
+    { "name": "Ask Jev", "what": "Sends a question with a closed list of answers.", "status": "not-built" },
+    { "name": "Give work to a bot", "what": "Starts a bot with a work order.", "status": "not-built" },
+    { "name": "Ask the owner", "what": "Waits for a yes or a no.", "status": "not-built" },
+    { "name": "Propose a panel change", "what": "Sends a change for approval.", "status": "not-built" }
+  ],
+  "rules": [
+    "Petra never starts a spend without a yes from the owner.",
+    "Each request ends in Done, Declined or Failed.",
+    "Each decision records a panel version.",
+    "The panel changes only after the owner approves."
+  ]
+}
