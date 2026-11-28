@@ -67,9 +67,12 @@ We have not talked to a real owner about this product. The problem and the user 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by |
 | --- | --- | --- | --- | --- | --- |
-| OWN-1 | The owner can send a request to Petra in plain words. | unknown | test | A test sends a message through the owner channel and confirms that Petra receives it as a request. | Q15 |
-| OWN-2 | The owner gets each message from Petra in the same place where the owner sends requests. | unknown | test | A test confirms that a message from Petra arrives in the owner channel. | Q15 |
+| OWN-1 | The owner can send a request to Petra in plain words, on the chat screen of a web app. | decided | test | A test sends a message through the owner channel and confirms that Petra receives it as a request. | None |
+| OWN-2 | The owner gets each message from Petra on the same chat screen. | decided | test | A test confirms that a message from Petra arrives in the owner channel. | None |
 | OWN-3 | Only Petra talks to the owner. A bot does not. | decided | model, test | The model has no step in which a bot sends a message to the owner. A test confirms that the bot has no tool that can do it. | None |
+| OWN-4 | The owner approves or declines with one button on the chat screen. This applies to an action that needs a yes and to a proposed change to the panel. | decided | test | A test sends an approval request, presses each button, and confirms the two different next states. | None |
+| OWN-5 | The owner changes the mission, the goals, the stage, the limits and the performance numbers on a panel screen. | decided | test | A test changes each part on the panel screen and confirms the new value and a new version number. | None |
+| OWN-6 | The owner signs in. The owner sees only the data of the business of that owner. | unknown | test | A test signs in as one owner and confirms that the data of a second business is not readable. | Q18 |
 
 ### 5.2 The control panel
 
@@ -98,8 +101,8 @@ We have not talked to a real owner about this product. The problem and the user 
 | REQ-6 | An action that needs a yes does not start before the owner says yes. | decided | model | The rule "Petra never starts a spend without a yes from the owner" holds. | None |
 | REQ-7 | The last answer on the request path is one of four: do it now, queue it, ask the owner, or decline. | decided | test | A test refuses a different answer. | None |
 | REQ-8 | A request that Petra accepts starts now if Machu is free. It goes to the queue if Machu is busy. | decided | test | A test sends two requests. It confirms that the second one waits and that it starts when the first job ends. | None |
-| REQ-9 | Each request ends in one of three states: Done, Declined or Failed. | proposed | model | The rule "Each request ends in Done, Declined or Failed" holds. | None |
-| REQ-10 | When Petra gives work to a bot, she tells the owner that the work has started. | decided | test | A test confirms one message to the owner after the work order. | Q15 |
+| REQ-9 | Each request ends in one of three states: Done, Declined or Failed. | decided | model | The rule "Each request ends in Done, Declined or Failed" holds. | None |
+| REQ-10 | When Petra gives work to a bot, she tells the owner that the work has started. | decided | test | A test confirms one message to the owner after the work order. | None |
 
 ### 5.4 Petra: the trigger path
 
@@ -125,16 +128,16 @@ We have not talked to a real owner about this product. The problem and the user 
 | MCH-6 | Each finding in a report has a source. | decided | model, test | The rule "A report never holds a finding without a source" holds. A test refuses a report with a finding that has no source. | None |
 | MCH-7 | Plain code fetches each source again and confirms that the text of the finding is there. | decided | record | A test gives one true source and one false source and confirms that the code refuses the false one. | None |
 | MCH-8 | Machu saves the text of each page that he uses, with the time and a hash. | decided | test | A test confirms one saved copy for each source of a report. | None |
-| MCH-9 | Machu stops when Petra sends an abort. | proposed | model, test | The model has the step. A test aborts a running job and confirms the state "Aborted". | None |
-| MCH-10 | A job that waits for a slow tool wakes when the result arrives, or fails at its deadline. | proposed | model | The rule "A sleeping task always wakes or fails at its deadline" holds. | None |
+| MCH-9 | Machu stops when Petra sends an abort. | decided | model, test | The model has the step. A test aborts a running job and confirms the state "Aborted". | None |
+| MCH-10 | A job that waits for a slow tool wakes when the result arrives, or fails at its deadline. | decided | model | The rule "A sleeping task always wakes or fails at its deadline" holds. | None |
 
 ### 5.6 The contract between Petra and a bot
 
 | ID | Requirement | Status | Check | How we verify | Blocked by |
 | --- | --- | --- | --- | --- | --- |
-| CON-1 | A work order holds the question, the goal that it serves, the limits and the panel version. | proposed | test | A test refuses a work order that does not have one of the four parts. | None |
-| CON-2 | A result holds the findings, a source for each finding, and an optional proposed change to the panel. | proposed | test | A test refuses a result with a different shape. | None |
-| CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | proposed | test | A test refuses a different state. | None |
+| CON-1 | A work order holds the question, the goal that it serves, the limits and the panel version. | decided | test | A test refuses a work order that does not have one of the four parts. | None |
+| CON-2 | A result holds the findings, a source for each finding, and an optional proposed change to the panel. | decided | test | A test refuses a result with a different shape. | None |
+| CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | decided | test | A test refuses a different state. | None |
 | CON-4 | A bot can ask Petra a question. The bot waits until Petra answers. | decided | model, test | The model has the step. A test confirms that the bot does not continue before the answer. | None |
 | CON-5 | Bots do not talk to each other. Each message between bots goes through Petra. | decided | model | The model has no step from one bot to a different bot. | None |
 | CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None |
@@ -143,7 +146,7 @@ We have not talked to a real owner about this product. The problem and the user 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by |
 | --- | --- | --- | --- | --- | --- |
-| EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | proposed | test | A test reads the record of a fixed decision and confirms the six fields. | None |
+| EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None |
 | EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q1, Q2 |
 | EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None |
 
@@ -151,10 +154,11 @@ We have not talked to a real owner about this product. The problem and the user 
 
 The owner set this order on 28 November 2026.
 
-1. Build the request path before the trigger path.
-2. For Machu, build MCH-3 first, because it is the easiest to verify. Build MCH-1 last, because "the wider market" is the least exact.
-3. Build TRG-2 after the request path. Build TRG-6 after TRG-2.
-4. For TRG-5, build "tell now" and "ask for a decision" first. Build the weekly summary last.
+1. Build Petra and Machu first, and test them with a test tool. Build the web app for the owner after that.
+2. Build the request path before the trigger path.
+3. For Machu, build MCH-3 first, because it is the easiest to verify. Build MCH-1 last, because "the wider market" is the least exact.
+4. Build TRG-2 after the request path. Build TRG-6 after TRG-2.
+5. For TRG-5, build "tell now" and "ask for a decision" first. Build the weekly summary last.
 
 ## 6. What version 1 does not promise
 
@@ -177,8 +181,8 @@ Status of this section: proposed. The targets are not set. See Q17.
 
 | Status | Requirements |
 | --- | --- |
-| decided | 40 |
-| proposed | 7 |
-| unknown | 2 |
+| decided | 51 |
+| proposed | 0 |
+| unknown | 1 |
 
 `make verify` confirms these counts.

@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 9 are for version 1 of the product.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10 are for version 1 of the product.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 7 | Bots do not talk to each other. Each message between bots goes through Petra. | With one bot it costs nothing, and it sets the rule early. | 28 November 2026 |
 | 8 | Machu reads Google Maps reviews through a provider. We do not build our own scraper for them. | A provider is less work and has less risk with the terms of use. | 28 November 2026 |
 | 9 | In version 1, the status of a performance measure comes from a comparison with the target only. The normal range comes later. | The normal range is not defined. | 28 November 2026 |
+| 10 | The owner uses a web app with a chat screen and a panel screen. The team tests Petra and Machu with a test tool first. WhatsApp can come later as a second channel. | The owner must change the panel and type numbers. A chat alone cannot do that. | 28 November 2026 |
 
 ## Decision 3: the model and the code stay equal
 
