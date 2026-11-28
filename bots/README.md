@@ -22,4 +22,4 @@ To add a bot, add a folder with a `bot.json`. `make verify` checks the file.
 
 `decidedBy` is one of: `jev`, `model`, `code`, `person`, `tool`.
 
-The format is proposed. It can change before the first bot is built.
+This format is a proposal. It can change before we build the first bot.

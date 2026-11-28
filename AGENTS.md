@@ -7,20 +7,28 @@ These rules apply to each agent and each person that changes this repository.
 - Write in ASD-STE100 Simplified Technical English.
 - Use short sentences. Put one idea in each sentence.
 - Use the active voice and plain words. Do not use jargon.
+- Write no sentence longer than 25 words. `make verify` checks this in each Markdown file.
+- `make verify` does not check the other rules. You must check them.
 
 ## Before you start
 
 1. Read `docs/DECISIONS.md`. The decisions there are approved. Do not work against them.
 2. Read `docs/OPEN-QUESTIONS.md`. Do not build on a question that is open. Ask in the channel of the building block.
-3. Read the `bot.json` of the bot that you change.
+3. Read `docs/PRD.md`. Build a requirement only if its status is `decided` and no open question blocks it.
+4. Read `docs/STACK.md` before you use an outside tool. Use the link in that file. Do not search for the tool by its name.
+5. Read the `bot.json` of the bot that you change.
 
 ## How a change moves
 
-1. A person or an agent asks for the change in the channel of the building block.
-2. If the change is to the behaviour of a block that has states, change its model first. See decision 3.
-3. Change the code, the model and the tests in one pull request.
-4. CI runs `make verify`.
-5. CI writes the done record. See `docs/DONE-RECORD.md`.
+1. Each job is one GitHub issue. The issue names one requirement of `docs/PRD.md`.
+2. The chief of staff agent posts one thread for the issue on the build board, and starts one worker agent.
+3. The worker uses the branch `ticket-<number of the issue>`.
+4. If the change is to the behaviour of a block that has states, change its model first. See decision 3.
+5. Write the test before the code. Put the ID of the requirement in the test.
+6. Change the code, the model and the tests in one pull request.
+7. CI runs `make verify`.
+8. The worker reports in the thread of the issue, with the link to the pull request. Then the worker leaves.
+9. CI writes the done record. See `docs/DONE-RECORD.md`.
 
 ## What "done" means
 
@@ -28,12 +36,15 @@ These rules apply to each agent and each person that changes this repository.
 - Your report that the job is done is a claim. It is not evidence.
 - You must not write or change your own done record.
 - You must not change a check to make it pass. If a check is wrong, say so in the channel and stop.
+- Set "Build" of a requirement in `docs/PRD.md` to `built` only in the pull request that adds its check. Put the ID of the requirement in the test or in the model.
 
 ## What only a person can do
 
 - Add, remove or weaken a rule in a model.
 - Approve a decision in `docs/DECISIONS.md`.
 - Close a question in `docs/OPEN-QUESTIONS.md`.
+- Change the status of a requirement in `docs/PRD.md` to `decided`.
+- Change the state of a tool in `docs/STACK.md` to "Chosen".
 
 ## Bots and build agents
 
@@ -41,9 +52,17 @@ These rules apply to each agent and each person that changes this repository.
 - A build agent builds the product. You are a build agent.
 - Do not mix the two in names, folders or messages.
 
+## The platform and the build board
+
+- The platform is the product. The build board is the tool on tenchefs.
+- Each requirement belongs to one of the two. The prefix BRD is the build board.
+- The code of the build board is in the tenchefs repository. See `docs/STACK.md` for the link. Do not put it here.
+- "The business control panel" is a part of the platform. Do not use "control panel" for the build board.
+
 ## Git
 
 - Commit as `Moe Ghashim <mohanadgh@gmail.com>`, unless the owner of the repository tells you a different identity.
+- Add a sign-off line to each commit: `git commit -s`. The repository checks it on each pull request.
 - Use one branch for each job. Do not push to `main`.
 - Do not commit secrets.
 
