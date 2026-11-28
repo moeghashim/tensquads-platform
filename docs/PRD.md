@@ -55,7 +55,8 @@ We have not talked to a real owner about this product. The problem and the user 
 
 - Other bots, for example the website builder and customer support.
 - More than one company template.
-- Numbers from connected sales and marketing tools. See Q16.
+- Numbers from connected sales and marketing tools. In version 1, the owner types the numbers.
+- Petra stops a spend without a yes. Machu only researches, so version 1 has no spend to stop.
 - A screen that shows all companies to the tensquads team.
 - Payment and plans.
 - The build board. It is a tool, and `docs/DECISIONS.md` describes it.
@@ -81,9 +82,9 @@ We have not talked to a real owner about this product. The problem and the user 
 | PNL-5 | Only the owner changes the mission, the goals, the stage and the limits. | decided | model, test | The model has no step that changes these parts without an owner event. A test confirms that Petra has no tool that writes them. | None |
 | PNL-6 | Petra can propose a change to the market position. The change applies only after the owner approves it. | decided | model | The rule "The panel changes only after the owner approves" holds. | None |
 | PNL-7 | Each approved change gives the panel a new version number. | decided | model, test | The version after an approved change is the old version plus one. A declined change does not change the version. | None |
-| PNL-8 | Each old version of the panel stays readable. | proposed | test | A test approves two changes and reads version 1 again. | None |
-| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. | decided | test | A test refuses a goal that has no measure. | Q16 |
-| PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. | decided | test | A test gives fixed numbers and confirms the status. | Q14, Q16 |
+| PNL-8 | Each old version of the panel stays readable. | decided | test | A test approves two changes and reads version 1 again. | None |
+| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. | decided | test | A test refuses a goal that has no measure. | None |
+| PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. In version 1, the code compares the current value with the target only. | decided | test | A test gives fixed numbers and confirms the status. | None |
 
 ### 5.3 Petra: the request path
 
@@ -91,12 +92,12 @@ We have not talked to a real owner about this product. The problem and the user 
 | --- | --- | --- | --- | --- | --- |
 | REQ-1 | For each request, Petra records which goal it serves. "None" is a permitted answer. | decided | test | A test sends three fixed requests and confirms that each decision record names one goal or "none". | Q4 |
 | REQ-2 | Each answer of the decision model comes from a closed list and has a confidence value. | decided | test | A test refuses an answer that is not in the list, and an answer without a confidence value. | Q4 |
-| REQ-3 | If the confidence of an answer is below the threshold, Petra asks the owner. | decided | model, test | A test gives a fixed answer below the threshold and confirms that the next state is "Waiting for owner". | Q5 |
+| REQ-3 | If the confidence of an answer is below the threshold, Petra asks the owner. The threshold starts at 0.90. | decided | model, test | A test gives a fixed answer below the threshold and confirms that the next state is "Waiting for owner". | None |
 | REQ-4 | Each decision records the version of the panel that it used. | decided | model, test | The rule "Each decision records a panel version" holds. A test reads the record. | None |
 | REQ-5 | Petra declines a request for an action that the limits never allow. She tells the owner the reason. | decided | model, test | A test sends a request for an action in the "never allowed" list and confirms the state "Declined" and one message to the owner. | None |
 | REQ-6 | An action that needs a yes does not start before the owner says yes. | decided | model | The rule "Petra never starts a spend without a yes from the owner" holds. | None |
 | REQ-7 | The last answer on the request path is one of four: do it now, queue it, ask the owner, or decline. | decided | test | A test refuses a different answer. | None |
-| REQ-8 | A request that serves goal 1 and is inside the limits starts now. A request that serves a lower goal goes to the queue. | proposed | test | A test sends the same request with two orders of the goals and confirms the two different answers. | None |
+| REQ-8 | A request that Petra accepts starts now if Machu is free. It goes to the queue if Machu is busy. | decided | test | A test sends two requests. It confirms that the second one waits and that it starts when the first job ends. | None |
 | REQ-9 | Each request ends in one of three states: Done, Declined or Failed. | proposed | model | The rule "Each request ends in Done, Declined or Failed" holds. | None |
 | REQ-10 | When Petra gives work to a bot, she tells the owner that the work has started. | decided | test | A test confirms one message to the owner after the work order. | Q15 |
 
@@ -105,13 +106,12 @@ We have not talked to a real owner about this product. The problem and the user 
 | ID | Requirement | Status | Check | How we verify | Blocked by |
 | --- | --- | --- | --- | --- | --- |
 | TRG-1 | A result from a bot reaches Petra as a trigger. | decided | model, test | A test finishes a bot job and confirms that Petra moves to "Reading result". | None |
-| TRG-2 | A change of a performance status is a trigger. A change inside the normal range is not. | decided | test | A test gives two fixed changes and confirms that only one starts the trigger path. | Q14, Q16 |
+| TRG-2 | A change of a performance status is a trigger. | decided | test | A test changes a number so that the status changes, and confirms that the trigger path starts. A change that keeps the status does not start it. | None |
 | TRG-3 | For each trigger, Petra records three answers: does it change the panel, does it touch a goal, and what do we do. | decided | test | A test reads the decision record of a fixed trigger. | Q4 |
 | TRG-4 | The last answer on the trigger path is one of four: update the panel, start new work, tell the owner, or only record it. | decided | test | A test refuses a different answer. | None |
 | TRG-5 | Petra talks to the owner at one of four levels: record only, weekly summary, tell now, or ask for a decision. | decided | test | A test confirms that each message to the owner has one of the four levels. | None |
-| TRG-6 | A message about performance has three parts: the number, the probable cause, and one proposed action. | decided | test | A test refuses a message that does not have one of the three parts. | Q16 |
-| TRG-7 | If the panel does not hold the cause of a change, Petra proposes research. She does not state a cause. | decided | test | A test gives a change with no cause on the panel and confirms that the proposed action is research. | Q16 |
-| TRG-8 | Petra can stop a spend without a yes from the owner. | proposed | model, test | The model permits the step. A test confirms that the stop does not wait for the owner. | Q10 |
+| TRG-6 | A message about performance has three parts: the number, the probable cause, and one proposed action. | decided | test | A test refuses a message that does not have one of the three parts. | None |
+| TRG-7 | If the panel does not hold the cause of a change, Petra proposes research. She does not state a cause. | decided | test | A test gives a change with no cause on the panel and confirms that the proposed action is research. | None |
 
 ### 5.5 Machu, the research bot
 
@@ -120,11 +120,11 @@ We have not talked to a real owner about this product. The problem and the user 
 | MCH-1 | Machu can research the wider market of the business. | decided | test | A test runs the job with saved tool answers and confirms a report with one finding or more. | Q9 |
 | MCH-2 | Machu can research one specified location. | decided | test | The same test, with a location question. | Q9 |
 | MCH-3 | Machu can read the website of a competitor. | decided | record | Code fetches the page again and confirms that the text of each finding is on it. | Q9 |
-| MCH-4 | Machu can read the Google Maps reviews of a competitor. | decided | record | Code fetches the reviews again and confirms that the text of each finding is in them. | Q9 |
+| MCH-4 | Machu can read the Google Maps reviews of a competitor, through a provider. | decided | record | Code fetches the reviews again and confirms that the text of each finding is in them. | Q9 |
 | MCH-5 | Machu works as a loop: plan, call tools, check the evidence, then report or search again. | decided | model | The model has these states and no other path to a report. | None |
 | MCH-6 | Each finding in a report has a source. | decided | model, test | The rule "A report never holds a finding without a source" holds. A test refuses a report with a finding that has no source. | None |
-| MCH-7 | Plain code fetches each source again and confirms that the text of the finding is there. | proposed | record | A test gives one true source and one false source and confirms that the code refuses the false one. | None |
-| MCH-8 | Machu saves a copy of each page that he uses, with the time and a hash. | proposed | test | A test confirms one saved copy for each source of a report. | None |
+| MCH-7 | Plain code fetches each source again and confirms that the text of the finding is there. | decided | record | A test gives one true source and one false source and confirms that the code refuses the false one. | None |
+| MCH-8 | Machu saves the text of each page that he uses, with the time and a hash. | decided | test | A test confirms one saved copy for each source of a report. | None |
 | MCH-9 | Machu stops when Petra sends an abort. | proposed | model, test | The model has the step. A test aborts a running job and confirms the state "Aborted". | None |
 | MCH-10 | A job that waits for a slow tool wakes when the result arrives, or fails at its deadline. | proposed | model | The rule "A sleeping task always wakes or fails at its deadline" holds. | None |
 
@@ -135,9 +135,9 @@ We have not talked to a real owner about this product. The problem and the user 
 | CON-1 | A work order holds the question, the goal that it serves, the limits and the panel version. | proposed | test | A test refuses a work order that does not have one of the four parts. | None |
 | CON-2 | A result holds the findings, a source for each finding, and an optional proposed change to the panel. | proposed | test | A test refuses a result with a different shape. | None |
 | CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | proposed | test | A test refuses a different state. | None |
-| CON-4 | A bot can ask Petra a question. The bot waits until Petra answers. | proposed | model, test | The model has the step. A test confirms that the bot does not continue before the answer. | None |
-| CON-5 | Bots do not talk to each other. Each message between bots goes through Petra. | proposed | model | The model has no step from one bot to a different bot. | Q6 |
-| CON-6 | The system records the cost of each job. | proposed | test | A test confirms a cost record for a finished job. | None |
+| CON-4 | A bot can ask Petra a question. The bot waits until Petra answers. | decided | model, test | The model has the step. A test confirms that the bot does not continue before the answer. | None |
+| CON-5 | Bots do not talk to each other. Each message between bots goes through Petra. | decided | model | The model has no step from one bot to a different bot. | None |
+| CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None |
 
 ### 5.7 Records and recovery
 
@@ -146,6 +146,15 @@ We have not talked to a real owner about this product. The problem and the user 
 | EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | proposed | test | A test reads the record of a fixed decision and confirms the six fields. | None |
 | EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q1, Q2 |
 | EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None |
+
+### 5.8 The build order
+
+The owner set this order on 28 November 2026.
+
+1. Build the request path before the trigger path.
+2. For Machu, build MCH-3 first, because it is the easiest to verify. Build MCH-1 last, because "the wider market" is the least exact.
+3. Build TRG-2 after the request path. Build TRG-6 after TRG-2.
+4. For TRG-5, build "tell now" and "ask for a decision" first. Build the weekly summary last.
 
 ## 6. What version 1 does not promise
 
@@ -168,8 +177,8 @@ Status of this section: proposed. The targets are not set. See Q17.
 
 | Status | Requirements |
 | --- | --- |
-| decided | 33 |
-| proposed | 15 |
+| decided | 40 |
+| proposed | 7 |
 | unknown | 2 |
 
 `make verify` confirms these counts.

@@ -45,13 +45,16 @@ checkNumbers("docs/OPEN-QUESTIONS.md");
 const requirementStatuses = ["decided", "proposed", "unknown"];
 const checkTypes = ["test", "model", "record", "person"];
 const readText = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8") : "");
-const questionNumbers = new Set(
-  readText("docs/OPEN-QUESTIONS.md")
-    .split("\n")
-    .map((line) => /^\|\s*(\d+)\s*\|/.exec(line))
-    .filter(Boolean)
-    .map((match) => Number(match[1])),
-);
+// Each open question has a state in its last cell: open or closed.
+const questionStates = new Map();
+for (const line of readText("docs/OPEN-QUESTIONS.md").split("\n")) {
+  const match = /^\|\s*(\d+)\s*\|/.exec(line);
+  if (!match) continue;
+  const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+  const state = cells[cells.length - 1];
+  if (!["open", "closed"].includes(state)) fail(`docs/OPEN-QUESTIONS.md question ${match[1]}: the state must be "open" or "closed"`);
+  questionStates.set(Number(match[1]), state);
+}
 const prd = readText("docs/PRD.md");
 const requirements = prd
   .split("\n")
@@ -79,7 +82,8 @@ for (const cells of requirements) {
   const questions = [...(blockedBy ?? "").matchAll(/Q(\d+)/g)].map((match) => Number(match[1]));
   if (blockedBy !== "None" && questions.length === 0) bad(`"Blocked by" must be "None" or name a question, for example Q5`);
   for (const q of questions) {
-    if (!questionNumbers.has(q)) bad(`Q${q} is not in docs/OPEN-QUESTIONS.md`);
+    if (!questionStates.has(q)) bad(`Q${q} is not in docs/OPEN-QUESTIONS.md`);
+    else if (questionStates.get(q) === "closed") bad(`Q${q} is closed, so it cannot block a requirement`);
   }
   if (status === "unknown" && questions.length === 0) bad("an unknown requirement must name the question that blocks it");
 }

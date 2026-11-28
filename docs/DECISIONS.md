@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 9 are for version 1 of the product.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -10,6 +10,11 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 2 | No live sync at first. A view refreshes after each merge and each test run. | Live events are more work, and people look at the screen only a few times each day. | 28 November 2026 |
 | 3 | The model and the code stay equal. See the rule below. | The state machine and the code describe the same block. If people keep them separately, they disagree. | 28 November 2026 |
 | 4 | No node canvas in the first version. The build board is tenchefs only. The bot home shows the loop as a list, and the statechart skill draws the state machine. | The canvas needs much work for a read-only view. We can add it later if a loop becomes too large for a list. | 28 November 2026 |
+| 5 | Performance is in version 1. The owner types the numbers. Version 1 has no connected sales or marketing tools. | We do not wait for connected tools. | 28 November 2026 |
+| 6 | The confidence threshold starts at 0.90. Below it, Petra asks the owner. We can lower it after the test of Jev. | A high start means that Petra asks more often, which is the safe error. | 28 November 2026 |
+| 7 | Bots do not talk to each other. Each message between bots goes through Petra. | With one bot it costs nothing, and it sets the rule early. | 28 November 2026 |
+| 8 | Machu reads Google Maps reviews through a provider. We do not build our own scraper for them. | A provider is less work and has less risk with the terms of use. | 28 November 2026 |
+| 9 | In version 1, the status of a performance measure comes from a comparison with the target only. The normal range comes later. | The normal range is not defined. | 28 November 2026 |
 
 ## Decision 3: the model and the code stay equal
 
