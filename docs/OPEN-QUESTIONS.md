@@ -29,3 +29,4 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 23 | Where does the chief of staff agent run, and which tool runs the worker agents? | The documents of tenchefs describe a cloud routine for the workers. Only a person can create it. | BRD-17 | open |
 | 24 | What is the cost limit for one job, and the maximum number of search rounds? | Not set. Set them when we build the real Machu. | CON-7, MCH-12 in version 2 | open |
 | 25 | How does CI run the TLA+ model checker? It needs Java. | Not set. Decide it in the issue of the panel approval. See decision 21. | The check of decision 3 | open |
+| 26 | Do we build on QM, or on our own base with PiDurable? | One small test with a time limit: run Petra, a demo Machu and the panel on QM. Compare it with the PiDurable test. Then fix the base for version 1. If QM wins, decisions 14 and 20 change. | The base of the platform | open |

@@ -15,6 +15,12 @@ This file lists each outside tool that the project uses or considers. Read the l
 | Node.js | https://nodejs.org | The runtime. One server runs the platform. See decision 14. | Chosen. | Not set | One server fits the first companies. It does not fit thousands of companies. |
 | tensquads-ui | https://github.com/moeghashim/tensquads-ui | The component library for the screens that a business owner uses. | Chosen for the product. Not used in the build board. See decision 4. | Commit of 26 November 2026 | Its workflow builder does not save edits. |
 
+## Considered, not chosen
+
+| Tool | Link | What it is | State | Version read | Why it matters |
+| --- | --- | --- | --- | --- | --- |
+| QM | https://github.com/yc-software/qm | An agent system for the people of one organization, in Slack and on the web. It runs on Node with Postgres, and its agent loop is Pi. | Considered on 29 November 2026. Not chosen. See open question 26. | Commit of 28 November 2026. We read its documents, not its code. | It has sessions, worker agents, schedules, approvals, sign-in and a web app. It has no control panel, no closed-list decisions and no checked rules. It is made for one organization, not for many customer businesses. |
+
 ## The build tools
 
 | Tool | Link | What we use it for | State | Version read | Known risk |
