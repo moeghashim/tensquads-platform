@@ -1,6 +1,6 @@
-# Requirements: the tensquads platform and the build board, version 1
+# Requirements: the build board, the platform and the squads, version 1
 
-The owner of the project decided each requirement row on 28 November 2026. The owner has not approved the text of sections 3, 4 and 9.
+The owner of the project decided each requirement row on 28 November 2026. The owner has not approved the text of sections 3, 4 and 10.
 
 ## 1. How to read this file
 
@@ -32,44 +32,39 @@ The column "Build" shows the progress of a requirement.
 | `in-work` | A build job is open for it. |
 | `built` | Its check exists and passes in CI. `make verify` refuses this value if no file in `tests/`, `models/` or `records/` names the ID. |
 
-## 2. The two things we build
+## 2. The three layers
 
-We build two things at the same time. Each one has its own users, its own base and its own requirements.
+We build three things. Each layer has its own users and its own requirements.
 
-| | The platform | The build board |
-| --- | --- | --- |
-| What it is | The product. A business owner uses it. | The tool that we use to build the platform. |
-| Users | Business owners | The tensquads team and the build agents |
-| Screens are made with | tensquads-ui | tenchefs |
-| Where the code is | This repository | The tenchefs repository, in one new folder. See decision 11. |
-| Where it runs | One Node server. See decision 14. | One Node server |
-| What it holds | Petra, Machu, the business control panel, the chat screen and the panel screen of the owner | Channels, one thread for each ticket, the inbox, and a home for each bot. The architecture views, the company template view, the live system view and the progress view. |
-| What it is for | The owner runs a business with it. | The team and the build agents work there each day. They talk, give work, and see the progress of the project. |
-| Requirements | Sections 6.1 to 6.7. IDs: OWN, PNL, REQ, TRG, MCH, CON, EVD | Section 7. IDs: BRD |
+| Layer | What it is | Who uses it | Requirements |
+| --- | --- | --- | --- |
+| 1. The build board | The place where we build the platform. It is tenchefs. | The tensquads team and the build agents | Section 8 |
+| 2. The platform | A factory. It makes the squads and runs them. | The tensquads team | Section 7 |
+| 3. The squads | Petra and the bots of one company. This is the output of the platform. | The owner of that company | Section 6 |
+
+The owner of the project gave this picture on 29 November 2026. See decision 26.
 
 ### Names
 
-Two things had the name "control panel". This file uses two different names.
-
-- **The business control panel** is a part of the platform. It holds the mission, the goals and the limits of one business.
+- **The platform** is layer 2. It is not the thing that a business owner uses.
+- **A squad** is Petra and the bots of one company. A business owner talks only to the squad of that owner's company.
+- **The business control panel** is a part of a squad. It holds the mission, the goals and the limits of one business.
 - **The build board** is the tool on tenchefs. Do not call it "control panel".
 
 ### What goes where
 
-| Thing | Where | Reason |
+| Thing | Layer | Reason |
 | --- | --- | --- |
-| The chat between the owner and Petra | The platform | The owner uses it. |
-| The panel screen of the owner | The platform | The owner uses it. |
-| The chat between the team and the build agents | The build board | Only the team uses it. |
-| A decision that a build agent needs from a person | The build board, in the inbox | It is a decision about the build. |
-| A decision that Petra needs from the owner | The platform, on the chat screen | It is a decision about one business. |
-| The description of each bot: loop, skills, tools, rules | The files of this repository. The build board shows them. | Decision 1: the code is the source. |
-| The numbers of all companies | The build board, in the live system view | The team watches the system. An owner sees one business only. |
-| The progress of both parts | The build board, in the progress view | See section 11. |
-| The tasks | GitHub issues. Each issue has one thread on the build board. | Decision 15. |
-| The Kanban view | GitHub Projects. The build board links to it. | Decision 17. |
-
-The build board does not change the platform. It reads the files of this repository and the results of CI.
+| The chat between the owner and Petra | 3 | The owner uses it. |
+| The panel screen of the owner | 3 | The owner uses it. |
+| A decision that Petra needs from the owner | 3 | It is a decision about one business. |
+| The saved steps, the decision records and the shared database | 2 | The platform runs each squad and keeps its data. |
+| The home of each bot, the company template view, the live system view | 2 | They show what the platform makes and runs. |
+| The chat between the team and the build agents | 1 | Only the team uses it. |
+| A decision that a build agent needs from a person | 1, in the inbox | It is a decision about the build. |
+| The tasks | 1. GitHub issues, with one thread for each issue. | Decision 15. |
+| The Kanban view | 1. GitHub Projects. | Decision 17. |
+| The progress of the three layers | 1, in the progress view | See section 12. |
 
 ## 3. The problem
 
@@ -92,7 +87,7 @@ We have not talked to a real owner about this product. The problem and the user 
 
 ## 5. The scope of version 1
 
-### In the platform
+### In
 
 - The business control panel.
 - Petra, with the request path and the trigger path.
@@ -100,7 +95,7 @@ We have not talked to a real owner about this product. The problem and the user 
 - The setup of a bot: the contract with Petra, the description file, and how Petra starts and stops a bot.
 - One business type, with one starting panel.
 
-### Out of the platform
+### Out
 
 - The real Machu: the search and scrape tools, the check of each source, and the limits of a job. These rows have the status `later`.
 - Other bots, for example the website builder and customer support.
@@ -110,7 +105,9 @@ We have not talked to a real owner about this product. The problem and the user 
 - A screen that shows all companies to the tensquads team.
 - Payment and plans.
 
-## 6. Requirements
+## 6. Requirements of layer 3: the squads
+
+These requirements describe one squad: Petra, the control panel and the bots of one company.
 
 ### 6.1 The owner
 
@@ -121,7 +118,6 @@ We have not talked to a real owner about this product. The problem and the user 
 | OWN-3 | Only Petra talks to the owner. A bot does not. | decided | model, test | The model has no step in which a bot sends a message to the owner. A test confirms that the bot has no tool that can do it. | None | not-built |
 | OWN-4 | The owner approves or declines with one button on the chat screen. This applies to an action that needs a yes and to a proposed change to the panel. | decided | test | A test sends an approval request, presses each button, and confirms the two different next states. | None | not-built |
 | OWN-5 | The owner changes the mission, the goals, the stage, the limits and the performance numbers on a panel screen. | decided | test | A test changes each part on the panel screen and confirms the new value and a new version number. | None | not-built |
-| OWN-6 | The owner signs in. The owner sees only the data of the business of that owner. | unknown | test | A test signs in as one owner and confirms that the data of a second business is not readable. | Q18 | not-built |
 | OWN-7 | Each screen of the owner is in English and in Arabic. The Arabic screen reads from right to left. | decided | test | A test opens each screen in the two languages and confirms the text and the direction. | None | not-built |
 
 ### 6.2 The control panel
@@ -138,7 +134,6 @@ We have not talked to a real owner about this product. The problem and the user 
 | PNL-8 | Each old version of the panel stays readable. | decided | test | A test approves two changes and reads version 1 again. | None | not-built |
 | PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. The system keeps each typed number with its date. Code compares the new number with the number before, and sets the trend: up, flat or down. | decided | test | A test refuses a goal that has no measure. A test types two numbers and confirms the trend. | None | not-built |
 | PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. In version 1, the code compares the current value with the target only. | decided | test | A test gives fixed numbers and confirms the status. | None | not-built |
-| PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | Q2 | not-built |
 
 ### 6.3 Petra: the request path
 
@@ -195,19 +190,9 @@ We have not talked to a real owner about this product. The problem and the user 
 | CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | decided | test | A test refuses a different state. | None | not-built |
 | CON-4 | A bot can ask Petra a question. The bot waits until Petra answers. | decided | model, test | The model has the step. A test confirms that the bot does not continue before the answer. | None | not-built |
 | CON-5 | Bots do not talk to each other. Each message between bots goes through Petra. | decided | model | The model has no step from one bot to a different bot. | None | not-built |
-| CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None | not-built |
 | CON-7 | A job has a cost limit. At the limit, the bot stops and reports what it has. | later | test | A test gives a low limit and confirms that the job stops at the limit. | None | not-built |
 
-### 6.7 Records and recovery
-
-| ID | Requirement | Status | Check | How we verify | Blocked by | Build |
-| --- | --- | --- | --- | --- | --- | --- |
-| EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None | not-built |
-| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q2 | not-built |
-| EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None | not-built |
-| EVD-4 | One shared database holds the companies, the owners and the event counts. It holds no text from a request. The saved steps of each bot are not in it. | decided | test | A test runs one request and confirms the new counts in the shared database. It also confirms that no column holds the text of the request. | None | not-built |
-
-### 6.8 The build order
+### 6.7 The build order
 
 The owner set this order on 28 November 2026.
 
@@ -219,9 +204,49 @@ The owner set this order on 28 November 2026.
 
 For version 2, the real Machu: build MCH-3 first, because it is the easiest to verify. Build MCH-1 last, because "the wider market" is the least exact.
 
-## 7. Requirements of the build board
+## 7. Requirements of layer 2: the platform
 
-The build board is tenchefs with new views. Its code and its tests are in the tenchefs repository. Q22 asks how this file learns that a board requirement is built. Decisions 1, 2 and 4 apply to each view.
+The platform makes the squads and runs them. The tensquads team uses it.
+
+### 7.1 Records, recovery and data
+
+| ID | Requirement | Status | Check | How we verify | Blocked by | Build |
+| --- | --- | --- | --- | --- | --- | --- |
+| EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None | not-built |
+| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q2 | not-built |
+| EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None | not-built |
+| EVD-4 | One shared database holds the companies, the owners and the event counts. It holds no text from a request. The saved steps of each bot are not in it. | decided | test | A test runs one request and confirms the new counts in the shared database. It also confirms that no column holds the text of the request. | None | not-built |
+| PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | Q2 | not-built |
+| OWN-6 | The owner signs in. The owner sees only the data of the business of that owner. | unknown | test | A test signs in as one owner and confirms that the data of a second business is not readable. | Q18 | not-built |
+| CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None | not-built |
+
+### 7.2 What the team sees
+
+Decision 11 puts the code of these views into the tenchefs repository. Question 27 asks if that is still correct with three layers.
+
+| ID | Requirement | Status | Check | How we verify | Blocked by | Build |
+| --- | --- | --- | --- | --- | --- | --- |
+| BRD-7 | Each bot has a home. It shows what the bot is, what goes in and out, the loop, the skills and the tools. It also shows who decides, the rules, and where the code is. | decided | test | A test gives a `bot.json` and confirms that the home shows each of its fields. | None | not-built |
+| BRD-8 | A new bot gets its home after the first merge of its folder. Nobody makes the page by hand. | decided | test | A test adds a bot folder and confirms a new entry in the list of bots. | None | not-built |
+| BRD-9 | The home of a bot shows its state machine and its rules. Each rule shows "holds" or "breaks". | decided | test | A test gives the output of the statechart skill and confirms the chart and the state of each rule. | None | not-built |
+| BRD-11 | A company template view shows how the bots of one company work together, step by step. | decided | person | A person follows the steps and compares them with the walk-through in `docs/PLAN.md`. | None | not-built |
+| BRD-12 | A live system view shows the number of companies, requests, work orders, waiting requests and failed runs. | decided | test | A test gives fixed events and confirms each number. | None | not-built |
+
+### 7.3 What layer 2 still needs
+
+Layer 2 has few requirements of its own. Nothing says how the team does these things:
+
+- Create a company.
+- Give a company its starting control panel.
+- Add a bot to the squad of a company.
+- Send a new version of a bot to the squads that run.
+- Stop the squad of one company.
+
+Question 28 covers this. Do not build these parts before the owner decides them.
+
+## 8. Requirements of layer 1: the build board
+
+The build board is tenchefs. Its code and its tests are in the tenchefs repository. Q22 asks how this file learns that a board requirement is built. Decisions 1, 2 and 4 apply to each view.
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -231,13 +256,8 @@ The build board is tenchefs with new views. Its code and its tests are in the te
 | BRD-4 | Each view of the structure is read-only. Its data comes from the files of this repository. | decided | test | A test confirms that the view makes no write call. | None | not-built |
 | BRD-5 | A view refreshes after each merge and each test run. It has no live sync. | decided | test | A test changes a file, merges it, and confirms the new value in the view. | None | not-built |
 | BRD-6 | The build board has no node canvas. | decided | test | A test confirms that the board does not load the canvas of tensquads-ui. | None | not-built |
-| BRD-7 | Each bot has a home. It shows what the bot is, what goes in and out, the loop, the skills and the tools. It also shows who decides, the rules, and where the code is. | decided | test | A test gives a `bot.json` and confirms that the home shows each of its fields. | None | not-built |
-| BRD-8 | A new bot gets its home after the first merge of its folder. Nobody makes the page by hand. | decided | test | A test adds a bot folder and confirms a new entry in the list of bots. | None | not-built |
-| BRD-9 | The home of a bot shows its state machine and its rules. Each rule shows "holds" or "breaks". | decided | test | A test gives the output of the statechart skill and confirms the chart and the state of each rule. | None | not-built |
 | BRD-10 | An infrastructure view shows each part, where it runs, and what goes to what. | decided | person | A person compares the view with `docs/STACK.md`. | None | not-built |
-| BRD-11 | A company template view shows how the bots of one company work together, step by step. | decided | person | A person follows the steps and compares them with the walk-through in `docs/PLAN.md`. | None | not-built |
-| BRD-12 | A live system view shows the number of companies, requests, work orders, waiting requests and failed runs. | decided | test | A test gives fixed events and confirms each number. | None | not-built |
-| BRD-13 | A progress view shows the built and not-built requirements of the platform and of the build board. | decided | test | A test gives this file and confirms the same counts as section 11. | None | not-built |
+| BRD-13 | A progress view shows the built and not-built requirements of the three layers. | decided | test | A test gives this file and confirms the same counts as section 12. | None | not-built |
 | BRD-14 | CI posts the result of each verify run to the channel of the building block. | decided | test | A test runs verify and confirms one message from the CI identity. | None | not-built |
 | BRD-15 | A message can name a step with a key, for example `petra#4`. The key links to the home of the bot. | decided | test | A test posts a key and confirms the link. | None | not-built |
 | BRD-16 | Each GitHub issue in work has one thread on the build board. The worker agent reports in that thread and closes it at the end. | decided | record | Code reads the open issues and the threads, and confirms one thread for each issue in work. | None | not-built |
@@ -245,14 +265,14 @@ The build board is tenchefs with new views. Its code and its tests are in the te
 | BRD-18 | The build board shows the presence of each agent and the ticket in its name. The owner of an agent gets an alert when the agent stops. | decided | test | The tests of tenchefs for presence and offline alerts pass. | None | not-built |
 | BRD-19 | The build board has no Kanban view. It links to the GitHub Projects board. | decided | person | A person opens the link from the build board and sees the issues. | None | not-built |
 
-## 8. What version 1 does not promise
+## 9. What version 1 does not promise
 
 - In version 1, the results of Machu are demo data. They are not real research.
 - A source can be wrong. MCH-7 proves that the source says it. It does not prove that it is true.
 - The decision model can give a wrong answer with high confidence. REQ-3 does not catch that.
 - No requirement says how fast the system answers. We have no number for it.
 
-## 9. How we know that version 1 works
+## 10. How we know that version 1 works
 
 Status of this section: proposed. The targets are not set. See Q17.
 
@@ -263,21 +283,22 @@ Status of this section: proposed. The targets are not set. See Q17.
 | The share of proposed panel changes that the owner approves | It shows that Petra understands the business. | [TARGET] |
 | The number of weeks that one real business uses the system | It shows that the product has value. | [TARGET] |
 
-## 10. The order between the two parts
+## 11. The order of the work
 
 The owner approved this order on 28 November 2026. See decision 12.
 
 1. The base of the build board: tenchefs runs, the team and one build agent join, each building block has a channel. These are BRD-1, BRD-2, BRD-3 and BRD-18. They need no new view.
 2. The way of work: the chief of staff, the workers and one thread for each issue. These are BRD-16 and BRD-17.
-3. The platform work starts on the board. The order inside the platform is in section 6.8.
+3. The work on the platform and on the first squad starts on the board. The order inside a squad is in section 6.7.
 4. The progress view and the home of a bot, when the platform has code to show: BRD-13, BRD-7 and BRD-8.
 5. The other views. The live system view comes last, because it has no data before a real company uses the platform.
 
-## 11. Progress
+## 12. Progress
 
 `make verify` confirms each number in this table.
 
 | Part | Decided | Proposed | Unknown | Later | Built |
 | --- | --- | --- | --- | --- | --- |
-| platform | 49 | 0 | 1 | 10 | 0 |
-| board | 19 | 0 | 0 | 0 | 0 |
+| layer 1 | 14 | 0 | 0 | 0 | 0 |
+| layer 2 | 11 | 0 | 1 | 0 | 0 |
+| layer 3 | 43 | 0 | 0 | 10 | 0 |

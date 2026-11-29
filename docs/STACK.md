@@ -4,7 +4,7 @@ This file lists each outside tool that the project uses or considers. Read the l
 
 "Chosen" means that the owner of the project selected the tool. "Not tested" means that nobody has run it for this project.
 
-## The product
+## The platform and the squads
 
 | Tool | Link | What we use it for | State | Version read | Known risk |
 | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ This file lists each outside tool that the project uses or considers. Read the l
 
 | Tool | Link | What it is | State | Version read | Why it matters |
 | --- | --- | --- | --- | --- | --- |
-| QM | https://github.com/yc-software/qm | An agent system for the people of one organization, in Slack and on the web. It runs on Node with Postgres, and its agent loop is Pi. | Considered on 29 November 2026. Not chosen. See open question 26. | Commit of 28 November 2026. We read its documents, not its code. | It has sessions, worker agents, schedules, approvals, sign-in and a web app. It has no control panel, no closed-list decisions and no checked rules. It is made for one organization, not for many customer businesses. |
+| QM | https://github.com/yc-software/qm | An agent system for the people of one organization, in Slack and on the web. It runs on Node with Postgres, and its agent loop is Pi. | Considered on 29 November 2026. The owner decided to ignore it. See decision 25. | Commit of 28 November 2026. We read its documents, not its code. | It has sessions, worker agents, schedules, approvals, sign-in and a web app. It has no control panel, no closed-list decisions and no checked rules. It is a tool for one team, as layer 2 is. |
 
 ## The build tools
 

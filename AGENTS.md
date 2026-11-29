@@ -49,16 +49,18 @@ These rules apply to each agent and each person that changes this repository.
 
 ## Bots and build agents
 
-- A bot is part of the product. Petra and Machu are bots.
-- A build agent builds the product. You are a build agent.
+- A bot is part of a squad. Petra and Machu are bots.
+- A build agent builds the platform. You are a build agent.
 - Do not mix the two in names, folders or messages.
 
-## The platform and the build board
+## The three layers
 
-- The platform is the product. The build board is the tool on tenchefs.
-- Each requirement belongs to one of the two. The prefix BRD is the build board.
+- Layer 1 is the build board. It is tenchefs, and we build the platform there.
+- Layer 2 is the platform. It is a factory that makes the squads and runs them. The team uses it.
+- Layer 3 is the squads. A squad is Petra and the bots of one company. The owner of that company uses it.
+- Each requirement belongs to one layer. Its section in `docs/PRD.md` gives the layer, not its ID.
 - The code of the build board is in the tenchefs repository. See `docs/STACK.md` for the link. Do not put it here.
-- "The business control panel" is a part of the platform. Do not use "control panel" for the build board.
+- "The business control panel" is a part of a squad. Do not use "control panel" for the build board.
 
 ## Git
 
