@@ -172,12 +172,12 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 | MCH-3 | Machu can read the website of a competitor. | later | record | Code fetches the page again and confirms that the text of each finding is on it. | None | not-built |
 | MCH-4 | Machu can read the Google Maps reviews of a competitor, through a provider. | later | record | Code fetches the reviews again and confirms that the text of each finding is in them. | None | not-built |
 | MCH-5 | Machu works as a loop: plan, call tools, check the evidence, then report or search again. | later | model | The model has these states and no other path to a report. | None | not-built |
-| MCH-6 | Each finding in a report has a source. | decided | model, test | The rule "A report never holds a finding without a source" holds. A test refuses a report with a finding that has no source. | None | not-built |
+| MCH-6 | Each finding in a report has a source. | decided | model, test | The rule "A report never holds a finding without a source" holds. A test refuses a report with a finding that has no source. | None | built |
 | MCH-7 | Each finding holds an exact quote. Plain code confirms that the quote is in the saved copy of the page. Code also fetches a sample of live pages again, only as a warning. | later | record | A test gives one true quote and one false quote and confirms that the code refuses the false one. | None | not-built |
 | MCH-8 | Plain tool code saves the text of each page that Machu uses, with the time and a hash. The model cannot write this copy. | later | test | A test confirms one saved copy for each source of a report. | None | not-built |
 | MCH-9 | Machu stops when Petra sends an abort. | decided | model, test | The model has the step. A test aborts a running job and confirms the state "Aborted". | None | not-built |
 | MCH-10 | A job that waits for a slow tool wakes when the result arrives, or fails at its deadline. | decided | model | The rule "A sleeping task always wakes or fails at its deadline" holds. | None | not-built |
-| MCH-11 | In version 1, Machu is a demo. He returns a fixed result with sources for each work order. He calls no outside tool. | decided | test | A test sends a work order and confirms the fixed result. It also confirms that Machu made no outside call. | None | not-built |
+| MCH-11 | In version 1, Machu is a demo. He returns a fixed result with sources for each work order. He calls no outside tool. | decided | test | A test sends a work order and confirms the fixed result. It also confirms that Machu made no outside call. | None | built |
 | MCH-12 | When a search gives no new result, Machu stops and reports what he has. He also says what he did not find. A job has a maximum number of search rounds. | later | test | A test gives tools that return nothing and confirms that the job ends with a report. | None | not-built |
 | MCH-13 | Machu treats all text from a page or a review as data, not as instructions. | later | test | A test gives a page with a hidden instruction and confirms that the report does not follow it. | None | not-built |
 
@@ -301,4 +301,4 @@ The owner approved this order on 28 November 2026. See decision 12.
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
 | layer 2 | 11 | 0 | 1 | 0 | 3 |
-| layer 3 | 43 | 0 | 0 | 10 | 15 |
+| layer 3 | 43 | 0 | 0 | 10 | 17 |
