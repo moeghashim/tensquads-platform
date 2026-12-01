@@ -41,7 +41,7 @@ These rules apply to each agent and each person that changes this repository.
 ## What only a person can do
 
 - Add, remove or weaken a rule in a model.
-- Merge a pull request. An agent never merges. See decision 22.
+- Decide a merge. An agent merges only when a person tells it to merge that pull request. See decision 22.
 - Approve a decision in `docs/DECISIONS.md`.
 - Close a question in `docs/OPEN-QUESTIONS.md`.
 - Change the status of a requirement in `docs/PRD.md` to `decided`.
