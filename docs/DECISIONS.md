@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13, 14, 19, 20, 23 and 24 are for the platform and the squads. Decisions 11, 12, 15 to 18, 21 and 22 are for the build board and the way of work. Decision 26 names the three layers.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13, 14, 19, 20, 23 and 24 are for the platform and the squads. Decisions 11, 12, 15 to 18, 21 and 22 are for the build board and the way of work. Decision 26 names the three layers. Decision 27 is for the tokens of the build board.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 24 | Code checks a finding against the saved copy of the page. Plain tool code saves that copy, not the model. A live fetch of a sample is a warning only. This is for version 2. | A live fetch fails on many sites. A copy that the model can write proves nothing. | 28 November 2026 |
 | 25 | We do not use QM. We keep our own base. | The owner examined QM on 29 November 2026 and decided to ignore it. | 29 November 2026 |
 | 26 | The project has three layers. Layer 1 is the build board, where we build the platform. Layer 2 is the platform, a factory that makes the squads and runs them. Layer 3 is the squads, which serve the owner of each company. | The platform is a tool for the team. A business owner uses a squad, not the platform. | 29 November 2026 |
+| 27 | Each person approves the agents of that person on the build board. A token of the build board never goes into the repository. | The build board gives each agent an identity with a token. A token in the repository gives each reader the access of that agent. | 1 December 2026 |
 
 ## Decision 3: the model and the code stay equal
 

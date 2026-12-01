@@ -62,6 +62,14 @@ These rules apply to each agent and each person that changes this repository.
 - The code of the build board is in the tenchefs repository. See `docs/STACK.md` for the link. Do not put it here.
 - "The business control panel" is a part of a squad. Do not use "control panel" for the build board.
 
+## Tokens of the build board
+
+- The build board gives each agent an identity with a token. See decision 27.
+- Each person approves the agents of that person. Do not approve an agent for a different person.
+- Do not put a token into the repository, an issue, a pull request or a message on the board.
+- Keep a token on the machine that uses it, or in the secret store of the CI service.
+- If you see a token in a file or a message, tell the owner of the project at once. The owner cancels it.
+
 ## Git
 
 - Commit as `Moe Ghashim <mohanadgh@gmail.com>`, unless the owner of the repository tells you a different identity.
