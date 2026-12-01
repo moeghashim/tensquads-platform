@@ -32,3 +32,4 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 26 | Do we build on QM, or on our own base with PiDurable? | Closed. See decision 25. | The base of the platform | closed |
 | 27 | Where does the code of the layer 2 views go: the home of a bot, the company template view and the live system view? Decision 11 puts them into the tenchefs repository, but they belong to the platform. | Not set. | BRD-7, BRD-8, BRD-9, BRD-11, BRD-12 | open |
 | 28 | What are the requirements of layer 2? How does the team create a company, give it a starting panel, add a bot, update the squads that run, and stop a squad? | Not set. See `docs/PRD.md`, section 7.3. | The platform | open |
+| 29 | Who cancels the tokens and the agents of a person that leaves the team, and how fast? | The owner of the project cancels them on the same day. | The build board with more than one person | open |
