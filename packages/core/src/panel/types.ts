@@ -16,6 +16,10 @@ export const STAGES = ["New", "Growing", "Steady"] as const;
 
 export type Stage = (typeof STAGES)[number];
 
+export const MEASURE_DIRECTIONS = ["higher-is-better", "lower-is-better"] as const;
+
+export type MeasureDirection = (typeof MEASURE_DIRECTIONS)[number];
+
 export const MEASURE_TRENDS = ["up", "flat", "down"] as const;
 
 export type MeasureTrend = (typeof MEASURE_TRENDS)[number];
@@ -56,6 +60,7 @@ export interface Measure {
 	readonly goalId: string;
 	readonly target: number;
 	readonly currentValue: number;
+	readonly direction: MeasureDirection;
 	readonly trend: MeasureTrend;
 	readonly status: MeasureStatus;
 	readonly history: readonly MeasureEntry[];

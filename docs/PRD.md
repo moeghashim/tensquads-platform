@@ -155,13 +155,13 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| TRG-1 | A result from a bot reaches Petra as a trigger. | decided | model, test | A test finishes a bot job and confirms that Petra moves to "Reading result". | None | not-built |
-| TRG-2 | A change of a performance status is a trigger. | decided | test | A test changes a number so that the status changes, and confirms that the trigger path starts. A change that keeps the status does not start it. | None | not-built |
+| TRG-1 | A result from a bot reaches Petra as a trigger. | decided | model, test | A test finishes a bot job and confirms that Petra moves to "Reading result". | None | built |
+| TRG-2 | A change of a performance status is a trigger. | decided | test | A test changes a number so that the status changes, and confirms that the trigger path starts. A change that keeps the status does not start it. | None | built |
 | TRG-3 | For each trigger, Petra records three answers: does it change the panel, does it touch a goal, and what do we do. | decided | test | A test reads the decision record of a fixed trigger. | Q4 | not-built |
-| TRG-4 | The last answer on the trigger path is one of four: update the panel, start new work, tell the owner, or only record it. | decided | test | A test refuses a different answer. | None | not-built |
-| TRG-5 | Petra talks to the owner at one of four levels: record only, weekly summary, tell now, or ask for a decision. | decided | test | A test confirms that each message to the owner has one of the four levels. | None | not-built |
-| TRG-6 | A message about performance has three parts: the number, the probable cause, and one proposed action. | decided | test | A test refuses a message that does not have one of the three parts. | None | not-built |
-| TRG-7 | If the panel does not hold the cause of a change, Petra proposes research. She does not state a cause. | decided | test | A test gives a change with no cause on the panel and confirms that the proposed action is research. | None | not-built |
+| TRG-4 | The last answer on the trigger path is one of four: update the panel, start new work, tell the owner, or only record it. | decided | test | A test refuses a different answer. | None | built |
+| TRG-5 | Petra talks to the owner at one of four levels: record only, weekly summary, tell now, or ask for a decision. | decided | test | A test confirms that each message to the owner has one of the four levels. | None | built |
+| TRG-6 | A message about performance has three parts: the number, the probable cause, and one proposed action. | decided | test | A test refuses a message that does not have one of the three parts. | None | built |
+| TRG-7 | If the panel does not hold the cause of a change, Petra proposes research. She does not state a cause. | decided | test | A test gives a change with no cause on the panel and confirms that the proposed action is research. | None | built |
 
 ### 6.5 Machu, the research bot
 
@@ -301,4 +301,4 @@ The owner approved this order on 28 November 2026. See decision 12.
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
 | layer 2 | 11 | 0 | 1 | 0 | 3 |
-| layer 3 | 43 | 0 | 0 | 10 | 25 |
+| layer 3 | 43 | 0 | 0 | 10 | 31 |

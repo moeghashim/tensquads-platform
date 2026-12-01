@@ -1,12 +1,13 @@
 // Validation and pure update helpers for the business control panel.
 import { reorderGoals } from "./goals.js";
-import { calculateStatus, calculateTrend, recordMeasureValue } from "./measures.js";
+import { calculateStatus, calculateTrend, isMeasureDirection, recordMeasureValue } from "./measures.js";
 import {
 	type Goal,
 	type Limits,
 	MEASURE_STATUSES,
 	MEASURE_TRENDS,
 	type Measure,
+	type MeasureDirection,
 	type MeasureEntry,
 	type MeasureStatus,
 	type MeasureTrend,
@@ -232,6 +233,10 @@ function validateMeasureItem(
 		return null;
 	}
 
+	if (!isMeasureDirection(item.direction)) {
+		errors.push(`performance[${index}].direction must be higher-is-better or lower-is-better.`);
+		return null;
+	}
 	if (!isMeasureTrend(item.trend)) {
 		errors.push(`performance[${index}].trend must be up, flat or down.`);
 		return null;
@@ -246,12 +251,22 @@ function validateMeasureItem(
 		return null;
 	}
 
-	return verifyDerivedMeasureFields(goalId, numbers, item.trend, item.status, validHistory, index, errors);
+	return verifyDerivedMeasureFields(
+		goalId,
+		numbers,
+		item.direction,
+		item.trend,
+		item.status,
+		validHistory,
+		index,
+		errors,
+	);
 }
 
 function verifyDerivedMeasureFields(
 	goalId: string,
 	numbers: { readonly target: number; readonly currentValue: number },
+	direction: MeasureDirection,
 	trend: MeasureTrend,
 	status: MeasureStatus,
 	history: readonly MeasureEntry[],
@@ -269,7 +284,7 @@ function verifyDerivedMeasureFields(
 		return null;
 	}
 
-	const expectedStatus = calculateStatus(numbers.currentValue, numbers.target);
+	const expectedStatus = calculateStatus(numbers.currentValue, numbers.target, direction);
 	if (status !== expectedStatus) {
 		errors.push(`performance[${index}].status must be "${expectedStatus}".`);
 		return null;
@@ -279,6 +294,7 @@ function verifyDerivedMeasureFields(
 		goalId,
 		target: numbers.target,
 		currentValue: numbers.currentValue,
+		direction,
 		trend: expectedTrend,
 		status: expectedStatus,
 		history,
