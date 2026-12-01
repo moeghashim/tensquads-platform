@@ -1,0 +1,17 @@
+{
+	"model": "PanelApproval",
+	"modelFile": "models/PanelApproval.tla",
+	"codeFile": "packages/core/src/panel-approval/states.ts",
+	"initialState": "Idle",
+	"states": ["Idle", "Proposed", "Approved", "Declined"],
+	"transitions": [
+		{ "from": "Idle", "action": "Propose", "to": "Proposed" },
+		{ "from": "Approved", "action": "Propose", "to": "Proposed" },
+		{ "from": "Declined", "action": "Propose", "to": "Proposed" },
+		{ "from": "Proposed", "action": "Approve", "to": "Approved" },
+		{ "from": "Proposed", "action": "Decline", "to": "Declined" },
+		{ "from": "Idle", "action": "OwnerChange", "to": "Approved" },
+		{ "from": "Approved", "action": "OwnerChange", "to": "Approved" },
+		{ "from": "Declined", "action": "OwnerChange", "to": "Approved" }
+	]
+}

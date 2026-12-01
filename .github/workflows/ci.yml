@@ -136,6 +136,9 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: pnpm run ci:validate
 
+      - name: Check recorded state transitions against TLA+ models
+        run: node scripts/check-state-traces.mjs --require-traces
+
       - name: Verify vendored files against pinned upstream
         if: steps.changes.outputs.upstream == 'true'
         run: pnpm run agent:verify-upstream
