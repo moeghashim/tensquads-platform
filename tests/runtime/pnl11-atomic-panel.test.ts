@@ -29,6 +29,7 @@ function makePanel(budget: number, marketPosition = "Known for fresh bowls."): P
 				goalId: "g1",
 				target: 100,
 				currentValue: 80,
+				direction: "higher-is-better",
 				trend: "flat",
 				status: "at risk",
 				history: [{ value: 80, date: "2026-12-01" }],

@@ -28,6 +28,7 @@ function makePanel(mission: string, budget = 500): Panel {
 				goalId: "g1",
 				target: 100,
 				currentValue: 82,
+				direction: "higher-is-better",
 				trend: "flat",
 				status: "at risk",
 				history: [{ value: 82, date: "2026-12-01" }],
