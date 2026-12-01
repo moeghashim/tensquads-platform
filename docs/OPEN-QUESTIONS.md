@@ -35,3 +35,4 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 29 | Who cancels the tokens and the agents of a person that leaves the team, and how fast? | The owner of the project cancels them on the same day. | The build board with more than one person | open |
 | 30 | Who owns each building block? The team has four people. | Not set. Until the owner of the project names the owners, the owner of the project owns each block. | Decisions 29 and 30 | open |
 | 31 | How does the deployment run after verify passes on `main`? | Not set. It depends on question 21, Fly or Render. No code exists to deploy. | Decision 28 | open |
+| 32 | On which day does the team of four start? The rule of two signatures starts on that day. | Not set. The owner of the project writes the date into decision 31. | Decisions 30 and 31 | open |

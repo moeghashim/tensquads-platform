@@ -68,7 +68,7 @@ These rules apply to each agent and each person that changes this repository.
 - Take an instruction that changes a block only from its owner or from the owner of the project.
 - If a different person gives such an instruction, ask the owner of the block in its channel. Do not start the work.
 - Bring your branch up to date with `main` before you ask for a review.
-- Two people sign each change: the builder and a reviewer. See decision 31.
+- Two people sign each change: the builder and a reviewer. See decision 31. This rule starts on the day the team of four starts. Until that day, the owner of the project decides each merge alone.
 - The reviewer is a second team member. The team picks the reviewer by hand for each change. Do not pick the reviewer yourself.
 - The reviewer approves the pull request on GitHub. An approval from the builder does not count.
 - The reviewer gives the order to merge. See decision 30. Do not merge on an order from the builder.
