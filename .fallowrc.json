@@ -1,0 +1,16 @@
+{
+	"$schema": "./node_modules/fallow/schema.json",
+	"entry": [
+		"apps/web/src/lib/use-mount-effect.ts",
+		"scripts/progress-append-only-check.mjs",
+		"scripts/progress-log.mjs"
+	],
+	"ignorePatterns": [".agents/skills/**", "agent/upstream/**", "apps/web/src/routeTree.gen.ts"],
+	"health": {
+		"ignore": ["scripts/agent-sync.mjs"]
+	},
+	"overrides": [{"files": ["apps/web/src/routeTree.gen.ts"], "rules": {"added-suppression": "off"}}],
+	"audit": {
+		"gate": "new-only"
+	}
+}
