@@ -185,9 +185,9 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| CON-1 | A work order holds the question, the goal that it serves, the limits and the panel version. | decided | test | A test refuses a work order that does not have one of the four parts. | None | not-built |
-| CON-2 | A result holds the findings, a source for each finding, and an optional proposed change to the panel. | decided | test | A test refuses a result with a different shape. | None | not-built |
-| CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | decided | test | A test refuses a different state. | None | not-built |
+| CON-1 | A work order holds the question, the goal that it serves, the limits and the panel version. | decided | test | A test refuses a work order that does not have one of the four parts. | None | built |
+| CON-2 | A result holds the findings, a source for each finding, and an optional proposed change to the panel. | decided | test | A test refuses a result with a different shape. | None | built |
+| CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | decided | test | A test refuses a different state. | None | built |
 | CON-4 | A bot can ask Petra a question. The bot waits until Petra answers. | decided | model, test | The model has the step. A test confirms that the bot does not continue before the answer. | None | not-built |
 | CON-5 | Bots do not talk to each other. Each message between bots goes through Petra. | decided | model | The model has no step from one bot to a different bot. | None | not-built |
 | CON-7 | A job has a cost limit. At the limit, the bot stops and reports what it has. | later | test | A test gives a low limit and confirms that the job stops at the limit. | None | not-built |
@@ -301,4 +301,4 @@ The owner approved this order on 28 November 2026. See decision 12.
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
 | layer 2 | 11 | 0 | 1 | 0 | 0 |
-| layer 3 | 43 | 0 | 0 | 10 | 0 |
+| layer 3 | 43 | 0 | 0 | 10 | 3 |
