@@ -33,5 +33,5 @@ Do not build on a question in this file. Only a person closes a question. A clos
 | 27 | Where does the code of the layer 2 views go: the home of a bot, the company template view and the live system view? Decision 11 puts them into the tenchefs repository, but they belong to the platform. | Not set. | BRD-7, BRD-8, BRD-9, BRD-11, BRD-12 | open |
 | 28 | What are the requirements of layer 2? How does the team create a company, give it a starting panel, add a bot, update the squads that run, and stop a squad? | Not set. See `docs/PRD.md`, section 7.3. | The platform | open |
 | 29 | Who cancels the tokens and the agents of a person that leaves the team, and how fast? | The owner of the project cancels them on the same day. | The build board with more than one person | open |
-| 30 | Who owns each building block? | Not set. Until the owner of the project names the owners, the owner of the project owns each block. | Decisions 29 and 30 | open |
+| 30 | Who owns each building block? The team has four people. | Not set. Until the owner of the project names the owners, the owner of the project owns each block. | Decisions 29 and 30 | open |
 | 31 | How does the deployment run after verify passes on `main`? | Not set. It depends on question 21, Fly or Render. No code exists to deploy. | Decision 28 | open |

@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13, 14, 19, 20, 23 and 24 are for the platform and the squads. Decisions 11, 12, 15 to 18, 21 and 22 are for the build board and the way of work. Decision 26 names the three layers. Decision 27 is for the tokens of the build board. Decisions 28 to 30 are for the work of a team of more than one person.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13, 14, 19, 20, 23 and 24 are for the platform and the squads. Decisions 11, 12, 15 to 18, 21 and 22 are for the build board and the way of work. Decision 26 names the three layers. Decision 27 is for the tokens of the build board. Decisions 28 to 31 are for the work of a team of more than one person.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -35,7 +35,8 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 27 | Each person approves the agents of that person on the build board. A token of the build board never goes into the repository. | The build board gives each agent an identity with a token. A token in the repository gives each reader the access of that agent. | 1 December 2026 |
 | 28 | A merge to `main` starts the verify run. If verify passes, the deployment starts automatically. If verify fails, nothing goes out. | The team does not deploy by hand, and code that fails verify never runs for a company. | 1 December 2026 |
 | 29 | Each building block has one owner, who is a person. Only that owner and the owner of the project give instructions that change the block. A branch must be up to date with `main` before a merge. | Without one owner, two people can give opposite instructions to the agents. | 1 December 2026 |
-| 30 | The owner of a building block decides the merges for that block. The owner of the project decides each merge that changes the decisions, the PRD or `AGENTS.md`. | With three people, the team must know who decides a merge. | 1 December 2026 |
+| 30 | The reviewer of a change gives the order to merge it. The builder does not merge the work of the builder. The owner of the project decides each merge that changes the decisions, the PRD or `AGENTS.md`. The first words gave the merge to the owner of the block. The owner changed them on the same day. See decision 31. | A person must not merge the work of that same person. | 1 December 2026 |
+| 31 | The team has four people. Two people sign each change to a building block: the person who built it, and a second person who reviewed it. The reviewer is not fixed. The team picks the reviewer by hand for each change. The two people sign on the pull request. | A second person finds errors that the builder does not see. | 1 December 2026 |
 
 ## Decision 3: the model and the code stay equal
 
