@@ -41,7 +41,7 @@ These rules apply to each agent and each person that changes this repository.
 ## What only a person can do
 
 - Add, remove or weaken a rule in a model.
-- Decide a merge. An agent merges only when a person tells it to merge that pull request. See decision 22.
+- Decide a merge. An agent merges only when a person tells it to merge that pull request. See decision 22. Decision 30 says which person decides.
 - Approve a decision in `docs/DECISIONS.md`.
 - Close a question in `docs/OPEN-QUESTIONS.md`.
 - Change the status of a requirement in `docs/PRD.md` to `decided`.
@@ -61,6 +61,16 @@ These rules apply to each agent and each person that changes this repository.
 - Each requirement belongs to one layer. Its section in `docs/PRD.md` gives the layer, not its ID.
 - The code of the build board is in the tenchefs repository. See `docs/STACK.md` for the link. Do not put it here.
 - "The business control panel" is a part of a squad. Do not use "control panel" for the build board.
+
+## Owners and merges
+
+- Each building block has one owner, who is a person. See decision 29.
+- Take an instruction that changes a block only from its owner or from the owner of the project.
+- If a different person gives such an instruction, ask the owner of the block in its channel. Do not start the work.
+- Bring your branch up to date with `main` before you ask for a merge.
+- The owner of a block decides the merges for that block. See decision 30.
+- The owner of the project decides each merge that changes the decisions, the PRD or this file.
+- After a merge, verify runs on `main`. If it passes, the deployment starts automatically. See decision 28.
 
 ## Tokens of the build board
 
