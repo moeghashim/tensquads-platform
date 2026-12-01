@@ -213,10 +213,10 @@ The platform makes the squads and runs them. The tensquads team uses it.
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
 | EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None | built |
-| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q2 | not-built |
+| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | None | not-built |
 | EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None | built |
 | EVD-4 | One shared database holds the companies, the owners and the event counts. It holds no text from a request. The saved steps of each bot are not in it. | decided | test | A test runs one request and confirms the new counts in the shared database. It also confirms that no column holds the text of the request. | None | not-built |
-| PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | Q2 | not-built |
+| PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | None | not-built |
 | OWN-6 | The owner signs in. The owner sees only the data of the business of that owner. | unknown | test | A test signs in as one owner and confirms that the data of a second business is not readable. | Q18 | not-built |
 | CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None | built |
 
