@@ -62,13 +62,16 @@ These rules apply to each agent and each person that changes this repository.
 - The code of the build board is in the tenchefs repository. See `docs/STACK.md` for the link. Do not put it here.
 - "The business control panel" is a part of a squad. Do not use "control panel" for the build board.
 
-## Owners and merges
+## Owners, reviews and merges
 
-- Each building block has one owner, who is a person. See decision 29.
+- Each building block has one owner, who is a person. The owner builds the block. See decision 29.
 - Take an instruction that changes a block only from its owner or from the owner of the project.
 - If a different person gives such an instruction, ask the owner of the block in its channel. Do not start the work.
-- Bring your branch up to date with `main` before you ask for a merge.
-- The owner of a block decides the merges for that block. See decision 30.
+- Bring your branch up to date with `main` before you ask for a review.
+- Two people sign each change: the builder and a reviewer. See decision 31.
+- The reviewer is a second team member. The team picks the reviewer by hand for each change. Do not pick the reviewer yourself.
+- The reviewer approves the pull request on GitHub. An approval from the builder does not count.
+- The reviewer gives the order to merge. See decision 30. Do not merge on an order from the builder.
 - The owner of the project decides each merge that changes the decisions, the PRD or this file.
 - After a merge, verify runs on `main`. If it passes, the deployment starts automatically. See decision 28.
 

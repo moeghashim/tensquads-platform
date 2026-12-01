@@ -19,7 +19,7 @@ Design only. This repository has no product code yet.
 | Product plan | Written. See `docs/PLAN.md`. |
 | Requirements | 68 decided, 1 unknown, 10 for a later version, 0 built, in three layers. See `docs/PRD.md`. |
 | Stack | Listed. Nobody has tested a tool. See `docs/STACK.md`. |
-| Decisions | 30 approved. See `docs/DECISIONS.md`. |
+| Decisions | 31 approved. See `docs/DECISIONS.md`. |
 | Open questions | See `docs/OPEN-QUESTIONS.md`. |
 | Petra | Not built. Described in `bots/petra/bot.json`. |
 | Machu, the research bot | Not built. A demo in version 1. Described in `bots/machu/bot.json`. |
