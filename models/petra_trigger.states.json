@@ -1,0 +1,23 @@
+{
+	"model": "petra_trigger",
+	"modelFile": "models/petra_trigger.tla",
+	"codeFile": "packages/core/src/petra/trigger-path/states.ts",
+	"initialState": "Idle",
+	"states": [
+		"Idle",
+		"Reading result",
+		"Waiting for owner",
+		"Done",
+		"Declined"
+	],
+	"transitions": [
+		{ "from": "Idle", "action": "ReceiveBotResult", "to": "Reading result" },
+		{ "from": "Idle", "action": "ReceiveStatusChange", "to": "Reading result" },
+		{ "from": "Reading result", "action": "ProposePanelUpdate", "to": "Waiting for owner" },
+		{ "from": "Reading result", "action": "StartNewWork", "to": "Done" },
+		{ "from": "Reading result", "action": "TellOwner", "to": "Done" },
+		{ "from": "Reading result", "action": "RecordOnly", "to": "Done" },
+		{ "from": "Waiting for owner", "action": "OwnerApprovePanel", "to": "Done" },
+		{ "from": "Waiting for owner", "action": "OwnerDeclinePanel", "to": "Declined" }
+	]
+}
