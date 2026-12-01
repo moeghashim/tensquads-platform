@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const docsListFile = fileURLToPath(import.meta.url);
 const docsListDir = dirname(docsListFile);
-const DOCS_DIR = join(docsListDir, "..", "docs");
+const DOCS_DIR = join(docsListDir, "..", "docs", "starter");
 
 const EXCLUDED_DIRS = new Set(["archive", "research"]);
 
@@ -142,7 +142,7 @@ if (!existsSync(DOCS_DIR)) {
 	process.exit(1);
 }
 
-console.log("Listing markdown files in docs/ with front-matter metadata:\n");
+console.log("Listing markdown files in docs/starter/ with front-matter metadata:\n");
 
 const markdownFiles = walkMarkdownFiles(DOCS_DIR);
 const problems = [];

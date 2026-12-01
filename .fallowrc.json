@@ -3,9 +3,10 @@
 	"entry": [
 		"apps/web/src/lib/use-mount-effect.ts",
 		"scripts/progress-append-only-check.mjs",
-		"scripts/progress-log.mjs"
+		"scripts/progress-log.mjs",
+		"scripts/verify.mjs"
 	],
-	"ignorePatterns": [".agents/skills/**", "agent/upstream/**", "apps/web/src/routeTree.gen.ts"],
+	"ignorePatterns": [".agents/skills/**", "agent/upstream/**", "apps/web/src/routeTree.gen.ts", ".worktrees/**"],
 	"health": {
 		"ignore": ["scripts/agent-sync.mjs"]
 	},

@@ -1,5 +1,5 @@
-import { hello } from "@pi-starter/core";
 import { createFileRoute } from "@tanstack/react-router";
+import { hello } from "@tensquads-platform/core";
 
 export const Route = createFileRoute("/")({ component: HomePage });
 
@@ -28,15 +28,15 @@ function HomePage() {
 	return (
 		<main className="page-shell">
 			<section className="hero">
-				<p className="eyebrow">{hello("PI-Starter")}</p>
+				<p className="eyebrow">{hello("Tensquads Platform")}</p>
 				<h1>
 					Launch the app first.
 					<br />
 					Publish the package when it matters.
 				</h1>
 				<p className="hero-copy">
-					PI-Starter includes a deployable TanStack Start app, a shared package workspace, and agent guidance
-					designed for one maintainer shipping through validated pull requests.
+					Tensquads Platform includes a deployable TanStack Start app, a shared package workspace, and agent
+					guidance designed for one maintainer shipping through validated pull requests.
 				</p>
 				<div className="hero-actions">
 					<a className="primary-action" href="https://vercel.com/new">
@@ -48,7 +48,7 @@ function HomePage() {
 					>
 						Deploy on Cloudflare
 					</a>
-					<a className="secondary-action" href="https://github.com/moeghashim/PI-Starter">
+					<a className="secondary-action" href="https://github.com/moeghashim/Tensquads Platform">
 						View the template
 					</a>
 				</div>

@@ -76,7 +76,7 @@ jobs:
       # Nitro output covers Vercel, Node, and other hosts; the Cloudflare build targets Workers.
       - name: Build web app (Nitro)
         if: steps.changes.outputs.run == 'true'
-        run: pnpm --filter @pi-starter/web run build
+        run: pnpm --filter @tensquads-platform/web run build
 
       - name: Build web app (Cloudflare)
         if: steps.changes.outputs.run == 'true'

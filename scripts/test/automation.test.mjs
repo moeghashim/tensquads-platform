@@ -60,8 +60,8 @@ for (const [label, content, expectedError] of frontMatterCases) {
 	test(`docs-list front-matter validation: ${label}`, (t) => {
 		const s = sandbox(t);
 		s.copy("scripts/docs-list.mjs");
-		s.write("docs/doc.md", content);
-		s.write("docs/archive/ignored.md", "no front matter, excluded directory\n");
+		s.write("docs/starter/doc.md", content);
+		s.write("docs/starter/archive/ignored.md", "no front matter, excluded directory\n");
 		const result = s.node("scripts/docs-list.mjs");
 		if (expectedError === null) {
 			assert.equal(result.status, 0, result.stderr);

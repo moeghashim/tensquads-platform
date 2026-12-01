@@ -5,7 +5,7 @@
 		"incremental": true,
 		"tsBuildInfoFile": "./.cache/tsbuildinfo/root.tsbuildinfo",
 		"paths": {
-			"@pi-starter/*": [
+			"@tensquads-platform/*": [
 				"./packages/*/src/index.ts"
 			]
 		}

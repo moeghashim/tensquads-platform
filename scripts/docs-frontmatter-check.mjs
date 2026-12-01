@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
-const DOCS_DIR = resolve("docs");
+const DOCS_DIR = resolve("docs", "starter");
 const EXCLUDED_DIRS = new Set(["archive", "research"]);
 
 function walk(dir, base = dir, out = []) {

@@ -10,7 +10,7 @@ Purpose: fix a bug or issue end-to-end with regression safety.
 Workflow:
 1. Reproduce and isolate the root cause.
 2. Write or identify a failing test, repro script, or equivalent proof before claiming the fix.
-3. If the fix touches React, UI review, or transitions, read `docs/agent-skills.md` and load the relevant Vercel skill before editing.
+3. If the fix touches React, UI review, or transitions, read `docs/starter/agent-skills.md` and load the relevant Vercel skill before editing.
 4. Load the `test-driven-development` and `security-and-hardening` skills when the issue changes behavior or touches a trust boundary.
 5. Implement the smallest safe fix.
 6. Add or update regression tests.

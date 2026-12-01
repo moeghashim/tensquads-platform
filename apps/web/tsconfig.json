@@ -19,7 +19,7 @@
 			"vite/client"
 		],
 		"paths": {
-			"@pi-starter/core": [
+			"@tensquads-platform/core": [
 				"../../packages/core/src/index.ts"
 			]
 		}

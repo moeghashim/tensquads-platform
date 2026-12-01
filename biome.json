@@ -34,7 +34,9 @@
 			"scripts/**/*.js",
 			"scripts/**/*.mjs",
 			"!**/routeTree.gen.ts",
-			"!**/cloudflare-env.d.ts"
+			"!**/cloudflare-env.d.ts",
+			"!.worktrees",
+			"!scripts/verify.mjs"
 		]
 	},
 	"overrides": [

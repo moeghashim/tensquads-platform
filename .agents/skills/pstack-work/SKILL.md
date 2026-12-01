@@ -16,4 +16,4 @@ When adding a test, use `principle-test-behavior-not-implementation`. Before han
 
 Use the host's normal shell, browser, and review tools. If delegation is authorized and available, give an independent reviewer the exact diff and verification evidence. If it is unavailable, report that gap. Use GitHub CLI for PR operations. Cursor-specific automation, cloud agents, and Bugbot setup require their own integration. Review comments already on GitHub remain visible through GitHub CLI.
 
-Follow the validation and PR publication rules in `docs/agent-workflow.md`. Use TStack for PR review and handoff.
+Follow the validation and PR publication rules in `docs/starter/agent-workflow.md`. Use TStack for PR review and handoff.

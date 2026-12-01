@@ -32,7 +32,7 @@ test("validation runs checks, tests, guardrails, and Fallow in parallel and gate
 
 test("web-builds gates Nitro and Cloudflare builds on relevant path changes", () => {
 	const steps = workflow.jobs["web-builds"].steps;
-	const nitro = steps.find((step) => step.run === "pnpm --filter @pi-starter/web run build");
+	const nitro = steps.find((step) => step.run === "pnpm --filter @tensquads-platform/web run build");
 	const cf = steps.find((step) => step.run === "pnpm run build:cloudflare");
 	assert.ok(nitro && cf);
 	assert.equal(nitro.if, "steps.changes.outputs.run == 'true'");
