@@ -5,6 +5,10 @@ import {
 	calculateStatus,
 	calculateTrend,
 	createMeasure,
+	isMeasureDirection,
+	isTrendFavourable,
+	MEASURE_DIRECTIONS,
+	type MeasureDirection,
 	type Panel,
 	recordMeasureValue,
 	recordPanelMeasureValue,
@@ -150,4 +154,166 @@ test("PNL-10: refuses a panel measure whose status disagrees with plain code cal
 
 	const result = validatePanel(forged);
 	assert.equal(result.ok, false);
+});
+
+test("PNL-9: createMeasure defaults direction to higher-is-better and accepts lower-is-better", () => {
+	assert.deepEqual(MEASURE_DIRECTIONS, ["higher-is-better", "lower-is-better"]);
+
+	const defaultMeasure = createMeasure("g1", 100, 80, "2026-12-01");
+	assert.equal(defaultMeasure.direction, "higher-is-better");
+	assert.equal(defaultMeasure.status, "at risk");
+
+	const lowerMeasure = createMeasure("g2", 2, 1, "2026-12-01", "lower-is-better");
+	assert.equal(lowerMeasure.direction, "lower-is-better");
+	assert.equal(lowerMeasure.status, "on track");
+
+	assert.throws(() => createMeasure("g1", 100, 80, "2026-12-01", "sideways" as MeasureDirection));
+});
+
+test("PNL-9: validatePanel refuses measures with missing or invalid direction", () => {
+	assert.equal(isMeasureDirection("higher-is-better"), true);
+	assert.equal(isMeasureDirection("lower-is-better"), true);
+	for (const invalid of ["up", "down", "", null, undefined, 42]) {
+		assert.equal(isMeasureDirection(invalid), false);
+	}
+
+	const panel = makePanelWithMeasures();
+	const withLower: Panel = {
+		...panel,
+		performance: [
+			createMeasure("g1", 100, 80, "2026-12-01", "higher-is-better"),
+			createMeasure("g2", 2, 1, "2026-12-01", "lower-is-better"),
+		],
+	};
+	assert.equal(validatePanel(withLower).ok, true);
+
+	const missingDirection = {
+		...panel,
+		performance: [
+			{
+				goalId: "g1",
+				target: 100,
+				currentValue: 80,
+				trend: "flat",
+				status: "at risk",
+				history: [{ value: 80, date: "2026-12-01" }],
+			},
+			panel.performance[1]!,
+		],
+	};
+	const missingResult = validatePanel(missingDirection);
+	assert.equal(missingResult.ok, false);
+	if (!missingResult.ok) {
+		assert.ok(missingResult.errors.some((error) => error.includes("direction")));
+	}
+
+	const invalidDirection = {
+		...panel,
+		performance: [
+			{
+				...panel.performance[0]!,
+				direction: "sideways",
+			},
+			panel.performance[1]!,
+		],
+	};
+	const invalidResult = validatePanel(invalidDirection);
+	assert.equal(invalidResult.ok, false);
+	if (!invalidResult.ok) {
+		assert.ok(invalidResult.errors.some((error) => error.includes("direction")));
+	}
+});
+
+test("PNL-10: lower-is-better status for cost per order, refund rate and delivery time", () => {
+	// Cost per order: target 20, mirrored 80% boundary is 20 / 0.8 = 25.
+	assert.equal(calculateStatus(20, 20, "lower-is-better"), "on track");
+	assert.equal(calculateStatus(25, 20, "lower-is-better"), "at risk");
+	assert.equal(calculateStatus(26, 20, "lower-is-better"), "off track");
+
+	// Refund rate: target 2, current 1 is on track.
+	assert.equal(calculateStatus(1, 2, "lower-is-better"), "on track");
+
+	// Delivery time: target 30, current 28 is on track.
+	assert.equal(calculateStatus(28, 30, "lower-is-better"), "on track");
+});
+
+test("PNL-10: boundary values for higher-is-better and lower-is-better status", () => {
+	// Higher is better, target 100: at-risk band is [80, 100).
+	assert.equal(calculateStatus(100, 100, "higher-is-better"), "on track");
+	assert.equal(calculateStatus(99.99, 100, "higher-is-better"), "at risk");
+	assert.equal(calculateStatus(80, 100, "higher-is-better"), "at risk");
+	assert.equal(calculateStatus(79.99, 100, "higher-is-better"), "off track");
+
+	// Lower is better, target 100: at-risk band is (100, 125].
+	assert.equal(calculateStatus(0, 100, "lower-is-better"), "on track");
+	assert.equal(calculateStatus(100, 100, "lower-is-better"), "on track");
+	assert.equal(calculateStatus(100.01, 100, "lower-is-better"), "at risk");
+	assert.equal(calculateStatus(125, 100, "lower-is-better"), "at risk");
+	assert.equal(calculateStatus(125.01, 100, "lower-is-better"), "off track");
+
+	// Lower is better, zero target: zero or less is on track, above zero is off track.
+	assert.equal(calculateStatus(0, 0, "lower-is-better"), "on track");
+	assert.equal(calculateStatus(-1, 0, "lower-is-better"), "on track");
+	assert.equal(calculateStatus(0.01, 0, "lower-is-better"), "off track");
+	assert.equal(calculateStatus(1, 0, "lower-is-better"), "off track");
+
+	assert.throws(() => calculateStatus(10, 20, "sideways" as MeasureDirection));
+});
+
+test("PNL-10: recording values keeps lower-is-better direction and recalculates status", () => {
+	const delivery = createMeasure("g1", 30, 28, "2026-12-01", "lower-is-better");
+	assert.equal(delivery.status, "on track");
+	assert.equal(delivery.trend, "flat");
+
+	const atRisk = recordMeasureValue(delivery, 35, "2026-12-08");
+	assert.equal(atRisk.direction, "lower-is-better");
+	assert.equal(atRisk.trend, "up");
+	assert.equal(atRisk.status, "at risk");
+
+	const offTrack = recordMeasureValue(atRisk, 38, "2026-12-15");
+	assert.equal(offTrack.direction, "lower-is-better");
+	assert.equal(offTrack.trend, "up");
+	assert.equal(offTrack.status, "off track");
+
+	const recovered = recordMeasureValue(offTrack, 27, "2026-12-22");
+	assert.equal(recovered.direction, "lower-is-better");
+	assert.equal(recovered.trend, "down");
+	assert.equal(recovered.status, "on track");
+
+	const panel: Panel = {
+		...makePanelWithMeasures(),
+		performance: [delivery, createMeasure("g2", 2, 1, "2026-12-01", "lower-is-better")],
+	};
+	const updatedPanel = recordPanelMeasureValue(panel, "g1", 38, "2026-12-08");
+	assert.equal(updatedPanel.performance[0]?.status, "off track");
+	assert.equal(updatedPanel.performance[0]?.trend, "up");
+	assert.equal(validatePanel(updatedPanel).ok, true);
+
+	const forgedLower: Panel = {
+		...updatedPanel,
+		performance: [
+			{
+				...updatedPanel.performance[0]!,
+				status: "on track",
+			},
+			updatedPanel.performance[1]!,
+		],
+	};
+	assert.equal(validatePanel(forgedLower).ok, false);
+});
+
+test("PNL-9: isTrendFavourable interprets raw trend using measure direction", () => {
+	assert.equal(isTrendFavourable("up"), true);
+	assert.equal(isTrendFavourable("flat"), false);
+	assert.equal(isTrendFavourable("down"), false);
+
+	assert.equal(isTrendFavourable("up", "higher-is-better"), true);
+	assert.equal(isTrendFavourable("flat", "higher-is-better"), false);
+	assert.equal(isTrendFavourable("down", "higher-is-better"), false);
+
+	assert.equal(isTrendFavourable("down", "lower-is-better"), true);
+	assert.equal(isTrendFavourable("flat", "lower-is-better"), false);
+	assert.equal(isTrendFavourable("up", "lower-is-better"), false);
+
+	assert.throws(() => isTrendFavourable("up", "sideways" as MeasureDirection));
 });
