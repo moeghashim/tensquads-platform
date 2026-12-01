@@ -1,0 +1,31 @@
+{
+	"model": "petra_request",
+	"modelFile": "models/petra_request.tla",
+	"codeFile": "packages/core/src/petra/request-path/states.ts",
+	"initialState": "Received",
+	"states": [
+		"Received",
+		"Waiting for owner",
+		"Queued",
+		"In progress",
+		"Done",
+		"Declined",
+		"Failed"
+	],
+	"transitions": [
+		{ "from": "Received", "action": "DeclineNeverAllowed", "to": "Declined" },
+		{ "from": "Received", "action": "AskOwnerLowConfidence", "to": "Waiting for owner" },
+		{ "from": "Received", "action": "AskOwnerApproval", "to": "Waiting for owner" },
+		{ "from": "Received", "action": "AskOwnerDecision", "to": "Waiting for owner" },
+		{ "from": "Received", "action": "DeclineRequest", "to": "Declined" },
+		{ "from": "Received", "action": "StartWorkNow", "to": "In progress" },
+		{ "from": "Received", "action": "QueueRequest", "to": "Queued" },
+		{ "from": "Waiting for owner", "action": "OwnerApproveStartNow", "to": "In progress" },
+		{ "from": "Waiting for owner", "action": "OwnerApproveQueue", "to": "Queued" },
+		{ "from": "Waiting for owner", "action": "OwnerApproveComplete", "to": "Done" },
+		{ "from": "Waiting for owner", "action": "OwnerDecline", "to": "Declined" },
+		{ "from": "Queued", "action": "StartQueuedWork", "to": "In progress" },
+		{ "from": "In progress", "action": "CompleteWork", "to": "Done" },
+		{ "from": "In progress", "action": "FailWork", "to": "Failed" }
+	]
+}
