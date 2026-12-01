@@ -33,6 +33,7 @@
 			"packages/*/test/**/*.ts",
 			"scripts/**/*.js",
 			"scripts/**/*.mjs",
+			"tests/**/*.ts",
 			"!**/routeTree.gen.ts",
 			"!**/cloudflare-env.d.ts",
 			"!.worktrees",
