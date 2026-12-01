@@ -11,7 +11,7 @@
 		"test": "pnpm run test:app && pnpm run test:repo && pnpm run test:req",
 		"test:app": "pnpm -r --if-present run test",
 		"test:repo": "node --test scripts/test/*.test.mjs",
-		"test:req": "tsx --test \"tests/**/*.test.ts\"",
+		"test:req": "pnpm --filter @tensquads-platform/core build && pnpm --filter @tensquads-platform/runtime build && tsx --test \"tests/**/*.test.ts\"",
 		"pr:ready": "node scripts/pr-readiness.mjs",
 		"pr:size": "node scripts/pr-size.mjs",
 		"fallow:audit": "fallow audit --changed-since origin/main",

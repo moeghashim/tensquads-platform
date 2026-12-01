@@ -1,0 +1,38 @@
+{
+	"name": "@tensquads-platform/runtime",
+	"version": "0.0.2",
+	"description": "Node runtime with Cordis plugins and a PiDurable adapter",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./server": {
+			"types": "./dist/server.js",
+			"default": "./dist/server.js"
+		}
+	},
+	"scripts": {
+		"clean": "rm -rf dist",
+		"build": "tsc -p tsconfig.build.json",
+		"dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+		"start": "node ./dist/server.js",
+		"check": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@earendil-works/chord": "1.7.0",
+		"@earendil-works/pi-ai": "1.7.0",
+		"@earendil-works/pi-durable": "1.7.0",
+		"@earendil-works/pi-schema": "1.7.0",
+		"@tensquads-platform/core": "workspace:^",
+		"cordis": "4.0.0-rc.14"
+	},
+	"engines": {
+		"node": "26.x"
+	}
+}

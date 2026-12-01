@@ -18,6 +18,7 @@ const tasks = [
 	{ name: "biome", command: join(binDir, "biome"), args: ["check", "--error-on-warnings", "."] },
 	{ name: "file-length", command: process.execPath, args: ["scripts/check-file-length.mjs"] },
 	{ name: "tsc:root", command: join(binDir, "tsc"), args: ["--noEmit"] },
+	{ name: "tsc:runtime", command: join(binDir, "tsc"), args: ["-p", "apps/runtime/tsconfig.json"] },
 	{ name: "tsc:web", command: join(binDir, "tsc"), args: ["-p", "apps/web/tsconfig.json"] },
 	{ name: "tsc:web-tools", command: join(binDir, "tsc"), args: ["-p", "apps/web/tsconfig.tools.json"] },
 ];

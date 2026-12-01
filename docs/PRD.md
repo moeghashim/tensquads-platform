@@ -175,8 +175,8 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 | MCH-6 | Each finding in a report has a source. | decided | model, test | The rule "A report never holds a finding without a source" holds. A test refuses a report with a finding that has no source. | None | built |
 | MCH-7 | Each finding holds an exact quote. Plain code confirms that the quote is in the saved copy of the page. Code also fetches a sample of live pages again, only as a warning. | later | record | A test gives one true quote and one false quote and confirms that the code refuses the false one. | None | not-built |
 | MCH-8 | Plain tool code saves the text of each page that Machu uses, with the time and a hash. The model cannot write this copy. | later | test | A test confirms one saved copy for each source of a report. | None | not-built |
-| MCH-9 | Machu stops when Petra sends an abort. | decided | model, test | The model has the step. A test aborts a running job and confirms the state "Aborted". | None | not-built |
-| MCH-10 | A job that waits for a slow tool wakes when the result arrives, or fails at its deadline. | decided | model | The rule "A sleeping task always wakes or fails at its deadline" holds. | None | not-built |
+| MCH-9 | Machu stops when Petra sends an abort. | decided | model, test | The model has the step. A test aborts a running job and confirms the state "Aborted". | None | built |
+| MCH-10 | A job that waits for a slow tool wakes when the result arrives, or fails at its deadline. | decided | model | The rule "A sleeping task always wakes or fails at its deadline" holds. | None | built |
 | MCH-11 | In version 1, Machu is a demo. He returns a fixed result with sources for each work order. He calls no outside tool. | decided | test | A test sends a work order and confirms the fixed result. It also confirms that Machu made no outside call. | None | built |
 | MCH-12 | When a search gives no new result, Machu stops and reports what he has. He also says what he did not find. A job has a maximum number of search rounds. | later | test | A test gives tools that return nothing and confirms that the job ends with a report. | None | not-built |
 | MCH-13 | Machu treats all text from a page or a review as data, not as instructions. | later | test | A test gives a page with a hidden instruction and confirms that the report does not follow it. | None | not-built |
@@ -213,10 +213,10 @@ The platform makes the squads and runs them. The tensquads team uses it.
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
 | EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None | built |
-| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q2 | not-built |
+| EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q2 | built |
 | EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None | built |
 | EVD-4 | One shared database holds the companies, the owners and the event counts. It holds no text from a request. The saved steps of each bot are not in it. | decided | test | A test runs one request and confirms the new counts in the shared database. It also confirms that no column holds the text of the request. | None | not-built |
-| PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | Q2 | not-built |
+| PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | Q2 | built |
 | OWN-6 | The owner signs in. The owner sees only the data of the business of that owner. | unknown | test | A test signs in as one owner and confirms that the data of a second business is not readable. | Q18 | not-built |
 | CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None | built |
 
@@ -300,5 +300,5 @@ The owner approved this order on 28 November 2026. See decision 12.
 | Part | Decided | Proposed | Unknown | Later | Built |
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
-| layer 2 | 11 | 0 | 1 | 0 | 3 |
-| layer 3 | 43 | 0 | 0 | 10 | 25 |
+| layer 2 | 11 | 0 | 1 | 0 | 5 |
+| layer 3 | 43 | 0 | 0 | 10 | 27 |
