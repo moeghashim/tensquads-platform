@@ -124,16 +124,16 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| PNL-1 | The panel holds seven parts: mission, goals, stage, limits, market position, open work and performance. | decided | test | A test refuses a panel that does not have one of the seven parts. | None | not-built |
-| PNL-2 | The goals have an order. The first goal has the most weight. | decided | test | A test changes the order of two goals and confirms that the rank of each goal changes. | None | not-built |
-| PNL-3 | The stage is New, Growing or Steady. | decided | test | A test refuses a different value. | None | not-built |
-| PNL-4 | The limits hold the monthly budget, the actions that need a yes, and the actions that are never allowed. | decided | test | A test refuses limits that do not have one of the three lists. | None | not-built |
+| PNL-1 | The panel holds seven parts: mission, goals, stage, limits, market position, open work and performance. | decided | test | A test refuses a panel that does not have one of the seven parts. | None | built |
+| PNL-2 | The goals have an order. The first goal has the most weight. | decided | test | A test changes the order of two goals and confirms that the rank of each goal changes. | None | built |
+| PNL-3 | The stage is New, Growing or Steady. | decided | test | A test refuses a different value. | None | built |
+| PNL-4 | The limits hold the monthly budget, the actions that need a yes, and the actions that are never allowed. | decided | test | A test refuses limits that do not have one of the three lists. | None | built |
 | PNL-5 | Only the owner changes the mission, the goals, the stage and the limits. | decided | model, test | The model has no step that changes these parts without an owner event. A test confirms that Petra has no tool that writes them. | None | built |
 | PNL-6 | Petra can propose a change to the market position. The change applies only after the owner approves it. | decided | model | The rule "The panel changes only after the owner approves" holds. | None | built |
 | PNL-7 | Each approved change gives the panel a new version number. | decided | model, test | The version after an approved change is the old version plus one. A declined change does not change the version. | None | built |
 | PNL-8 | Each old version of the panel stays readable. | decided | test | A test approves two changes and reads version 1 again. | None | built |
-| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. The system keeps each typed number with its date. Code compares the new number with the number before, and sets the trend: up, flat or down. | decided | test | A test refuses a goal that has no measure. A test types two numbers and confirms the trend. | None | not-built |
-| PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. In version 1, the code compares the current value with the target only. | decided | test | A test gives fixed numbers and confirms the status. | None | not-built |
+| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. The system keeps each typed number with its date. Code compares the new number with the number before, and sets the trend: up, flat or down. | decided | test | A test refuses a goal that has no measure. A test types two numbers and confirms the trend. | None | built |
+| PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. In version 1, the code compares the current value with the target only. | decided | test | A test gives fixed numbers and confirms the status. | None | built |
 
 ### 6.3 Petra: the request path
 
@@ -185,9 +185,9 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| CON-1 | A work order holds the question, the goal that it serves, the limits and the panel version. | decided | test | A test refuses a work order that does not have one of the four parts. | None | not-built |
-| CON-2 | A result holds the findings, a source for each finding, and an optional proposed change to the panel. | decided | test | A test refuses a result with a different shape. | None | not-built |
-| CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | decided | test | A test refuses a different state. | None | not-built |
+| CON-1 | A work order holds the question, the goal that it serves, the limits and the panel version. | decided | test | A test refuses a work order that does not have one of the four parts. | None | built |
+| CON-2 | A result holds the findings, a source for each finding, and an optional proposed change to the panel. | decided | test | A test refuses a result with a different shape. | None | built |
+| CON-3 | A bot reports one of five states: started, working, waiting, done or failed. | decided | test | A test refuses a different state. | None | built |
 | CON-4 | A bot can ask Petra a question. The bot waits until Petra answers. | decided | model, test | The model has the step. A test confirms that the bot does not continue before the answer. | None | not-built |
 | CON-5 | Bots do not talk to each other. Each message between bots goes through Petra. | decided | model | The model has no step from one bot to a different bot. | None | not-built |
 | CON-7 | A job has a cost limit. At the limit, the bot stops and reports what it has. | later | test | A test gives a low limit and confirms that the job stops at the limit. | None | not-built |
@@ -212,13 +212,13 @@ The platform makes the squads and runs them. The tensquads team uses it.
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None | not-built |
+| EVD-1 | The system saves each decision with the question, the answer, the confidence value, who decided, the panel version and the time. | decided | test | A test reads the record of a fixed decision and confirms the six fields. | None | built |
 | EVD-2 | After the process stops, the work continues from the last saved step. No step runs twice. | decided | test | A test stops the process in the middle of a job, starts it again, and confirms one report and no repeated tool call. | Q2 | not-built |
-| EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None | not-built |
+| EVD-3 | "Who decided" is one of five: the decision model, a language model, code, a person or a tool. | decided | test | A test refuses a different value. | None | built |
 | EVD-4 | One shared database holds the companies, the owners and the event counts. It holds no text from a request. The saved steps of each bot are not in it. | decided | test | A test runs one request and confirms the new counts in the shared database. It also confirms that no column holds the text of the request. | None | not-built |
 | PNL-11 | The panel and each old version are in the PiDurable store of the business. The system saves a decision and the panel version that it used together. | decided | test | A test stops the process between a decision and its record. After the restart, both exist or none exists. | Q2 | not-built |
 | OWN-6 | The owner signs in. The owner sees only the data of the business of that owner. | unknown | test | A test signs in as one owner and confirms that the data of a second business is not readable. | Q18 | not-built |
-| CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None | not-built |
+| CON-6 | The system records the cost of each job. | decided | test | A test confirms a cost record for a finished job. | None | built |
 
 ### 7.2 What the team sees
 
@@ -300,5 +300,5 @@ The owner approved this order on 28 November 2026. See decision 12.
 | Part | Decided | Proposed | Unknown | Later | Built |
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
-| layer 2 | 11 | 0 | 1 | 0 | 0 |
-| layer 3 | 43 | 0 | 0 | 10 | 4 |
+| layer 2 | 11 | 0 | 1 | 0 | 3 |
+| layer 3 | 43 | 0 | 0 | 10 | 13 |
