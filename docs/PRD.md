@@ -141,14 +141,14 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 | --- | --- | --- | --- | --- | --- | --- |
 | REQ-1 | For each request, Petra records which goal it serves. "None" is a permitted answer. | decided | test | A test sends three fixed requests and confirms that each decision record names one goal or "none". | Q4 | not-built |
 | REQ-2 | Each answer of the decision model comes from a closed list and has a confidence value. | decided | test | A test refuses an answer that is not in the list, and an answer without a confidence value. | Q4 | not-built |
-| REQ-3 | If the confidence of an answer is below the threshold, Petra asks the owner. The threshold starts at 0.90. | decided | model, test | A test gives a fixed answer below the threshold and confirms that the next state is "Waiting for owner". | None | not-built |
-| REQ-4 | Each decision records the version of the panel that it used. | decided | model, test | The rule "Each decision records a panel version" holds. A test reads the record. | None | not-built |
-| REQ-5 | Petra declines a request for an action that the limits never allow. She tells the owner the reason. | decided | model, test | A test sends a request for an action in the "never allowed" list and confirms the state "Declined" and one message to the owner. | None | not-built |
-| REQ-6 | An action that needs a yes does not start before the owner says yes. In version 1, only a change to the panel needs a yes. In version 2, a research job above the cost limit also needs a yes. | decided | model | The rule "Petra never starts a spend without a yes from the owner" holds. | None | not-built |
-| REQ-7 | The last answer on the request path is one of four: do it now, queue it, ask the owner, or decline. | decided | test | A test refuses a different answer. | None | not-built |
-| REQ-8 | A request that Petra accepts starts now if Machu is free. It goes to the queue if Machu is busy. | decided | test | A test sends two requests. It confirms that the second one waits and that it starts when the first job ends. | None | not-built |
-| REQ-9 | Each request ends in one of three states: Done, Declined or Failed. | decided | model | The rule "Each request ends in Done, Declined or Failed" holds. | None | not-built |
-| REQ-10 | When Petra gives work to a bot, she tells the owner that the work has started. | decided | test | A test confirms one message to the owner after the work order. | None | not-built |
+| REQ-3 | If the confidence of an answer is below the threshold, Petra asks the owner. The threshold starts at 0.90. | decided | model, test | A test gives a fixed answer below the threshold and confirms that the next state is "Waiting for owner". | None | built |
+| REQ-4 | Each decision records the version of the panel that it used. | decided | model, test | The rule "Each decision records a panel version" holds. A test reads the record. | None | built |
+| REQ-5 | Petra declines a request for an action that the limits never allow. She tells the owner the reason. | decided | model, test | A test sends a request for an action in the "never allowed" list and confirms the state "Declined" and one message to the owner. | None | built |
+| REQ-6 | An action that needs a yes does not start before the owner says yes. In version 1, only a change to the panel needs a yes. In version 2, a research job above the cost limit also needs a yes. | decided | model | The rule "Petra never starts a spend without a yes from the owner" holds. | None | built |
+| REQ-7 | The last answer on the request path is one of four: do it now, queue it, ask the owner, or decline. | decided | test | A test refuses a different answer. | None | built |
+| REQ-8 | A request that Petra accepts starts now if Machu is free. It goes to the queue if Machu is busy. | decided | test | A test sends two requests. It confirms that the second one waits and that it starts when the first job ends. | None | built |
+| REQ-9 | Each request ends in one of three states: Done, Declined or Failed. | decided | model | The rule "Each request ends in Done, Declined or Failed" holds. | None | built |
+| REQ-10 | When Petra gives work to a bot, she tells the owner that the work has started. | decided | test | A test confirms one message to the owner after the work order. | None | built |
 | REQ-11 | Petra answers in the language of the message of the owner: English or Arabic. | decided | test | A test sends one English request and one Arabic request, and confirms the language of each answer. | Q4 | not-built |
 
 ### 6.4 Petra: the trigger path
@@ -301,4 +301,4 @@ The owner approved this order on 28 November 2026. See decision 12.
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
 | layer 2 | 11 | 0 | 1 | 0 | 3 |
-| layer 3 | 43 | 0 | 0 | 10 | 15 |
+| layer 3 | 43 | 0 | 0 | 10 | 23 |
