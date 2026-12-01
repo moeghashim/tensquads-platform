@@ -124,16 +124,16 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| PNL-1 | The panel holds seven parts: mission, goals, stage, limits, market position, open work and performance. | decided | test | A test refuses a panel that does not have one of the seven parts. | None | not-built |
-| PNL-2 | The goals have an order. The first goal has the most weight. | decided | test | A test changes the order of two goals and confirms that the rank of each goal changes. | None | not-built |
-| PNL-3 | The stage is New, Growing or Steady. | decided | test | A test refuses a different value. | None | not-built |
-| PNL-4 | The limits hold the monthly budget, the actions that need a yes, and the actions that are never allowed. | decided | test | A test refuses limits that do not have one of the three lists. | None | not-built |
+| PNL-1 | The panel holds seven parts: mission, goals, stage, limits, market position, open work and performance. | decided | test | A test refuses a panel that does not have one of the seven parts. | None | built |
+| PNL-2 | The goals have an order. The first goal has the most weight. | decided | test | A test changes the order of two goals and confirms that the rank of each goal changes. | None | built |
+| PNL-3 | The stage is New, Growing or Steady. | decided | test | A test refuses a different value. | None | built |
+| PNL-4 | The limits hold the monthly budget, the actions that need a yes, and the actions that are never allowed. | decided | test | A test refuses limits that do not have one of the three lists. | None | built |
 | PNL-5 | Only the owner changes the mission, the goals, the stage and the limits. | decided | model, test | The model has no step that changes these parts without an owner event. A test confirms that Petra has no tool that writes them. | None | not-built |
 | PNL-6 | Petra can propose a change to the market position. The change applies only after the owner approves it. | decided | model | The rule "The panel changes only after the owner approves" holds. | None | not-built |
 | PNL-7 | Each approved change gives the panel a new version number. | decided | model, test | The version after an approved change is the old version plus one. A declined change does not change the version. | None | not-built |
 | PNL-8 | Each old version of the panel stays readable. | decided | test | A test approves two changes and reads version 1 again. | None | not-built |
-| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. The system keeps each typed number with its date. Code compares the new number with the number before, and sets the trend: up, flat or down. | decided | test | A test refuses a goal that has no measure. A test types two numbers and confirms the trend. | None | not-built |
-| PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. In version 1, the code compares the current value with the target only. | decided | test | A test gives fixed numbers and confirms the status. | None | not-built |
+| PNL-9 | The performance part holds one measure for each goal: target, current value, trend and status. In version 1, the owner types the numbers. The system keeps each typed number with its date. Code compares the new number with the number before, and sets the trend: up, flat or down. | decided | test | A test refuses a goal that has no measure. A test types two numbers and confirms the trend. | None | built |
+| PNL-10 | Plain code sets the status of a measure: on track, at risk or off track. No model sets it. In version 1, the code compares the current value with the target only. | decided | test | A test gives fixed numbers and confirms the status. | None | built |
 
 ### 6.3 Petra: the request path
 
@@ -301,4 +301,4 @@ The owner approved this order on 28 November 2026. See decision 12.
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
 | layer 2 | 11 | 0 | 1 | 0 | 3 |
-| layer 3 | 43 | 0 | 0 | 10 | 0 |
+| layer 3 | 43 | 0 | 0 | 10 | 6 |
