@@ -93,3 +93,32 @@ These rules apply to each agent and each person that changes this repository.
 ## Placeholders
 
 A value in square brackets, for example `[MODEL NAME]`, is not decided. Do not replace it with a guess.
+
+## Code base and tooling
+
+- `apps/web` holds the web app on Vite and TanStack Start.
+- `packages/core` holds shared code. Put its public API in `src/index.ts`.
+- `scripts/` holds repository scripts. Their tests live in `scripts/test/`.
+- Use the Node major version in `.nvmrc` and `pnpm`.
+- Use ESM TypeScript. Add the `.js` extension to relative imports.
+- Do not use `any` unless you must. Do not use dynamic imports.
+- In `apps/web`, do not import `useEffect` directly.
+- Use render values, event handlers, or data loaders instead.
+- Use `useMountEffect` only when you must sync with an outside system on mount.
+- After code changes, run `pnpm run check` and `pnpm test`.
+- Run `pnpm run fix` to apply formatting and lint fixes, then review them.
+- Before handoff, run `pnpm run fallow:audit` to block new dead code or high complexity.
+- Run `pnpm run build` to build all workspaces.
+
+## Agent Workflow
+
+- Read `docs/starter/agent-workflow.md`, `docs/starter/agent-skills.md`, and `docs/starter/commands.md` for starter details.
+- Keep `CLAUDE.md` as a tracked symlink to `AGENTS.md`.
+- Skills live in `.agents/skills/`. Keep `.claude/skills` as a tracked symlink to `../.agents/skills`.
+- Do not edit vendored skills by hand. Update them with `pnpm run skills:sync`.
+- Read recent entries in `progress.md` before you start work.
+- Keep `progress.md` append-only. Add new entries at the end, and do not edit old lines.
+- Run `pnpm run docs:list` when you change starter docs.
+- Run `pnpm run agent:check` before handoff to check symlinks, scripts, docs, and vendored files.
+- After you edit a skill manifest, run `pnpm run skills:sync` and `pnpm run agent:verify-upstream`.
+- Use `pnpm run pr:ready` and the `full-stop` skill before you report a pull request as ready.
