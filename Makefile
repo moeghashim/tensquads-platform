@@ -1,4 +1,8 @@
 verify:
 	node scripts/verify.mjs
+	node scripts/check-state-traces.mjs
 
-.PHONY: verify
+tlc:
+	node scripts/run-tlc.mjs
+
+.PHONY: verify tlc
