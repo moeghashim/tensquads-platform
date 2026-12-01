@@ -42,8 +42,8 @@ checkNumbers("docs/DECISIONS.md");
 checkNumbers("docs/OPEN-QUESTIONS.md");
 
 // The requirements in the PRD. Each row: ID, requirement, status, check, how we verify, blocked by, build.
-// The prefix BRD is the build board. Each other prefix is the platform.
-const requirementStatuses = ["decided", "proposed", "unknown"];
+// The layer of a requirement comes from the section that holds its row: "## N. Requirements of layer L".
+const requirementStatuses = ["decided", "proposed", "unknown", "later"];
 const checkTypes = ["test", "model", "record", "person"];
 const readText = (file) => (existsSync(join(root, file)) ? readFileSync(join(root, file), "utf8") : "");
 // Each open question has a state in its last cell: open or closed.
@@ -63,10 +63,21 @@ const requirements = prd
   .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
 if (prd && requirements.length === 0) fail("docs/PRD.md: no requirement rows found");
 const seenIds = new Set();
-const nextNumber = {};
+const numbersOf = {};
 const buildStates = ["not-built", "in-work", "built"];
-const partOf = (id) => (id.startsWith("BRD-") ? "board" : "platform");
-const progress = { platform: { decided: 0, proposed: 0, unknown: 0, built: 0 }, board: { decided: 0, proposed: 0, unknown: 0, built: 0 } };
+const layerOf = new Map();
+{
+  let layer = null;
+  for (const line of prd.split("\n")) {
+    const heading = /^## \d+\. (.*)$/.exec(line);
+    if (heading) layer = (/layer (\d)/.exec(heading[1]) ?? [])[1] ?? null;
+    const row = /^\| ([A-Z]{3}-\d+) \|/.exec(line);
+    if (row) layerOf.set(row[1], layer ? `layer ${layer}` : null);
+  }
+}
+const partOf = (id) => layerOf.get(id);
+const layers = ["layer 1", "layer 2", "layer 3"];
+const progress = Object.fromEntries(layers.map((layer) => [layer, { decided: 0, proposed: 0, unknown: 0, later: 0, built: 0 }]));
 // The text of each file in tests/, models/ and records/. A built requirement must have its ID in one of them.
 const evidenceText = ["tests", "models", "records"]
   .filter((folder) => existsSync(join(root, folder)))
@@ -81,14 +92,14 @@ for (const cells of requirements) {
   if (seenIds.has(id)) bad("the ID is used twice");
   seenIds.add(id);
   const [prefix, number] = id.split("-");
-  nextNumber[prefix] = (nextNumber[prefix] ?? 0) + 1;
-  if (Number(number) !== nextNumber[prefix]) bad(`the number must be ${nextNumber[prefix]}`);
+  (numbersOf[prefix] ??= []).push(Number(number));
+  if (!layers.includes(partOf(id))) bad("the row is not in a section of layer 1, 2 or 3");
   if (!isText(text)) bad("the requirement has no text");
   if (!requirementStatuses.includes(status)) bad(`the status must be one of: ${requirementStatuses.join(", ")}`);
-  else progress[partOf(id)][status] += 1;
+  else if (progress[partOf(id)]) progress[partOf(id)][status] += 1;
   if (!buildStates.includes(build)) bad(`"Build" must be one of: ${buildStates.join(", ")}`);
   if (build === "built") {
-    progress[partOf(id)].built += 1;
+    if (progress[partOf(id)]) progress[partOf(id)].built += 1;
     if (status !== "decided") bad("a requirement that is not decided cannot be built");
     if (!new RegExp(`\\b${id}\\b`).test(evidenceText)) bad("it is built, but no file in tests/, models/ or records/ names this ID");
   }
@@ -103,14 +114,21 @@ for (const cells of requirements) {
   }
   if (status === "unknown" && questions.length === 0) bad("an unknown requirement must name the question that blocks it");
 }
-for (const part of ["platform", "board"]) {
-  const stated = new RegExp(`^\\| ${part} \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|$`, "m").exec(prd);
+// The numbers of one prefix must be 1 to n, with no gap. The rows can be in different sections.
+for (const [prefix, numbers] of Object.entries(numbersOf)) {
+  const sorted = [...numbers].sort((a, b) => a - b);
+  sorted.forEach((n, i) => {
+    if (n !== i + 1) fail(`docs/PRD.md: the numbers of ${prefix} have a gap or a repeat near ${prefix}-${n}`);
+  });
+}
+for (const part of layers) {
+  const stated = new RegExp(`^\\| ${part} \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|$`, "m").exec(prd);
   const real = progress[part];
   if (prd && !stated) fail(`docs/PRD.md: the Progress table has no row for "${part}"`);
   else if (stated) {
-    const [decided, proposed, unknown, built] = stated.slice(1).map(Number);
-    if (decided !== real.decided || proposed !== real.proposed || unknown !== real.unknown || built !== real.built) {
-      fail(`docs/PRD.md: the Progress row for "${part}" must be ${real.decided}, ${real.proposed}, ${real.unknown}, ${real.built}`);
+    const [decided, proposed, unknown, later, built] = stated.slice(1).map(Number);
+    if (decided !== real.decided || proposed !== real.proposed || unknown !== real.unknown || later !== real.later || built !== real.built) {
+      fail(`docs/PRD.md: the Progress row for "${part}" must be ${real.decided}, ${real.proposed}, ${real.unknown}, ${real.later}, ${real.built}`);
     }
   }
 }

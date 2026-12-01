@@ -1,13 +1,14 @@
 # tensquads-platform
 
-tensquads gives a small business a team of bots. One master, Petra, talks to the owner. Petra gives work to the bots and decides with the business control panel.
+tensquads gives a small business a squad of bots. One master, Petra, talks to the owner. Petra gives work to the bots and decides with the business control panel. The platform in this repository makes these squads and runs them.
 
-## The two things we build
+## The three layers
 
-- **The platform** is the product. A business owner uses it. Its screens use tensquads-ui.
-- **The build board** is the place where the team and the build agents work each day. It is tenchefs with new views. Its code is in the tenchefs repository.
+- **Layer 1, the build board,** is the place where the team and the build agents build the platform. It is tenchefs.
+- **Layer 2, the platform,** is a factory. The team uses it to make the squads and to run them.
+- **Layer 3, the squads,** are the output. A squad is Petra and the bots of one company. The owner of that company uses it.
 
-`docs/PRD.md`, section 2, says what goes where. Section 11 shows the progress of both.
+`docs/PRD.md`, section 2, says what goes where. Section 12 shows the progress of the three layers.
 
 ## State
 
@@ -16,12 +17,12 @@ Design only. This repository has no product code yet.
 | Part | State |
 | --- | --- |
 | Product plan | Written. See `docs/PLAN.md`. |
-| Requirements | 71 decided, 0 proposed, 1 unknown, 0 built. See `docs/PRD.md`. |
+| Requirements | 68 decided, 1 unknown, 10 for a later version, 0 built, in three layers. See `docs/PRD.md`. |
 | Stack | Listed. Nobody has tested a tool. See `docs/STACK.md`. |
-| Decisions | 18 approved. See `docs/DECISIONS.md`. |
+| Decisions | 26 approved. See `docs/DECISIONS.md`. |
 | Open questions | See `docs/OPEN-QUESTIONS.md`. |
 | Petra | Not built. Described in `bots/petra/bot.json`. |
-| Machu, the research bot | Not built. Described in `bots/machu/bot.json`. |
+| Machu, the research bot | Not built. A demo in version 1. Described in `bots/machu/bot.json`. |
 | Runtime | Not built. One Node server. See decision 14. |
 | Build board | Not built. Its code goes into the tenchefs repository. See decision 11. |
 
@@ -31,7 +32,7 @@ Design only. This repository has no product code yet.
 | --- | --- |
 | `AGENTS.md` | The rules for each agent that works in this repository. Read it first. |
 | `docs/PLAN.md` | The product: the control panel, how Petra decides, one example. |
-| `docs/PRD.md` | The requirements of the platform and of the build board. Each one has a status, a check and a build state. |
+| `docs/PRD.md` | The requirements of the three layers. Each one has a status, a check and a build state. |
 | `docs/STACK.md` | Each outside tool, with its link, its state and its known risk. |
 | `docs/DECISIONS.md` | The approved decisions and the rule for models and code. |
 | `docs/DONE-RECORD.md` | How a job proves that it is done. |
