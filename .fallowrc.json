@@ -6,7 +6,7 @@
 		"scripts/progress-log.mjs",
 		"scripts/verify.mjs"
 	],
-	"ignorePatterns": [".agents/skills/**", "agent/upstream/**", "apps/web/src/routeTree.gen.ts", ".worktrees/**"],
+	"ignorePatterns": [".agents/skills/**", "agent/upstream/**", "apps/web/src/routeTree.gen.ts", ".worktrees/**", "spikes/**"],
 	"health": {
 		"ignore": ["scripts/agent-sync.mjs"]
 	},
