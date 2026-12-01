@@ -2,7 +2,7 @@
 
 Only the owner of the project approves a decision. An agent must not add a row to this file without that approval.
 
-Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13, 14, 19, 20, 23 and 24 are for the platform and the squads. Decisions 11, 12, 15 to 18, 21 and 22 are for the build board and the way of work. Decision 26 names the three layers. Decision 27 is for the tokens of the build board. Decisions 28 to 31 are for the work of a team of more than one person.
+Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for the product code. Decisions 5 to 10, 13, 14, 19, 20, 23 and 24 are for the platform and the squads. Decisions 11, 12, 15 to 18, 21 and 22 are for the build board and the way of work. Decision 26 names the three layers. Decision 27 is for the tokens of the build board. Decisions 28 to 31 are for the work of a team of more than one person. Decisions 32 to 38 record the answers of the owner on 1 December 2026.
 
 | No. | Decision | Reason | Approved |
 | --- | --- | --- | --- |
@@ -37,6 +37,13 @@ Decisions 1, 2 and 4 are for the tools that build tensquads. Decision 3 is for t
 | 29 | Each building block has one owner, who is a person. Only that owner and the owner of the project give instructions that change the block. A branch must be up to date with `main` before a merge. | Without one owner, two people can give opposite instructions to the agents. | 1 December 2026 |
 | 30 | The reviewer of a change gives the order to merge it. The builder does not merge the work of the builder. The owner of the project decides each merge that changes the decisions, the PRD or `AGENTS.md`. The first words gave the merge to the owner of the block. The owner changed them on the same day. See decision 31. | A person must not merge the work of that same person. | 1 December 2026 |
 | 31 | The team has four people. Two people sign each change to a building block: the person who built it, and a second person who reviewed it. The reviewer is not fixed. The team picks the reviewer by hand for each change. The two people sign on the pull request. This rule starts on the day the team of four starts. Until that day, the owner of the project decides each merge alone. | A second person finds errors that the builder does not see. | 1 December 2026 |
+| 32 | PiDurable passes the first test. This closes Q2. We use version 1.7.0 under four conditions. Pin the exact versions. Keep one writer `Harness` for each business file. Save a panel change and its decision in one commit. Put PiDurable behind a small adapter. | All six items of the test passed. See `spikes/q2-pidurable/REPORT.md`. | 1 December 2026 |
+| 33 | CI runs TLC on each model in `models/`. A CI job installs Java 21 and a pinned `tla2tools.jar`, and it checks the SHA-256 of the file. This closes Q25. | The job takes about 11 seconds. It proves the model checks in `docs/PRD.md`. | 1 December 2026 |
+| 34 | The `main` branch is protected. A merge needs these checks to pass: `Required checks`, `verify`, `tlc` and `DCO`. The branch must be up to date with `main`. | Before this rule, a merge was possible with a failed check. | 1 December 2026 |
+| 35 | A measure is "at risk" from 80% of its target. Each measure has a direction: higher is better, or lower is better. For "lower is better", the code reverses the comparison. | Some goals are better with a lower number, for example the cost of an order. | 1 December 2026 |
+| 36 | The Node server runs on boat.dev. This closes Q21. boat.dev is not in Stripe Projects, so it has a separate bill. | The machines of boat.dev have a persistent disk, which PiDurable needs for its SQLite files. A machine failure can lose up to one minute of data. | 1 December 2026 |
+| 37 | We use Cordis in version 1. Each part of the system is a Cordis plugin. PiDurable runs inside a Cordis plugin, behind the adapter of decision 32. This closes Q3. | The owner wants each part of the system to be a plugin. | 1 December 2026 |
+| 38 | Petra uses Claude Sonnet 5.5 as her language model. Jev still makes the closed-list decisions. Machu uses no model in version 1, because he is a demo. See decision 19. This closes Q8. | Its Arabic is good. The library `@tensquads/ui` already uses the Anthropic SDK. | 1 December 2026 |
 
 ## Decision 3: the model and the code stay equal
 
@@ -52,4 +59,4 @@ This rule applies only to blocks that have real states: Petra, Machu and the pan
 ### Limits of the rule
 
 - The check goes in one direction. It catches code that does something the model forbids. It does not prove that the tests reached each path the model permits.
-- Point 3 is not built. Someone must build the recorder for the states and the comparison in verify.
+- Point 3 is built. Tests record the transitions, and `scripts/check-state-traces.mjs` compares them with the model. See issue #14.
