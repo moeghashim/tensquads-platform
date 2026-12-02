@@ -315,3 +315,27 @@ test("EVD-4: a counts database failure does not break the owner's request", asyn
 		rmSync(dir, { recursive: true, force: true });
 	}
 });
+
+test("EVD-4: a request through the owner channel updates the shared counts", async () => {
+	const dir = mkdtempSync(join(tmpdir(), "evd4-owner-"));
+	const recorded: string[] = [];
+
+	try {
+		const app = await startRuntime({ dataDir: dir });
+		try {
+			app.counts.recordEvent = async (companyId, eventType) => {
+				recorded.push(`${companyId}:${eventType}`);
+			};
+			await app.panel.initializePanel("biz-owner", makePanel("Serve fresh lunch fast."));
+
+			const outcome = await app.owner.sendMessage("biz-owner", "Compare lunch prices.");
+
+			assert.equal(outcome.request.state, "In progress");
+			assert.deepEqual(recorded, ["biz-owner:request", "biz-owner:work_order"]);
+		} finally {
+			await app.stop();
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});

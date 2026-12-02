@@ -11,7 +11,7 @@ import {
 } from "@tensquads-platform/core";
 import type { Context } from "cordis";
 import { createConfigSchema, isRecord, issue } from "../schema.js";
-import type { CountsEventType } from "./counts/index.js";
+import { countEvent, countSubmission } from "./counts/record.js";
 
 export interface PetraPluginConfig {
 	readonly confidenceThreshold?: number;
@@ -72,24 +72,6 @@ export const petraConfigSchema = createConfigSchema<PetraPluginConfig>((input) =
 	};
 });
 
-// A count is a side record. A failure of the counts database must not fail the owner's request.
-async function countEvent(ctx: Context, businessId: string, eventType: CountsEventType): Promise<void> {
-	try {
-		await ctx.counts.recordEvent(businessId, eventType);
-	} catch (error) {
-		console.warn(`Could not record the "${eventType}" count for "${businessId}".`, error);
-	}
-}
-
-async function recordSubmissionCounts(ctx: Context, businessId: string, submitted: RequestRecord): Promise<void> {
-	await countEvent(ctx, businessId, "request");
-	if (submitted.state === "Waiting for owner" || submitted.state === "Queued") {
-		await countEvent(ctx, businessId, "waiting_request");
-	} else if (submitted.state === "Failed") {
-		await countEvent(ctx, businessId, "failed_run");
-	}
-}
-
 async function runActiveBotJob(
 	ctx: Context,
 	businessId: string,
@@ -99,14 +81,14 @@ async function runActiveBotJob(
 	if (submitted.state !== "In progress" || !submitted.workOrder) {
 		return { request: submitted };
 	}
-	await countEvent(ctx, businessId, "work_order");
+	await countEvent(ctx.counts, businessId, "work_order");
 	try {
 		const result = await ctx.machu.runJob(businessId, submitted.workOrder);
 		const request = engine.completeBotJob(submitted.targetBot);
 		return { request, result };
 	} catch (error) {
 		engine.failBotJob(submitted.targetBot);
-		await countEvent(ctx, businessId, "failed_run");
+		await countEvent(ctx.counts, businessId, "failed_run");
 		throw error;
 	}
 }
@@ -139,7 +121,7 @@ function createPetraService(ctx: Context, config: PetraPluginConfig): PetraServi
 			});
 
 			const submitted = await engine.submitRequest(request);
-			await recordSubmissionCounts(ctx, businessId, submitted);
+			await countSubmission(ctx.counts, businessId, submitted);
 			const completed = await runActiveBotJob(ctx, businessId, engine, submitted);
 
 			const messages = engine.getMessagesForRequest(request.id);
