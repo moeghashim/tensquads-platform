@@ -10,11 +10,12 @@ Each plugin checks its own config with a Standard Schema validator.
 
 | Plugin | Provides | Depends on | Purpose |
 | --- | --- | --- | --- |
+| `counts` | `ctx.counts` | None | Writes company, owner and event counts to shared Postgres. |
 | `durable` | `ctx.durable` | None | Wraps PiDurable. Keeps one writer `Harness` per business ID. |
 | `records` | `ctx.records` | `durable` | Wraps core decision and cost records. |
 | `panel` | `ctx.panel` | `durable` | Wraps core panel rules. Saves panel versions and decisions together. |
 | `machu` | `ctx.machu` | `durable`, `records` | Runs demo Machu as a durable task with abort and deadlines. |
-| `petra` | `ctx.petra` | `panel`, `records`, `machu` | Wraps the Petra request path and sends work orders to Machu. |
+| `petra` | `ctx.petra` | `counts`, `panel`, `records`, `machu` | Wraps the Petra request path and sends work orders to Machu. |
 
 Only files inside `src/plugins/durable/` import `@earendil-works/*` packages.
 All other plugins use `ctx.durable` and `@tensquads-platform/core`.

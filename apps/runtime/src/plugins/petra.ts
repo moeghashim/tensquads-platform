@@ -71,6 +71,15 @@ export const petraConfigSchema = createConfigSchema<PetraPluginConfig>((input) =
 	};
 });
 
+async function recordSubmissionCounts(ctx: Context, businessId: string, submitted: RequestRecord): Promise<void> {
+	await ctx.counts.recordEvent(businessId, "request");
+	if (submitted.state === "Waiting for owner" || submitted.state === "Queued") {
+		await ctx.counts.recordEvent(businessId, "waiting_request");
+	} else if (submitted.state === "Failed") {
+		await ctx.counts.recordEvent(businessId, "failed_run");
+	}
+}
+
 async function runActiveBotJob(
 	ctx: Context,
 	businessId: string,
@@ -80,12 +89,14 @@ async function runActiveBotJob(
 	if (submitted.state !== "In progress" || !submitted.workOrder) {
 		return { request: submitted };
 	}
+	await ctx.counts.recordEvent(businessId, "work_order");
 	try {
 		const result = await ctx.machu.runJob(businessId, submitted.workOrder);
 		const request = engine.completeBotJob(submitted.targetBot);
 		return { request, result };
 	} catch (error) {
 		engine.failBotJob(submitted.targetBot);
+		await ctx.counts.recordEvent(businessId, "failed_run");
 		throw error;
 	}
 }
@@ -118,6 +129,7 @@ function createPetraService(ctx: Context, config: PetraPluginConfig): PetraServi
 			});
 
 			const submitted = await engine.submitRequest(request);
+			await recordSubmissionCounts(ctx, businessId, submitted);
 			const completed = await runActiveBotJob(ctx, businessId, engine, submitted);
 
 			const messages = engine.getMessagesForRequest(request.id);
@@ -137,7 +149,7 @@ function createPetraService(ctx: Context, config: PetraPluginConfig): PetraServi
 export const petraPlugin = {
 	name: "petra",
 	provide: "petra",
-	inject: ["panel", "records", "machu"],
+	inject: ["counts", "panel", "records", "machu"],
 	Config: petraConfigSchema,
 	apply(ctx: Context, config: PetraPluginConfig): void {
 		ctx.provide("petra", createPetraService(ctx, config));

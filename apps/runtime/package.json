@@ -30,9 +30,13 @@
 		"@earendil-works/pi-durable": "1.7.0",
 		"@earendil-works/pi-schema": "1.7.0",
 		"@tensquads-platform/core": "workspace:^",
-		"cordis": "4.0.0-rc.14"
+		"cordis": "4.0.0-rc.14",
+		"pg": "^8.23.1"
 	},
 	"engines": {
 		"node": "26.x"
+	},
+	"devDependencies": {
+		"@types/pg": "^8.23.1"
 	}
 }
