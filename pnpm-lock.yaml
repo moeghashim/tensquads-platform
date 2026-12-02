@@ -76,8 +76,8 @@ importers:
         specifier: workspace:^
         version: link:../../packages/core
       '@tensquads/ui':
-        specifier: github:moeghashim/tensquads-ui#2864e0b52216f034011e7f2e4d5a1a4d3ffecc86
-        version: https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/2864e0b52216f034011e7f2e4d5a1a4d3ffecc86(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: github:moeghashim/tensquads-ui#1adb060b4472486b0f87d36e9f9440b9fad3edcc
+        version: https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/1adb060b4472486b0f87d36e9f9440b9fad3edcc(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1242,8 +1242,8 @@ packages:
     resolution: {integrity: sha512-uhOeFyxLcU41HzvrxsGpiWdcMbScY1EDgbZ5K7DVRMYInbLYWAC0EA/kx9wXAoSM8q82bUG2hRl8+EAjE6XAbA==}
     engines: {node: '>=20.19'}
 
-  '@tensquads/ui@https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/2864e0b52216f034011e7f2e4d5a1a4d3ffecc86':
-    resolution: {tarball: https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/2864e0b52216f034011e7f2e4d5a1a4d3ffecc86}
+  '@tensquads/ui@https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/1adb060b4472486b0f87d36e9f9440b9fad3edcc':
+    resolution: {tarball: https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/1adb060b4472486b0f87d36e9f9440b9fad3edcc}
     version: 0.1.0
     engines: {node: 26.x, npm: 11.x}
     peerDependencies:
@@ -3513,7 +3513,7 @@ snapshots:
 
   '@tanstack/virtual-file-routes@1.162.0': {}
 
-  '@tensquads/ui@https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/2864e0b52216f034011e7f2e4d5a1a4d3ffecc86(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tensquads/ui@https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/1adb060b4472486b0f87d36e9f9440b9fad3edcc(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@openuidev/lang-core': 1.1.1(zod@4.6.7)
       '@openuidev/react-lang': 1.1.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
