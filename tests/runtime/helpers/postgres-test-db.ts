@@ -1,5 +1,5 @@
 // Ephemeral PostgreSQL helper for EVD-4 tests.
-// Uses TENSQUADS_TEST_DATABASE_URL (or DATABASE_URL) when set, or starts a local Postgres cluster via initdb/pg_ctl.
+// Uses TENSQUADS_TEST_DATABASE_URL when set, or starts a local Postgres cluster via initdb/pg_ctl.
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
@@ -145,7 +145,7 @@ async function startLocalPostgres(): Promise<TestPostgresDatabase> {
 }
 
 export async function createTestPostgresDatabase(): Promise<TestPostgresDatabase> {
-	const configuredUrl = process.env.TENSQUADS_TEST_DATABASE_URL ?? process.env.DATABASE_URL;
+	const configuredUrl = process.env.TENSQUADS_TEST_DATABASE_URL;
 	if (configuredUrl && configuredUrl.trim() !== "") {
 		return createIsolatedDatabase(configuredUrl.trim());
 	}

@@ -282,3 +282,36 @@ test("EVD-4: runtime without counts connectionString reports unconfigured and re
 		rmSync(dir, { recursive: true, force: true });
 	}
 });
+
+test("EVD-4: a counts database failure does not break the owner's request", async () => {
+	const dir = mkdtempSync(join(tmpdir(), "evd4-outage-"));
+	const warnings: unknown[] = [];
+	const originalWarn = console.warn;
+	console.warn = (...args: unknown[]) => {
+		warnings.push(args);
+	};
+
+	try {
+		const app = await startRuntime({ dataDir: dir });
+		try {
+			app.counts.recordEvent = async () => {
+				throw new Error("counts database is down");
+			};
+			await app.panel.initializePanel("biz-outage", makePanel("Serve fresh lunch fast."));
+
+			const handled = await app.petra.handleRequest(
+				"biz-outage",
+				{ id: "req-outage-1", text: "Compare lunch prices.", action: "research" },
+				{ decider: acceptDecider },
+			);
+
+			assert.equal(handled.request.state, "Done");
+			assert.ok(warnings.length > 0, "a counts failure must be logged");
+		} finally {
+			await app.stop();
+		}
+	} finally {
+		console.warn = originalWarn;
+		rmSync(dir, { recursive: true, force: true });
+	}
+});

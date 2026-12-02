@@ -11,6 +11,7 @@ import {
 } from "@tensquads-platform/core";
 import type { Context } from "cordis";
 import { createConfigSchema, isRecord, issue } from "../schema.js";
+import type { CountsEventType } from "./counts/index.js";
 
 export interface PetraPluginConfig {
 	readonly confidenceThreshold?: number;
@@ -71,12 +72,21 @@ export const petraConfigSchema = createConfigSchema<PetraPluginConfig>((input) =
 	};
 });
 
+// A count is a side record. A failure of the counts database must not fail the owner's request.
+async function countEvent(ctx: Context, businessId: string, eventType: CountsEventType): Promise<void> {
+	try {
+		await ctx.counts.recordEvent(businessId, eventType);
+	} catch (error) {
+		console.warn(`Could not record the "${eventType}" count for "${businessId}".`, error);
+	}
+}
+
 async function recordSubmissionCounts(ctx: Context, businessId: string, submitted: RequestRecord): Promise<void> {
-	await ctx.counts.recordEvent(businessId, "request");
+	await countEvent(ctx, businessId, "request");
 	if (submitted.state === "Waiting for owner" || submitted.state === "Queued") {
-		await ctx.counts.recordEvent(businessId, "waiting_request");
+		await countEvent(ctx, businessId, "waiting_request");
 	} else if (submitted.state === "Failed") {
-		await ctx.counts.recordEvent(businessId, "failed_run");
+		await countEvent(ctx, businessId, "failed_run");
 	}
 }
 
@@ -89,14 +99,14 @@ async function runActiveBotJob(
 	if (submitted.state !== "In progress" || !submitted.workOrder) {
 		return { request: submitted };
 	}
-	await ctx.counts.recordEvent(businessId, "work_order");
+	await countEvent(ctx, businessId, "work_order");
 	try {
 		const result = await ctx.machu.runJob(businessId, submitted.workOrder);
 		const request = engine.completeBotJob(submitted.targetBot);
 		return { request, result };
 	} catch (error) {
 		engine.failBotJob(submitted.targetBot);
-		await ctx.counts.recordEvent(businessId, "failed_run");
+		await countEvent(ctx, businessId, "failed_run");
 		throw error;
 	}
 }
