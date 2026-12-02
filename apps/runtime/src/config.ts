@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import type { DurablePluginConfig } from "./plugins/durable/index.js";
 import type { MachuPluginConfig } from "./plugins/machu.js";
+import type { OwnerPluginConfig } from "./plugins/owner.js";
 import type { PanelPluginConfig } from "./plugins/panel.js";
 import type { PetraPluginConfig } from "./plugins/petra.js";
 import type { RecordsPluginConfig } from "./plugins/records.js";
@@ -14,6 +15,7 @@ export interface RuntimeConfig {
 	readonly records?: RecordsPluginConfig;
 	readonly machu?: MachuPluginConfig;
 	readonly petra?: PetraPluginConfig;
+	readonly owner?: OwnerPluginConfig;
 }
 
 export function loadRuntimeConfig(configPath?: string): RuntimeConfig {

@@ -28,6 +28,12 @@ export {
 	type StartMachuJobOptions,
 } from "./plugins/machu.js";
 export {
+	type OwnerPluginConfig,
+	type OwnerService,
+	ownerConfigSchema,
+	ownerPlugin,
+} from "./plugins/owner.js";
+export {
 	type PanelCommitOptions,
 	type PanelCommitResult,
 	type PanelPluginConfig,
