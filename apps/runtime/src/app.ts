@@ -3,6 +3,7 @@ import { Context } from "cordis";
 import type { RuntimeConfig } from "./config.js";
 import { type DurableService, durablePlugin } from "./plugins/durable/index.js";
 import { type MachuService, machuPlugin } from "./plugins/machu.js";
+import { type OwnerService, ownerPlugin } from "./plugins/owner.js";
 import { type PanelService, panelPlugin } from "./plugins/panel.js";
 import { type PetraService, petraPlugin } from "./plugins/petra.js";
 import { type RecordsService, recordsPlugin } from "./plugins/records.js";
@@ -14,6 +15,7 @@ export interface RuntimeApp {
 	readonly records: RecordsService;
 	readonly machu: MachuService;
 	readonly petra: PetraService;
+	readonly owner: OwnerService;
 	stop(): Promise<void>;
 }
 
@@ -30,6 +32,7 @@ export async function startRuntime(config: RuntimeConfig): Promise<RuntimeApp> {
 		await ctx.use(panelPlugin, config.panel ?? {});
 		await ctx.use(machuPlugin, config.machu ?? {});
 		await ctx.use(petraPlugin, config.petra ?? {});
+		await ctx.use(ownerPlugin, config.owner ?? {});
 	} catch (error) {
 		await ctx.fiber.dispose();
 		throw error;
@@ -40,6 +43,7 @@ export async function startRuntime(config: RuntimeConfig): Promise<RuntimeApp> {
 	const records = ctx.records;
 	const machu = ctx.machu;
 	const petra = ctx.petra;
+	const owner = ctx.owner;
 
 	return {
 		ctx,
@@ -48,6 +52,7 @@ export async function startRuntime(config: RuntimeConfig): Promise<RuntimeApp> {
 		records,
 		machu,
 		petra,
+		owner,
 		async stop(): Promise<void> {
 			if (stopped) {
 				return;

@@ -113,12 +113,12 @@ These requirements describe one squad: Petra, the control panel and the bots of 
 
 | ID | Requirement | Status | Check | How we verify | Blocked by | Build |
 | --- | --- | --- | --- | --- | --- | --- |
-| OWN-1 | The owner can send a request to Petra in plain words, on the chat screen of a web app. | decided | test | A test sends a message through the owner channel and confirms that Petra receives it as a request. | None | not-built |
-| OWN-2 | The owner gets each message from Petra on the same chat screen. | decided | test | A test confirms that a message from Petra arrives in the owner channel. | None | not-built |
-| OWN-3 | Only Petra talks to the owner. A bot does not. | decided | model, test | The model has no step in which a bot sends a message to the owner. A test confirms that the bot has no tool that can do it. | None | not-built |
-| OWN-4 | The owner approves or declines with one button on the chat screen. This applies to an action that needs a yes and to a proposed change to the panel. | decided | test | A test sends an approval request, presses each button, and confirms the two different next states. | None | not-built |
-| OWN-5 | The owner changes the mission, the goals, the stage, the limits and the performance numbers on a panel screen. | decided | test | A test changes each part on the panel screen and confirms the new value and a new version number. | None | not-built |
-| OWN-7 | Each screen of the owner is in English and in Arabic. The Arabic screen reads from right to left. | decided | test | A test opens each screen in the two languages and confirms the text and the direction. | None | not-built |
+| OWN-1 | The owner can send a request to Petra in plain words, on the chat screen of a web app. | decided | test | A test sends a message through the owner channel and confirms that Petra receives it as a request. | None | built |
+| OWN-2 | The owner gets each message from Petra on the same chat screen. | decided | test | A test confirms that a message from Petra arrives in the owner channel. | None | built |
+| OWN-3 | Only Petra talks to the owner. A bot does not. | decided | model, test | The model has no step in which a bot sends a message to the owner. A test confirms that the bot has no tool that can do it. | None | built |
+| OWN-4 | The owner approves or declines with one button on the chat screen. This applies to an action that needs a yes and to a proposed change to the panel. | decided | test | A test sends an approval request, presses each button, and confirms the two different next states. | None | built |
+| OWN-5 | The owner changes the mission, the goals, the stage, the limits and the performance numbers on a panel screen. | decided | test | A test changes each part on the panel screen and confirms the new value and a new version number. | None | built |
+| OWN-7 | Each screen of the owner is in English and in Arabic. The Arabic screen reads from right to left. | decided | test | A test opens each screen in the two languages and confirms the text and the direction. | None | built |
 
 ### 6.2 The control panel
 
@@ -301,4 +301,4 @@ The owner approved this order on 28 November 2026. See decision 12.
 | --- | --- | --- | --- | --- | --- |
 | layer 1 | 14 | 0 | 0 | 0 | 0 |
 | layer 2 | 11 | 0 | 1 | 0 | 5 |
-| layer 3 | 43 | 0 | 0 | 10 | 33 |
+| layer 3 | 43 | 0 | 0 | 10 | 39 |

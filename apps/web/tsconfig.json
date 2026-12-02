@@ -16,7 +16,8 @@
 		"tsBuildInfoFile": "../../.cache/tsbuildinfo/web.tsbuildinfo",
 		"verbatimModuleSyntax": false,
 		"types": [
-			"vite/client"
+			"vite/client",
+			"node"
 		],
 		"paths": {
 			"@tensquads-platform/core": [

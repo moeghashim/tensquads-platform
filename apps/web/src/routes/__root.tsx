@@ -1,5 +1,6 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { localeDirection, resolveLocale } from "../lib/i18n.js";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -7,11 +8,10 @@ export const Route = createRootRoute({
 		meta: [
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
-			{ title: "Tensquads Platform" },
+			{ title: "tensquads — Owner App" },
 			{
 				name: "description",
-				content:
-					"Solo-maintainer starter for apps on Vercel, Cloudflare, and more, shared packages, and agent workflows.",
+				content: "Owner chat and business control panel in English and Arabic.",
 			},
 		],
 		links: [{ rel: "stylesheet", href: appCss }],
@@ -20,16 +20,20 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+	const search = useRouterState({ select: (state) => state.location.search as Record<string, unknown> });
+	const locale = resolveLocale(search?.lang);
+	const dir = localeDirection(locale);
+
 	return (
-		<RootDocument>
+		<RootDocument locale={locale} dir={dir}>
 			<Outlet />
 		</RootDocument>
 	);
 }
 
-function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+function RootDocument({ locale, dir, children }: Readonly<{ locale: string; dir: string; children: ReactNode }>) {
 	return (
-		<html lang="en">
+		<html lang={locale} dir={dir}>
 			<head>
 				<HeadContent />
 			</head>
