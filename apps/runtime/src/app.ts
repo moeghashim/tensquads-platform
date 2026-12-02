@@ -1,6 +1,7 @@
 // Cordis application bootstrap for the tensquads Node runtime.
 import { Context } from "cordis";
 import type { RuntimeConfig } from "./config.js";
+import { type CountsService, countsPlugin } from "./plugins/counts/index.js";
 import { type DurableService, durablePlugin } from "./plugins/durable/index.js";
 import { type MachuService, machuPlugin } from "./plugins/machu.js";
 import { type OwnerService, ownerPlugin } from "./plugins/owner.js";
@@ -10,6 +11,7 @@ import { type RecordsService, recordsPlugin } from "./plugins/records.js";
 
 export interface RuntimeApp {
 	readonly ctx: Context;
+	readonly counts: CountsService;
 	readonly durable: DurableService;
 	readonly panel: PanelService;
 	readonly records: RecordsService;
@@ -24,6 +26,8 @@ export async function startRuntime(config: RuntimeConfig): Promise<RuntimeApp> {
 	let stopped = false;
 
 	try {
+		await ctx.use(countsPlugin, config.counts ?? {});
+		await ctx.counts.ready();
 		await ctx.use(durablePlugin, {
 			dataDir: config.dataDir,
 			...config.durable,
@@ -38,6 +42,7 @@ export async function startRuntime(config: RuntimeConfig): Promise<RuntimeApp> {
 		throw error;
 	}
 
+	const counts = ctx.counts;
 	const durable = ctx.durable;
 	const panel = ctx.panel;
 	const records = ctx.records;
@@ -47,6 +52,7 @@ export async function startRuntime(config: RuntimeConfig): Promise<RuntimeApp> {
 
 	return {
 		ctx,
+		counts,
 		durable,
 		panel,
 		records,

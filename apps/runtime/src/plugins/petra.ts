@@ -11,6 +11,7 @@ import {
 } from "@tensquads-platform/core";
 import type { Context } from "cordis";
 import { createConfigSchema, isRecord, issue } from "../schema.js";
+import { countEvent, countSubmission } from "./counts/record.js";
 
 export interface PetraPluginConfig {
 	readonly confidenceThreshold?: number;
@@ -80,12 +81,14 @@ async function runActiveBotJob(
 	if (submitted.state !== "In progress" || !submitted.workOrder) {
 		return { request: submitted };
 	}
+	await countEvent(ctx.counts, businessId, "work_order");
 	try {
 		const result = await ctx.machu.runJob(businessId, submitted.workOrder);
 		const request = engine.completeBotJob(submitted.targetBot);
 		return { request, result };
 	} catch (error) {
 		engine.failBotJob(submitted.targetBot);
+		await countEvent(ctx.counts, businessId, "failed_run");
 		throw error;
 	}
 }
@@ -118,6 +121,7 @@ function createPetraService(ctx: Context, config: PetraPluginConfig): PetraServi
 			});
 
 			const submitted = await engine.submitRequest(request);
+			await countSubmission(ctx.counts, businessId, submitted);
 			const completed = await runActiveBotJob(ctx, businessId, engine, submitted);
 
 			const messages = engine.getMessagesForRequest(request.id);
@@ -137,7 +141,7 @@ function createPetraService(ctx: Context, config: PetraPluginConfig): PetraServi
 export const petraPlugin = {
 	name: "petra",
 	provide: "petra",
-	inject: ["panel", "records", "machu"],
+	inject: ["counts", "panel", "records", "machu"],
 	Config: petraConfigSchema,
 	apply(ctx: Context, config: PetraPluginConfig): void {
 		ctx.provide("petra", createPetraService(ctx, config));

@@ -2,6 +2,17 @@
 export { type RuntimeApp, startRuntime } from "./app.js";
 export { loadRuntimeConfig, type RuntimeConfig } from "./config.js";
 export {
+	COUNTS_EVENT_TYPES,
+	type CompanyEventCounts,
+	type CountsEventType,
+	type CountsPluginConfig,
+	type CountsService,
+	countsConfigSchema,
+	countsPlugin,
+	SHARED_COUNTS_SCHEMA_SQL,
+	type SystemCounts,
+} from "./plugins/counts/index.js";
+export {
 	type CommitPanelWithDecisionInput,
 	type DurableCancelTimer,
 	type DurableClock,

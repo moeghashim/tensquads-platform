@@ -91,6 +91,20 @@ jobs:
     name: Validation
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Check out repository
@@ -143,6 +157,7 @@ jobs:
       - name: Run checks, tests, guardrails, and Fallow in parallel
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
+          TENSQUADS_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
         run: pnpm run ci:validate
 
       - name: Check recorded state transitions against TLA+ models

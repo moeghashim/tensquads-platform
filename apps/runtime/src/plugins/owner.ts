@@ -16,6 +16,7 @@ import {
 } from "@tensquads-platform/core";
 import type { Context } from "cordis";
 import { createConfigSchema, isRecord, issue } from "../schema.js";
+import { countEvent, countSubmission } from "./counts/record.js";
 
 export interface OwnerPluginConfig {
 	readonly decider?: RequestDecider;
@@ -95,7 +96,14 @@ function createOwnerService(ctx: Context, config: OwnerPluginConfig): OwnerServi
 		if (outcome.request.state !== "In progress" || !outcome.request.workOrder) {
 			return;
 		}
-		const result = await ctx.machu.runJob(businessId, outcome.request.workOrder);
+		await countEvent(ctx.counts, businessId, "work_order");
+		let result: Awaited<ReturnType<typeof ctx.machu.runJob>>;
+		try {
+			result = await ctx.machu.runJob(businessId, outcome.request.workOrder);
+		} catch (error) {
+			await countEvent(ctx.counts, businessId, "failed_run");
+			throw error;
+		}
 		petra.completeBotJob(outcome.request.targetBot);
 		const summary = result.findings.map((finding) => `${finding.text} (${finding.source})`).join(" ");
 		channel.getPetraHandle().postMessage({
@@ -139,6 +147,7 @@ function createOwnerService(ctx: Context, config: OwnerPluginConfig): OwnerServi
 		): Promise<SendOwnerMessageOutcome> {
 			const { channel, petra } = await getOrCreate(businessId);
 			const outcome = await channel.sendOwnerMessage(text, options);
+			await countSubmission(ctx.counts, businessId, outcome.request);
 			await runBotWorkIfStarted(businessId, channel, petra, outcome);
 			return outcome;
 		},
@@ -174,7 +183,7 @@ function createOwnerService(ctx: Context, config: OwnerPluginConfig): OwnerServi
 export const ownerPlugin = {
 	name: "owner",
 	provide: "owner",
-	inject: ["durable", "panel", "records", "machu"],
+	inject: ["counts", "durable", "panel", "records", "machu"],
 	Config: ownerConfigSchema,
 	apply(ctx: Context, config: OwnerPluginConfig): void {
 		ctx.provide("owner", createOwnerService(ctx, config));
