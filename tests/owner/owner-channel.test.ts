@@ -169,6 +169,20 @@ test("OWN-4: approving or declining an action approval leads to two different ne
 	assert.notEqual(approvedOutcome.nextState, declinedOutcome.nextState);
 });
 
+test("OWN-4: an unknown decision is refused and the approval stays pending", async () => {
+	const channel = new OwnerChannel({
+		panelApproval: new PanelApprovalMachine(createTestPanel()),
+		decider: fixedDecider("do it now"),
+		now: () => "2026-12-01T11:10:00.000Z",
+	});
+	const req = await channel.sendOwnerMessage("Launch a weekday lunch promo.", { action: "launch_promo" });
+	assert.ok(req.approval);
+	const approvalId = req.approval.approvalId;
+	await assert.rejects(channel.decideApproval(approvalId, "Approve" as unknown as "approve"), OwnerChannelError);
+	assert.equal(channel.getPendingApprovals().length, 1);
+	assert.equal(channel.getPendingApprovals()[0]?.approvalId, approvalId);
+});
+
 test("OWN-4: approving or declining a proposed panel change leads to two different next states", async () => {
 	const basePanel = createTestPanel();
 	const proposedPanel: Panel = {

@@ -190,6 +190,10 @@ export class OwnerChannel {
 
 	// Owner approves or declines a pending approval request (OWN-4).
 	async decideApproval(approvalId: string, decision: ApprovalDecision): Promise<DecideApprovalOutcome> {
+		// The decision comes from the web. Refuse a value that is not one of the two buttons.
+		if (decision !== "approve" && decision !== "decline") {
+			throw new OwnerChannelError(`Unknown decision "${String(decision)}". Use "approve" or "decline".`);
+		}
 		const existing = this.#requirePendingApproval(approvalId);
 		const { nextState, requestRecord } = await this.#applyApprovalDecision(existing, decision);
 		const updated: PendingApproval = {
