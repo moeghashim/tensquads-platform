@@ -6,10 +6,14 @@ const root = process.cwd();
 const isPullRequest = process.env.GITHUB_EVENT_NAME === "pull_request";
 const prBase = process.env.PR_BASE;
 
+// Build the workspace packages one time, before the parallel tasks read their dist/ folders.
+const buildTask = { name: "build:deps", command: "pnpm", args: ["run", "build:deps"] };
+
 const tasks = [
-	{ name: "build:packages", command: "pnpm", args: ["--filter", "./packages/*", "--if-present", "run", "build"] },
 	{ name: "check", command: "pnpm", args: ["run", "check"] },
-	{ name: "test", command: "pnpm", args: ["test"] },
+	{ name: "test:app", command: "pnpm", args: ["run", "test:app"] },
+	{ name: "test:repo", command: "pnpm", args: ["run", "test:repo"] },
+	{ name: "test:req", command: "pnpm", args: ["run", "test:req:run"] },
 	{ name: "agent:check", command: "pnpm", args: ["run", "agent:check"] },
 ];
 
@@ -41,22 +45,26 @@ function runTask(task) {
 	});
 }
 
-const results = await Promise.all(tasks.map(runTask));
-let failed = false;
-
-for (const result of results) {
+function report(result) {
 	const seconds = (result.ms / 1000).toFixed(2);
-	if (result.code !== 0) {
-		failed = true;
-		console.error(`\n[${result.name}] failed in ${seconds}s (exit ${result.code}):`);
-		if (result.output.trim()) {
-			console.error(result.output.trimEnd());
-		}
-	} else {
+	if (result.code === 0) {
 		console.log(`[${result.name}] passed in ${seconds}s`);
+		return true;
 	}
+	console.error(`\n[${result.name}] failed in ${seconds}s (exit ${result.code}):`);
+	if (result.output.trim()) {
+		console.error(result.output.trimEnd());
+	}
+	return false;
 }
 
-if (failed) {
+if (!report(await runTask(buildTask))) {
+	process.exit(1);
+}
+
+const results = await Promise.all(tasks.map(runTask));
+const passed = results.map(report).every(Boolean);
+
+if (!passed) {
 	process.exit(1);
 }
