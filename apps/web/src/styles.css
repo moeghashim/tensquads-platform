@@ -2,6 +2,7 @@
 @import "@tensquads/ui/fonts.css";
 @import "@tensquads/ui/tokens.css";
 @import "@tensquads/ui/styles.css";
+@import "./styles/app-shell.css";
 
 [data-openui-devtools-root] {
 	display: none;
@@ -15,110 +16,8 @@ html,
 body {
 	margin: 0;
 	padding: 0;
-	min-height: 100%;
-	background: var(--bg, #fafaf9);
-	color: var(--ink, #171717);
-	font-family: var(--font-sans, "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif);
-}
-
-.owner-app {
-	max-width: 980px;
-	margin: 0 auto;
-	padding: 20px 20px 48px;
-	display: flex;
-	flex-direction: column;
-	gap: 20px;
-}
-
-.owner-topbar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	padding-bottom: 14px;
-	border-bottom: 1px solid var(--border, #e5e5e5);
-}
-
-.owner-brand {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	font-weight: 600;
-	font-size: 1rem;
-}
-
-.owner-nav {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-
-.owner-nav-link {
-	display: inline-flex;
-	align-items: center;
-	padding: 6px 12px;
-	border-radius: 8px;
-	text-decoration: none;
-	color: inherit;
-	font-size: 0.92rem;
-	border: 1px solid transparent;
-}
-
-.owner-nav-link[aria-current="page"] {
-	border-color: var(--border, #d4d4d4);
-	background: var(--surface, #ffffff);
-	font-weight: 600;
-}
-
-.owner-lang-switch {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.owner-chat-grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 18px;
-}
-
-.owner-approvals-stack {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-
-.owner-panel-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-	gap: 16px;
-}
-
-.owner-form-stack {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-
-.owner-row {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-}
-
-.owner-muted {
-	color: var(--muted, #525252);
-	font-size: 0.88rem;
-}
-
-.owner-stage-group {
-	display: flex;
-	gap: 8px;
-	flex-wrap: wrap;
-	border: 0;
-	padding: 0;
-	margin: 0;
+	min-block-size: 100%;
+	background: var(--ts-canvas);
+	color: var(--ts-text);
+	font-family: var(--ts-font-sans);
 }

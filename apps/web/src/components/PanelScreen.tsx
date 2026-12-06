@@ -1,11 +1,31 @@
-import { Badge, Button, Card, Field, FieldLabel, Input, PageHeader, Textarea } from "@tensquads/ui/react";
-import { type Goal, type OwnerLocale, type PanelEditInput, STAGES, type Stage } from "@tensquads-platform/core";
+import {
+	Badge,
+	type BadgeTone,
+	Button,
+	Card,
+	Field,
+	FieldLabel,
+	Input,
+	PageHeader,
+	SegmentedControl,
+	SegmentedControlIndicator,
+	SegmentedControlItem,
+	Textarea,
+} from "@tensquads/ui/react";
+import {
+	type Goal,
+	type MeasureStatus,
+	type OwnerLocale,
+	type PanelEditInput,
+	STAGES,
+	type Stage,
+} from "@tensquads-platform/core";
 import { useState } from "react";
 import { getOwnerCopy } from "../lib/i18n.js";
 import type { OwnerWebState } from "../server/owner-store.js";
 import { OwnerShell } from "./OwnerShell.js";
 
-export interface PanelScreenProps {
+interface PanelScreenProps {
 	readonly locale: OwnerLocale;
 	readonly initialState: OwnerWebState;
 	readonly onLocaleChange?: (locale: OwnerLocale) => void;
@@ -17,6 +37,20 @@ function parseList(raw: string): string[] {
 		.split(",")
 		.map((item) => item.trim())
 		.filter((item) => item.length > 0);
+}
+
+function isStage(value: unknown): value is Stage {
+	return typeof value === "string" && (STAGES as readonly string[]).includes(value);
+}
+
+function measureStatusTone(status: MeasureStatus): BadgeTone {
+	if (status === "on track") {
+		return "success";
+	}
+	if (status === "at risk") {
+		return "warning";
+	}
+	return "danger";
 }
 
 export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel }: PanelScreenProps) {
@@ -102,13 +136,17 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 					</Badge>
 				}
 				actions={
-					<Button type="button" variant="solid" disabled={saving} onClick={() => void handleSave()}>
+					<Button type="button" variant="solid" pill disabled={saving} onClick={() => void handleSave()}>
 						{copy.saveLabel}
 					</Button>
 				}
 			/>
 
-			{statusNote ? <p className="owner-muted">{statusNote}</p> : null}
+			{statusNote ? (
+				<p className="owner-status-note" role="status">
+					{statusNote}
+				</p>
+			) : null}
 
 			<div className="owner-panel-grid">
 				<Card title={copy.missionTitle}>
@@ -118,36 +156,43 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 					</Field>
 				</Card>
 
-				<Card title={copy.stageTitle}>
-					<fieldset className="owner-stage-group" aria-label={copy.stageTitle}>
-						{STAGES.map((option) => (
-							<Button
-								key={option}
-								type="button"
-								size="sm"
-								variant={stage === option ? "solid" : "soft"}
-								onClick={() => setStage(option)}
-							>
-								{copy.stageLabels[option]}
-							</Button>
-						))}
-					</fieldset>
+				<Card title={copy.stageTitle} subtitle={copy.stageSubtitle}>
+					<div className="owner-field-stack">
+						<span className="owner-field-label">{copy.stageCurrentLabel}</span>
+						<SegmentedControl
+							aria-label={copy.stageTitle}
+							value={stage}
+							onValueChange={(next) => {
+								if (isStage(next)) {
+									setStage(next);
+								}
+							}}
+						>
+							<SegmentedControlIndicator />
+							{STAGES.map((option) => (
+								<SegmentedControlItem key={option} value={option}>
+									{copy.stageLabels[option]}
+								</SegmentedControlItem>
+							))}
+						</SegmentedControl>
+					</div>
 				</Card>
 
 				<Card title={copy.goalsTitle} subtitle={copy.goalsHint}>
-					<div className="owner-form-stack">
+					<ol className="owner-goals-list">
 						{goals.map((goal, index) => (
-							<div className="owner-row" key={goal.id}>
+							<li className="owner-goal-item" key={goal.id}>
 								<Input
 									aria-label={`${copy.goalsTitle} ${index + 1}`}
 									value={goal.title}
 									onValueChange={(value) => updateGoalTitle(index, value)}
 								/>
-								<div className="owner-lang-switch">
+								<div className="owner-goal-actions">
 									<Button
 										type="button"
 										size="sm"
 										variant="soft"
+										pill
 										disabled={index === 0}
 										onClick={() => moveGoal(index, -1)}
 									>
@@ -157,22 +202,28 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 										type="button"
 										size="sm"
 										variant="soft"
+										pill
 										disabled={index === goals.length - 1}
 										onClick={() => moveGoal(index, 1)}
 									>
 										{copy.moveDownLabel}
 									</Button>
 								</div>
-							</div>
+							</li>
 						))}
-					</div>
+					</ol>
 				</Card>
 
-				<Card title={copy.limitsTitle}>
+				<Card title={copy.limitsTitle} subtitle={copy.limitsSubtitle}>
 					<div className="owner-form-stack">
 						<Field name="monthlyBudget">
 							<FieldLabel>{copy.budgetLabel}</FieldLabel>
-							<Input type="number" value={monthlyBudget} onValueChange={setMonthlyBudget} />
+							<Input
+								className="owner-num-input"
+								type="number"
+								value={monthlyBudget}
+								onValueChange={setMonthlyBudget}
+							/>
 						</Field>
 						<Field name="approvalActions">
 							<FieldLabel>{copy.approvalActionsLabel}</FieldLabel>
@@ -186,22 +237,23 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 				</Card>
 
 				<Card title={copy.performanceTitle}>
-					<div className="owner-form-stack">
+					<div className="owner-perf-list">
 						{panel.performance.map((measure) => {
 							const goal = panel.goals.find((g) => g.id === measure.goalId);
 							return (
-								<div className="owner-form-stack" key={measure.goalId}>
-									<div className="owner-row">
+								<div className="owner-perf-row" key={measure.goalId}>
+									<div className="owner-perf-head">
 										<strong>{goal?.title ?? measure.goalId}</strong>
-										<Badge>{measure.status}</Badge>
+										<Badge tone={measureStatusTone(measure.status)}>{measure.status}</Badge>
 									</div>
-									<p className="owner-muted">
-										{copy.targetLabel}: {measure.target} | {copy.currentLabel}: {measure.currentValue} (
+									<p className="owner-perf-meta">
+										{copy.targetLabel}: {measure.target} · {copy.currentLabel}: {measure.currentValue} (
 										{measure.trend})
 									</p>
 									<Field name={`perf-${measure.goalId}`}>
 										<FieldLabel>{copy.newValueLabel}</FieldLabel>
 										<Input
+											className="owner-num-input"
 											type="number"
 											value={perfDrafts[measure.goalId] ?? String(measure.currentValue)}
 											onValueChange={(value) =>
@@ -218,8 +270,8 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 					</div>
 				</Card>
 
-				<Card title={copy.marketPositionTitle}>
-					<ul>
+				<Card title={copy.marketPositionTitle} subtitle={copy.marketPositionSubtitle}>
+					<ul className="owner-position-list">
 						{panel.marketPosition.map((item) => (
 							<li key={item}>{item}</li>
 						))}

@@ -7,7 +7,6 @@ import {
 	ChatAssistantMessage,
 	ChatComposer,
 	ChatEmptyState,
-	ChatHeader,
 	ChatLog,
 	ChatReply,
 	ChatUserMessage,
@@ -18,11 +17,11 @@ import {
 import type { PlatformApprovalRequest, PlatformOwnerCommandBody } from "@tensquads/ui/schemas";
 import type { ApprovalDecision, OwnerLocale, PendingApproval } from "@tensquads-platform/core";
 import { useState } from "react";
-import { getOwnerCopy } from "../lib/i18n.js";
+import { buildActionLabels, getOwnerCopy } from "../lib/i18n.js";
 import type { OwnerWebState } from "../server/owner-store.js";
 import { OwnerShell } from "./OwnerShell.js";
 
-export interface ChatScreenProps {
+interface ChatScreenProps {
 	readonly locale: OwnerLocale;
 	readonly initialState: OwnerWebState;
 	readonly onLocaleChange?: (locale: OwnerLocale) => void;
@@ -91,6 +90,13 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 	}
 
 	const approvalCards = state.pendingApprovals;
+	const actionIds: string[] = approvalCards.map((approval) => approval.action);
+	for (const message of state.platformMessages) {
+		if (message.type === "approval_request") {
+			actionIds.push(message.action);
+		}
+	}
+	const actionLabels = buildActionLabels(actionIds, copy);
 
 	return (
 		<OwnerShell activeScreen="chat" locale={locale} onLocaleChange={onLocaleChange}>
@@ -105,8 +111,9 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 				actions={
 					<Button
 						type="button"
-						size="sm"
+						size="md"
 						variant="soft"
+						pill
 						disabled={busy}
 						onClick={() => void handleSend("Launch weekday lunch promo.", "launch_promo")}
 					>
@@ -115,12 +122,16 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 				}
 			/>
 
-			<div className="owner-chat-grid">
-				<Chat aria-label={copy.chatTitle}>
-					<ChatHeader locale={locale}>
-						<strong>{copy.petraName}</strong>
-					</ChatHeader>
-					<ChatLog>
+			<div className="template-chat">
+				<Chat className="template-chat__surface" aria-label={copy.chatTitle}>
+					<header className="template-chat__header">
+						<Squadmate agent="petra" state="idle" locale={locale} size={36} />
+						<div>
+							<h2>{copy.petraName}</h2>
+							<p>{copy.petraRole}</p>
+						</div>
+					</header>
+					<ChatLog aria-label={copy.chatTitle}>
 						{state.messages.length === 0 ? (
 							<ChatEmptyState
 								locale={locale}
@@ -149,15 +160,17 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 							})
 						)}
 					</ChatLog>
-					<ChatComposer
-						locale={locale}
-						value={draft}
-						onValueChange={setDraft}
-						onSend={(value) => void handleSend(value)}
-						busy={busy}
-						placeholder={copy.chatPlaceholder}
-						sendLabel={copy.sendLabel}
-					/>
+					<div className="template-chat__composer">
+						<ChatComposer
+							locale={locale}
+							value={draft}
+							onValueChange={setDraft}
+							onSend={(value) => void handleSend(value)}
+							busy={busy}
+							placeholder={copy.chatPlaceholder}
+							sendLabel={copy.sendLabel}
+						/>
+					</div>
 				</Chat>
 
 				<Card title={copy.approvalsHeading} count={approvalCards.length}>
@@ -170,6 +183,7 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 									key={approval.approvalId}
 									request={toApprovalCardRequest(approval)}
 									locale={locale}
+									actionLabels={actionLabels}
 									disabled={busy}
 									squadmates={{ petra: "petra" }}
 									labels={{
@@ -187,16 +201,19 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 						</div>
 					)}
 				</Card>
+			</div>
 
-				{state.platformMessages.length > 0 ? (
+			{state.platformMessages.length > 0 ? (
+				<div className="owner-platform-messages">
 					<OwnerMessageView
 						messages={state.platformMessages}
 						locale={locale}
+						actionLabels={actionLabels}
 						squadmates={{ petra: "petra" }}
 						onCommand={handleOwnerCommand}
 					/>
-				) : null}
-			</div>
+				</div>
+			) : null}
 		</OwnerShell>
 	);
 }
