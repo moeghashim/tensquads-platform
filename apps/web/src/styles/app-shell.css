@@ -58,6 +58,26 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.owner-lang-links {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ts-space-1);
+	font-size: var(--ts-text-xs-font-size);
+	text-align: center;
+}
+
+.owner-lang-links a {
+	padding-block: var(--ts-space-1-5);
+	border-radius: var(--ts-radius-full);
+	color: var(--ts-text-secondary);
+	text-decoration: none;
+}
+
+.owner-lang-links a[aria-current="page"] {
+	background: var(--ts-surface);
+	color: var(--ts-text-emphasis);
+}
+
 .owner-lang-switch .ts-segmented-control__item {
 	min-block-size: var(--ts-control-sm);
 	padding-inline: var(--ts-space-2);

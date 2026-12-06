@@ -126,7 +126,7 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 							<p>{copy.petraRole}</p>
 						</div>
 					</header>
-					<ChatLog aria-label={copy.chatTitle}>
+					<ChatLog>
 						{state.messages.length === 0 ? (
 							<ChatEmptyState
 								locale={locale}

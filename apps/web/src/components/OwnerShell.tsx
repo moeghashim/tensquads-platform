@@ -77,52 +77,35 @@ export function OwnerShell({ activeScreen, locale, onLocaleChange, children }: O
 					</SidebarSection>
 					<div className="owner-sidebar-bottom">
 						<div className="owner-sidebar-lang">
-							<SegmentedControl
-								className="owner-lang-switch"
-								aria-label={copy.languageLabel}
-								value={locale}
-								onValueChange={
-									onLocaleChange
-										? (next) => {
-												if (next === "en" || next === "ar") {
-													onLocaleChange(next);
-												}
-											}
-										: undefined
-								}
-							>
-								<SegmentedControlIndicator />
-								<SegmentedControlItem
-									value="en"
-									lang="en"
-									render={
-										onLocaleChange
-											? undefined
-											: (props) => (
-													<a {...props} href={enHref}>
-														{props.children}
-													</a>
-												)
-									}
+							{onLocaleChange ? (
+								<SegmentedControl
+									className="owner-lang-switch"
+									aria-label={copy.languageLabel}
+									value={locale}
+									onValueChange={(next) => {
+										if (next === "en" || next === "ar") {
+											onLocaleChange(next);
+										}
+									}}
 								>
-									{copy.langEn}
-								</SegmentedControlItem>
-								<SegmentedControlItem
-									value="ar"
-									lang="ar"
-									render={
-										onLocaleChange
-											? undefined
-											: (props) => (
-													<a {...props} href={arHref}>
-														{props.children}
-													</a>
-												)
-									}
-								>
-									{copy.langAr}
-								</SegmentedControlItem>
-							</SegmentedControl>
+									<SegmentedControlIndicator />
+									<SegmentedControlItem value="en" lang="en">
+										{copy.langEn}
+									</SegmentedControlItem>
+									<SegmentedControlItem value="ar" lang="ar">
+										{copy.langAr}
+									</SegmentedControlItem>
+								</SegmentedControl>
+							) : (
+								<nav className="owner-lang-links" aria-label={copy.languageLabel}>
+									<a href={enHref} lang="en" aria-current={locale === "en" ? "page" : undefined}>
+										{copy.langEn}
+									</a>
+									<a href={arHref} lang="ar" aria-current={locale === "ar" ? "page" : undefined}>
+										{copy.langAr}
+									</a>
+								</nav>
+							)}
 						</div>
 						<SidebarUser initials={copy.ownerInitials} name={copy.ownerName} userRole={copy.ownerRole} />
 					</div>
