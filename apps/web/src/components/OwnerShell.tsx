@@ -1,9 +1,40 @@
-import { Button, Squadmate } from "@tensquads/ui/react";
+import {
+	SegmentedControl,
+	SegmentedControlIndicator,
+	SegmentedControlItem,
+	Sidebar,
+	SidebarBrand,
+	SidebarItem,
+	SidebarSection,
+	SidebarUser,
+	Squadmate,
+} from "@tensquads/ui/react";
 import type { OwnerLocale } from "@tensquads-platform/core";
 import type { ReactNode } from "react";
 import { getOwnerCopy, localeDirection } from "../lib/i18n.js";
 
-export interface OwnerShellProps {
+const NAV_ICONS = {
+	chat: "M4 5h16v11H9l-5 4z",
+	panel: "M5 6h14M5 12h14M5 18h14M8 4v4m8 2v4m-5 2v4",
+} as const;
+
+function NavIcon({ path }: Readonly<{ path: string }>) {
+	return (
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.6"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		>
+			<path d={path} />
+		</svg>
+	);
+}
+
+interface OwnerShellProps {
 	readonly activeScreen: "chat" | "panel";
 	readonly locale: OwnerLocale;
 	readonly onLocaleChange?: (locale: OwnerLocale) => void;
@@ -15,65 +46,74 @@ export function OwnerShell({ activeScreen, locale, onLocaleChange, children }: O
 	const dir = localeDirection(locale);
 	const chatHref = `/?lang=${locale}`;
 	const panelHref = `/panel?lang=${locale}`;
-	const enHref = `${activeScreen === "panel" ? "/panel" : "/"}?lang=en`;
-	const arHref = `${activeScreen === "panel" ? "/panel" : "/"}?lang=ar`;
+	const basePath = activeScreen === "panel" ? "/panel" : "/";
+	const enHref = `${basePath}?lang=en`;
+	const arHref = `${basePath}?lang=ar`;
 
 	return (
-		<main className="owner-app" lang={locale} dir={dir} data-screen={activeScreen}>
-			<header className="owner-topbar">
-				<div className="owner-brand">
-					<Squadmate agent="petra" state="idle" locale={locale} size={32} />
-					<span>{copy.appName}</span>
-				</div>
-				<nav className="owner-nav" aria-label={copy.appName}>
-					<a
-						className="owner-nav-link"
-						href={chatHref}
-						aria-current={activeScreen === "chat" ? "page" : undefined}
-					>
-						{copy.navChat}
-					</a>
-					<a
-						className="owner-nav-link"
-						href={panelHref}
-						aria-current={activeScreen === "panel" ? "page" : undefined}
-					>
-						{copy.navPanel}
-					</a>
-				</nav>
-				<div className="owner-lang-switch">
-					{onLocaleChange ? (
-						<>
-							<Button
-								type="button"
-								size="sm"
-								variant={locale === "en" ? "solid" : "soft"}
-								onClick={() => onLocaleChange("en")}
-							>
-								{copy.langEn}
-							</Button>
-							<Button
-								type="button"
-								size="sm"
-								variant={locale === "ar" ? "solid" : "soft"}
-								onClick={() => onLocaleChange("ar")}
-							>
-								{copy.langAr}
-							</Button>
-						</>
-					) : (
-						<>
-							<a className="owner-nav-link" href={enHref} aria-current={locale === "en" ? "page" : undefined}>
-								{copy.langEn}
-							</a>
-							<a className="owner-nav-link" href={arHref} aria-current={locale === "ar" ? "page" : undefined}>
-								{copy.langAr}
-							</a>
-						</>
-					)}
-				</div>
-			</header>
-			{children}
-		</main>
+		<div className="template-shell" lang={locale} dir={dir} data-screen={activeScreen}>
+			<aside className="template-shell__sidebar" aria-label={copy.workspaceLabel}>
+				<Sidebar className="template-shell__navigation" label={copy.appName} mobileLabel={copy.openNavLabel}>
+					<SidebarBrand
+						icon={<Squadmate agent="petra" state="idle" locale={locale} size={28} />}
+						title={copy.appName}
+						subtitle={copy.workspaceLabel}
+					/>
+					<SidebarSection label={copy.workspaceLabel}>
+						<SidebarItem
+							icon={<NavIcon path={NAV_ICONS.chat} />}
+							active={activeScreen === "chat"}
+							render={<a href={chatHref} />}
+						>
+							{copy.navChat}
+						</SidebarItem>
+						<SidebarItem
+							icon={<NavIcon path={NAV_ICONS.panel} />}
+							active={activeScreen === "panel"}
+							render={<a href={panelHref} />}
+						>
+							{copy.navPanel}
+						</SidebarItem>
+					</SidebarSection>
+					<div className="owner-sidebar-bottom">
+						<div className="owner-sidebar-lang">
+							{onLocaleChange ? (
+								<SegmentedControl
+									className="owner-lang-switch"
+									aria-label={copy.languageLabel}
+									value={locale}
+									onValueChange={(next) => {
+										if (next === "en" || next === "ar") {
+											onLocaleChange(next);
+										}
+									}}
+								>
+									<SegmentedControlIndicator />
+									<SegmentedControlItem value="en" lang="en">
+										{copy.langEn}
+									</SegmentedControlItem>
+									<SegmentedControlItem value="ar" lang="ar">
+										{copy.langAr}
+									</SegmentedControlItem>
+								</SegmentedControl>
+							) : (
+								<nav className="owner-lang-links" aria-label={copy.languageLabel}>
+									<a href={enHref} lang="en" aria-current={locale === "en" ? "page" : undefined}>
+										{copy.langEn}
+									</a>
+									<a href={arHref} lang="ar" aria-current={locale === "ar" ? "page" : undefined}>
+										{copy.langAr}
+									</a>
+								</nav>
+							)}
+						</div>
+						<SidebarUser initials={copy.ownerInitials} name={copy.ownerName} userRole={copy.ownerRole} />
+					</div>
+				</Sidebar>
+			</aside>
+			<main id="main" className="template-shell__panel">
+				{children}
+			</main>
+		</div>
 	);
 }

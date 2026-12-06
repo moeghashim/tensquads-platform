@@ -1,3 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# pnpm 10 runs the build of a git-hosted package only when its exact source is in this list.
+# When you change the @tensquads/ui pin in apps/web/package.json, change the commit here too.
+onlyBuiltDependencies:
+  - "@tensquads/ui@https://codeload.github.com/moeghashim/tensquads-ui/tar.gz/390c33e5e48aa5b6dcdebe36e44eec8540b4552e"

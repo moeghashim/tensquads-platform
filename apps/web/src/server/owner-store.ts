@@ -2,7 +2,6 @@
 // Reuses @tensquads-platform/core OwnerChannel, PanelApprovalMachine, PetraRequestPath, and demo Machu.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { PlatformOwnerMessage } from "@tensquads/ui/schemas";
 import {
 	type ApprovalDecision,
 	createMeasure,
@@ -24,7 +23,6 @@ export interface OwnerWebState {
 	readonly snapshot: PanelSnapshot<Panel>;
 	readonly messages: readonly OwnerChannelEntry[];
 	readonly pendingApprovals: readonly PendingApproval[];
-	readonly platformMessages: readonly PlatformOwnerMessage[];
 }
 
 function createInitialPanel(): Panel {
@@ -94,44 +92,6 @@ function trySaveSnapshot(snapshot: PanelSnapshot<Panel>): void {
 	}
 }
 
-function toPlatformMessages(entries: readonly OwnerChannelEntry[]): readonly PlatformOwnerMessage[] {
-	const result: PlatformOwnerMessage[] = [];
-	for (const entry of entries) {
-		if (entry.kind === "petra_message") {
-			result.push({
-				seq: entry.seq,
-				at: entry.at,
-				type: "reply",
-				text: entry.text,
-			});
-		} else if (entry.kind === "approval_request") {
-			result.push({
-				seq: entry.seq,
-				at: entry.at,
-				type: "approval_request",
-				approvalId: entry.approval.approvalId,
-				action: entry.approval.action,
-				content: entry.approval.summary,
-				contentHash: entry.approval.contentHash,
-				rule: entry.approval.kind === "panel_change" ? "panel_change" : "needs_approval",
-				limit: null,
-				amount: null,
-				bot: "petra",
-				taskId: entry.approval.requestId ?? entry.approval.approvalId,
-			});
-		} else if (entry.kind === "approval_decision") {
-			result.push({
-				seq: entry.seq,
-				at: entry.at,
-				type: "approval_decided",
-				approvalId: entry.approvalId,
-				decision: entry.decision === "approve" ? "approve" : "reject",
-			});
-		}
-	}
-	return result;
-}
-
 class InProcessOwnerRuntime {
 	readonly #panelApproval: PanelApprovalMachine<Panel>;
 	readonly #petra: PetraRequestPath;
@@ -157,7 +117,6 @@ class InProcessOwnerRuntime {
 			snapshot: this.#channel.getPanelSnapshot(),
 			messages,
 			pendingApprovals: this.#channel.getPendingApprovals(),
-			platformMessages: toPlatformMessages(messages),
 		};
 	}
 

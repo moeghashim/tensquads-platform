@@ -7,22 +7,20 @@ import {
 	ChatAssistantMessage,
 	ChatComposer,
 	ChatEmptyState,
-	ChatHeader,
 	ChatLog,
 	ChatReply,
 	ChatUserMessage,
-	OwnerMessageView,
 	PageHeader,
 	Squadmate,
 } from "@tensquads/ui/react";
-import type { PlatformApprovalRequest, PlatformOwnerCommandBody } from "@tensquads/ui/schemas";
+import type { PlatformApprovalRequest } from "@tensquads/ui/schemas";
 import type { ApprovalDecision, OwnerLocale, PendingApproval } from "@tensquads-platform/core";
 import { useState } from "react";
-import { getOwnerCopy } from "../lib/i18n.js";
+import { buildActionLabels, getOwnerCopy } from "../lib/i18n.js";
 import type { OwnerWebState } from "../server/owner-store.js";
 import { OwnerShell } from "./OwnerShell.js";
 
-export interface ChatScreenProps {
+interface ChatScreenProps {
 	readonly locale: OwnerLocale;
 	readonly initialState: OwnerWebState;
 	readonly onLocaleChange?: (locale: OwnerLocale) => void;
@@ -83,14 +81,17 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 		}
 	}
 
-	function handleOwnerCommand(command: PlatformOwnerCommandBody) {
-		if (command.type === "ApprovalDecision") {
-			const decision: ApprovalDecision = command.decision === "approve" ? "approve" : "decline";
-			void handleApprovalDecision(command.approvalId, decision);
+	const approvalCards = state.pendingApprovals;
+	const requestedActions = new Map<string, string>();
+	for (const entry of state.messages) {
+		if (entry.kind === "approval_request") {
+			requestedActions.set(entry.approval.approvalId, entry.approval.action);
 		}
 	}
-
-	const approvalCards = state.pendingApprovals;
+	const actionLabels = buildActionLabels(
+		[...approvalCards.map((approval) => approval.action), ...requestedActions.values()],
+		copy,
+	);
 
 	return (
 		<OwnerShell activeScreen="chat" locale={locale} onLocaleChange={onLocaleChange}>
@@ -105,8 +106,9 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 				actions={
 					<Button
 						type="button"
-						size="sm"
+						size="md"
 						variant="soft"
+						pill
 						disabled={busy}
 						onClick={() => void handleSend("Launch weekday lunch promo.", "launch_promo")}
 					>
@@ -115,11 +117,15 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 				}
 			/>
 
-			<div className="owner-chat-grid">
-				<Chat aria-label={copy.chatTitle}>
-					<ChatHeader locale={locale}>
-						<strong>{copy.petraName}</strong>
-					</ChatHeader>
+			<div className="template-chat">
+				<Chat className="template-chat__surface" aria-label={copy.chatTitle}>
+					<header className="template-chat__header">
+						<Squadmate agent="petra" state="idle" locale={locale} size={36} />
+						<div>
+							<h2>{copy.petraName}</h2>
+							<p>{copy.petraRole}</p>
+						</div>
+					</header>
 					<ChatLog>
 						{state.messages.length === 0 ? (
 							<ChatEmptyState
@@ -131,7 +137,11 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 						) : (
 							state.messages.map((entry) => {
 								if (entry.kind === "owner_message") {
-									return <ChatUserMessage key={entry.id}>{entry.text}</ChatUserMessage>;
+									return (
+										<ChatUserMessage key={entry.id}>
+											<bdi>{entry.text}</bdi>
+										</ChatUserMessage>
+									);
 								}
 								if (entry.kind === "petra_message") {
 									return (
@@ -145,19 +155,31 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 										</ChatAssistantMessage>
 									);
 								}
+								if (entry.kind === "approval_decision") {
+									const action = requestedActions.get(entry.approvalId);
+									const title = action ? (actionLabels[action] ?? action) : entry.approvalId;
+									const label = entry.decision === "approve" ? copy.youApprovedLabel : copy.youDeclinedLabel;
+									return (
+										<p key={entry.id} className="owner-chat-decision">
+											{label}: {title}
+										</p>
+									);
+								}
 								return null;
 							})
 						)}
 					</ChatLog>
-					<ChatComposer
-						locale={locale}
-						value={draft}
-						onValueChange={setDraft}
-						onSend={(value) => void handleSend(value)}
-						busy={busy}
-						placeholder={copy.chatPlaceholder}
-						sendLabel={copy.sendLabel}
-					/>
+					<div className="template-chat__composer">
+						<ChatComposer
+							locale={locale}
+							value={draft}
+							onValueChange={setDraft}
+							onSend={(value) => void handleSend(value)}
+							busy={busy}
+							placeholder={copy.chatPlaceholder}
+							sendLabel={copy.sendLabel}
+						/>
+					</div>
 				</Chat>
 
 				<Card title={copy.approvalsHeading} count={approvalCards.length}>
@@ -170,6 +192,7 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 									key={approval.approvalId}
 									request={toApprovalCardRequest(approval)}
 									locale={locale}
+									actionLabels={actionLabels}
 									disabled={busy}
 									squadmates={{ petra: "petra" }}
 									labels={{
@@ -187,15 +210,6 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 						</div>
 					)}
 				</Card>
-
-				{state.platformMessages.length > 0 ? (
-					<OwnerMessageView
-						messages={state.platformMessages}
-						locale={locale}
-						squadmates={{ petra: "petra" }}
-						onCommand={handleOwnerCommand}
-					/>
-				) : null}
 			</div>
 		</OwnerShell>
 	);

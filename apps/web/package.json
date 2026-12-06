@@ -19,7 +19,7 @@
 		"@tanstack/react-router": "1.170.46",
 		"@tanstack/react-start": "1.170.0",
 		"@tensquads-platform/core": "workspace:^",
-		"@tensquads/ui": "github:moeghashim/tensquads-ui#1adb060b4472486b0f87d36e9f9440b9fad3edcc",
+		"@tensquads/ui": "github:moeghashim/tensquads-ui#390c33e5e48aa5b6dcdebe36e44eec8540b4552e",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"
 	},
