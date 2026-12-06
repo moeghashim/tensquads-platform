@@ -53,7 +53,7 @@ export function OwnerShell({ activeScreen, locale, onLocaleChange, children }: O
 	return (
 		<div className="template-shell" lang={locale} dir={dir} data-screen={activeScreen}>
 			<aside className="template-shell__sidebar" aria-label={copy.workspaceLabel}>
-				<Sidebar className="template-shell__navigation" label={copy.navLabel} mobileLabel={copy.openNavLabel}>
+				<Sidebar className="template-shell__navigation" label={copy.appName} mobileLabel={copy.openNavLabel}>
 					<SidebarBrand
 						icon={<Squadmate agent="petra" state="idle" locale={locale} size={28} />}
 						title={copy.appName}

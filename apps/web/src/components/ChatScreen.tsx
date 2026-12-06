@@ -10,11 +10,10 @@ import {
 	ChatLog,
 	ChatReply,
 	ChatUserMessage,
-	OwnerMessageView,
 	PageHeader,
 	Squadmate,
 } from "@tensquads/ui/react";
-import type { PlatformApprovalRequest, PlatformOwnerCommandBody } from "@tensquads/ui/schemas";
+import type { PlatformApprovalRequest } from "@tensquads/ui/schemas";
 import type { ApprovalDecision, OwnerLocale, PendingApproval } from "@tensquads-platform/core";
 import { useState } from "react";
 import { buildActionLabels, getOwnerCopy } from "../lib/i18n.js";
@@ -82,21 +81,17 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 		}
 	}
 
-	function handleOwnerCommand(command: PlatformOwnerCommandBody) {
-		if (command.type === "ApprovalDecision") {
-			const decision: ApprovalDecision = command.decision === "approve" ? "approve" : "decline";
-			void handleApprovalDecision(command.approvalId, decision);
-		}
-	}
-
 	const approvalCards = state.pendingApprovals;
-	const actionIds: string[] = approvalCards.map((approval) => approval.action);
-	for (const message of state.platformMessages) {
-		if (message.type === "approval_request") {
-			actionIds.push(message.action);
+	const requestedActions = new Map<string, string>();
+	for (const entry of state.messages) {
+		if (entry.kind === "approval_request") {
+			requestedActions.set(entry.approval.approvalId, entry.approval.action);
 		}
 	}
-	const actionLabels = buildActionLabels(actionIds, copy);
+	const actionLabels = buildActionLabels(
+		[...approvalCards.map((approval) => approval.action), ...requestedActions.values()],
+		copy,
+	);
 
 	return (
 		<OwnerShell activeScreen="chat" locale={locale} onLocaleChange={onLocaleChange}>
@@ -142,7 +137,11 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 						) : (
 							state.messages.map((entry) => {
 								if (entry.kind === "owner_message") {
-									return <ChatUserMessage key={entry.id}>{entry.text}</ChatUserMessage>;
+									return (
+										<ChatUserMessage key={entry.id}>
+											<bdi>{entry.text}</bdi>
+										</ChatUserMessage>
+									);
 								}
 								if (entry.kind === "petra_message") {
 									return (
@@ -154,6 +153,16 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 										>
 											<ChatReply reply={entry.text} locale={locale} plainText />
 										</ChatAssistantMessage>
+									);
+								}
+								if (entry.kind === "approval_decision") {
+									const action = requestedActions.get(entry.approvalId);
+									const title = action ? (actionLabels[action] ?? action) : entry.approvalId;
+									const label = entry.decision === "approve" ? copy.youApprovedLabel : copy.youDeclinedLabel;
+									return (
+										<p key={entry.id} className="owner-chat-decision">
+											{label}: {title}
+										</p>
 									);
 								}
 								return null;
@@ -202,18 +211,6 @@ export function ChatScreen({ locale, initialState, onLocaleChange, onSendMessage
 					)}
 				</Card>
 			</div>
-
-			{state.platformMessages.length > 0 ? (
-				<div className="owner-platform-messages">
-					<OwnerMessageView
-						messages={state.platformMessages}
-						locale={locale}
-						actionLabels={actionLabels}
-						squadmates={{ petra: "petra" }}
-						onCommand={handleOwnerCommand}
-					/>
-				</div>
-			) : null}
 		</OwnerShell>
 	);
 }

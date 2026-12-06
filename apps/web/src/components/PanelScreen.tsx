@@ -152,7 +152,7 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 				<Card title={copy.missionTitle}>
 					<Field name="mission">
 						<FieldLabel>{copy.missionLabel}</FieldLabel>
-						<Textarea value={mission} onValueChange={setMission} />
+						<Textarea dir="auto" value={mission} onValueChange={setMission} />
 					</Field>
 				</Card>
 
@@ -183,6 +183,7 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 						{goals.map((goal, index) => (
 							<li className="owner-goal-item" key={goal.id}>
 								<Input
+									dir="auto"
 									aria-label={`${copy.goalsTitle} ${index + 1}`}
 									value={goal.title}
 									onValueChange={(value) => updateGoalTitle(index, value)}
@@ -227,11 +228,11 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 						</Field>
 						<Field name="approvalActions">
 							<FieldLabel>{copy.approvalActionsLabel}</FieldLabel>
-							<Input value={approvalActions} onValueChange={setApprovalActions} />
+							<Input dir="auto" value={approvalActions} onValueChange={setApprovalActions} />
 						</Field>
 						<Field name="neverAllowedActions">
 							<FieldLabel>{copy.neverAllowedLabel}</FieldLabel>
-							<Input value={neverAllowedActions} onValueChange={setNeverAllowedActions} />
+							<Input dir="auto" value={neverAllowedActions} onValueChange={setNeverAllowedActions} />
 						</Field>
 					</div>
 				</Card>
@@ -244,11 +245,13 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 								<div className="owner-perf-row" key={measure.goalId}>
 									<div className="owner-perf-head">
 										<strong>{goal?.title ?? measure.goalId}</strong>
-										<Badge tone={measureStatusTone(measure.status)}>{measure.status}</Badge>
+										<Badge tone={measureStatusTone(measure.status)}>
+											{copy.measureStatusLabels[measure.status]}
+										</Badge>
 									</div>
 									<p className="owner-perf-meta">
 										{copy.targetLabel}: {measure.target} · {copy.currentLabel}: {measure.currentValue} (
-										{measure.trend})
+										{copy.trendLabels[measure.trend]})
 									</p>
 									<Field name={`perf-${measure.goalId}`}>
 										<FieldLabel>{copy.newValueLabel}</FieldLabel>
@@ -273,7 +276,9 @@ export function PanelScreen({ locale, initialState, onLocaleChange, onEditPanel 
 				<Card title={copy.marketPositionTitle} subtitle={copy.marketPositionSubtitle}>
 					<ul className="owner-position-list">
 						{panel.marketPosition.map((item) => (
-							<li key={item}>{item}</li>
+							<li key={item}>
+								<bdi>{item}</bdi>
+							</li>
 						))}
 					</ul>
 				</Card>

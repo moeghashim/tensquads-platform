@@ -135,10 +135,21 @@
 	gap: var(--ts-space-3);
 }
 
-.owner-platform-messages {
-	margin-block-start: var(--ts-space-4);
-	display: grid;
-	gap: var(--ts-space-3);
+.template-chat__surface .ts-chat-reply__plain a {
+	color: var(--ts-link);
+	text-underline-offset: 0.15em;
+}
+
+.template-chat__surface .ts-chat-reply__plain a:hover {
+	color: var(--ts-link-hover);
+}
+
+.owner-chat-decision {
+	align-self: center;
+	margin: 0;
+	color: var(--ts-text-secondary);
+	font-size: var(--ts-text-xs-font-size);
+	text-align: center;
 }
 
 /* Control panel layout (templates/settings) */
@@ -152,6 +163,11 @@
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--ts-space-4);
+	align-items: stretch;
+}
+
+.owner-panel-grid [data-slot="field"].ts-field {
+	grid-template-columns: minmax(0, 1fr);
 	align-items: stretch;
 }
 

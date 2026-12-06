@@ -132,3 +132,29 @@ test("OWN-4: ApprovalCard for update_panel shows readable title and unknown acti
 	assert.match(arHtml, /تحديث لوحة التحكم/);
 	assert.doesNotMatch(arHtml, /update_panel/);
 });
+
+test("OWN-4: a decision shows once in the chat log, and the approval cards are not repeated", async () => {
+	const runtime = getOwnerRuntime();
+	const requested = await runtime.sendOwnerMessage("Launch weekday lunch promo.", "launch_promo");
+	const pending = requested.pendingApprovals.find((approval) => approval.action === "launch_promo");
+	assert.ok(pending);
+
+	const beforeHtml = renderToStaticMarkup(createElement(ChatScreen, { locale: "en", initialState: requested }));
+	const cards = beforeHtml.match(/ts-approval-card(?![-_\w])/g) ?? [];
+	assert.equal(cards.length, requested.pendingApprovals.length);
+
+	const { state: decided } = await runtime.decideApproval(pending.approvalId, "approve");
+	const enHtml = renderToStaticMarkup(createElement(ChatScreen, { locale: "en", initialState: decided }));
+	assert.equal((enHtml.match(/You approved: Launch a promotion/g) ?? []).length, 1);
+
+	const arHtml = renderToStaticMarkup(createElement(ChatScreen, { locale: "ar", initialState: decided }));
+	assert.match(arHtml, /وافقت على: إطلاق عرض ترويجي/);
+});
+
+test("OWN-7: the Arabic panel shows the status and the trend of each measure in Arabic", () => {
+	const state = getOwnerRuntime().getState();
+	const arHtml = renderToStaticMarkup(createElement(PanelScreen, { locale: "ar", initialState: state }));
+	assert.match(arHtml, /على المسار|معرّض للخطر|خارج المسار/);
+	assert.match(arHtml, /صاعد|ثابت|هابط/);
+	assert.doesNotMatch(arHtml, />(on track|at risk|off track)</);
+});

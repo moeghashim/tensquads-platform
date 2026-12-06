@@ -1,4 +1,11 @@
-import { getDirectionForLocale, type OwnerDirection, type OwnerLocale, type Stage } from "@tensquads-platform/core";
+import {
+	getDirectionForLocale,
+	type MeasureStatus,
+	type MeasureTrend,
+	type OwnerDirection,
+	type OwnerLocale,
+	type Stage,
+} from "@tensquads-platform/core";
 
 export function resolveLocale(value: unknown): OwnerLocale {
 	return value === "ar" ? "ar" : "en";
@@ -11,7 +18,6 @@ export function localeDirection(locale: OwnerLocale): OwnerDirection {
 interface OwnerCopy {
 	readonly appName: string;
 	readonly workspaceLabel: string;
-	readonly navLabel: string;
 	readonly openNavLabel: string;
 	readonly navChat: string;
 	readonly navPanel: string;
@@ -36,6 +42,8 @@ interface OwnerCopy {
 	readonly declineLabel: string;
 	readonly approvedLabel: string;
 	readonly declinedLabel: string;
+	readonly youApprovedLabel: string;
+	readonly youDeclinedLabel: string;
 	readonly actionLabels: Readonly<Record<string, string>>;
 	readonly quickApprovalPrompt: string;
 	readonly panelTitle: string;
@@ -51,6 +59,8 @@ interface OwnerCopy {
 	readonly stageSubtitle: string;
 	readonly stageCurrentLabel: string;
 	readonly stageLabels: Record<Stage, string>;
+	readonly measureStatusLabels: Record<MeasureStatus, string>;
+	readonly trendLabels: Record<MeasureTrend, string>;
 	readonly limitsTitle: string;
 	readonly limitsSubtitle: string;
 	readonly budgetLabel: string;
@@ -69,7 +79,6 @@ interface OwnerCopy {
 const EN_COPY: OwnerCopy = {
 	appName: "tensquads",
 	workspaceLabel: "Owner workspace",
-	navLabel: "Workspace navigation",
 	openNavLabel: "Open workspace navigation",
 	navChat: "Chat",
 	navPanel: "Control panel",
@@ -94,6 +103,8 @@ const EN_COPY: OwnerCopy = {
 	declineLabel: "Decline",
 	approvedLabel: "Approved",
 	declinedLabel: "Declined",
+	youApprovedLabel: "You approved",
+	youDeclinedLabel: "You declined",
 	actionLabels: {
 		update_panel: "Update the control panel",
 		launch_promo: "Launch a promotion",
@@ -117,6 +128,16 @@ const EN_COPY: OwnerCopy = {
 		Growing: "Growing",
 		Steady: "Steady",
 	},
+	measureStatusLabels: {
+		"on track": "on track",
+		"at risk": "at risk",
+		"off track": "off track",
+	},
+	trendLabels: {
+		up: "up",
+		flat: "flat",
+		down: "down",
+	},
 	limitsTitle: "Limits",
 	limitsSubtitle: "Guardrails Petra checks before assigning work.",
 	budgetLabel: "Monthly budget (USD)",
@@ -135,7 +156,6 @@ const EN_COPY: OwnerCopy = {
 const AR_COPY: OwnerCopy = {
 	appName: "تين سكوادز",
 	workspaceLabel: "مساحة المالك",
-	navLabel: "تنقّل مساحة العمل",
 	openNavLabel: "فتح قائمة مساحة العمل",
 	navChat: "المحادثة",
 	navPanel: "لوحة التحكم",
@@ -160,6 +180,8 @@ const AR_COPY: OwnerCopy = {
 	declineLabel: "رفض",
 	approvedLabel: "تمت الموافقة",
 	declinedLabel: "تم الرفض",
+	youApprovedLabel: "وافقت على",
+	youDeclinedLabel: "رفضت",
 	actionLabels: {
 		update_panel: "تحديث لوحة التحكم",
 		launch_promo: "إطلاق عرض ترويجي",
@@ -183,6 +205,16 @@ const AR_COPY: OwnerCopy = {
 		Growing: "ينمو",
 		Steady: "مستقر",
 	},
+	measureStatusLabels: {
+		"on track": "على المسار",
+		"at risk": "معرّض للخطر",
+		"off track": "خارج المسار",
+	},
+	trendLabels: {
+		up: "صاعد",
+		flat: "ثابت",
+		down: "هابط",
+	},
 	limitsTitle: "الحدود",
 	limitsSubtitle: "الحدود التي تراجعها بيترا قبل تكليف الفريق بالعمل.",
 	budgetLabel: "الميزانية الشهرية (دولار)",
@@ -203,9 +235,8 @@ export function getOwnerCopy(locale: OwnerLocale): OwnerCopy {
 }
 
 function formatActionLabel(actionId: string, copy: OwnerCopy): string {
-	const known = copy.actionLabels[actionId];
-	if (known) {
-		return known;
+	if (Object.hasOwn(copy.actionLabels, actionId)) {
+		return copy.actionLabels[actionId] ?? actionId;
 	}
 	const words = actionId.replace(/[_-]+/g, " ").trim().replace(/\s+/g, " ");
 	if (!words) {
